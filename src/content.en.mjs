@@ -2,20 +2,14 @@
 export const TYPES = { juego: 'Game', ia: 'AI and data', util: 'Tool', motor: 'Template and engine', exp: 'Experiment' };
 export const STAGES = { web: 'On the web', release: 'Download', code: 'From source' };
 // Webs que se ven en inglés con ?lang=en
-export const LANG_PARAM = ['qr', 'password', 'chatgpt-walker', 'dataminer', 'prisma'];
+export const LANG_PARAM = ['dataminer', 'prisma'];
 export const projects = {
   llmql: { stack: ['Python', 'MySQL', 'Local LLM'], sum: 'Ask a database in Spanish or English and get the SQL query and its result.',
     why: 'A local model writes the SQL, but it is not trusted: the protection is in the database, with a user that can only read.',
     tech: ['Connects to MySQL or MariaDB with a user limited to SELECT', 'Format check in the code as a first layer', 'Log of every generated and executed query', 'The model can be replaced by another one'], pend: ['It is a project concept, not a finished product'] },
-  'chatgpt-walker': { sum: 'Turns your ChatGPT export into Markdown files for Obsidian.',
-    why: 'You should be able to take your conversations out of a platform in a format you can read in ten years.',
-    tech: ['Reads the OpenAI .zip without unpacking it', 'Sorts conversations by year and month', 'The web version works inside the browser: nothing is uploaded', 'Also available as a Python script'], pend: [] },
   'vector-explorer': { sum: 'Extracts the embeddings of a language model and explores them in 3D.',
     why: 'Seeing how a model places words in space helps you understand what it has learned and which biases it has.',
     tech: ['Extracts the full vocabulary of pretrained models', '3D view with TensorBoard', 'Interactive command line'], pend: [] },
-  'node-criteria': { stack: ['Python', 'Local LLM'], sum: 'Explains a concept with a local model and saves it as Markdown.',
-    why: 'Build your own notes without sending what you study to any service.',
-    tech: ['Uses local AI models only', 'Text generation and improvement in separate modules', 'Structured Markdown output'], pend: [] },
   soniditos: { sum: 'Official Soniditos desktop client.', why: 'Takes the music website to its own window, integrated with the system.',
     tech: ['Window without native border and two views: controls and content', 'Follows the light or dark theme of the website', 'Shows the song on Discord', 'Updates itself and prevents a second instance'], pend: [] },
   vxtop: { sum: 'A read-only 3D observatory of your computer.',
@@ -27,10 +21,6 @@ export const projects = {
     tech: ['Pheromones and emergent routes', '7 castes, 9 chambers and 28 technologies', 'Rival AI that expands and raids', 'P2P co-op without its own server', 'The whole game fits in one HTML file'], pend: ['Networks with symmetric NAT can prevent co-op'] },
   retro: { sum: '8-bit shoot\'em up with 7 zones and 8 bosses.', why: 'A non-profit homage to the classic genre, with its own art and music.',
     tech: ['Sprites rasterised by code', 'Chiptune music generated from seeds', 'Reversible scrolling, bases and an upgrade shop', 'Remappable keyboard and gamepad', 'No dependencies'], pend: [] },
-  password: { name: 'Password generator', sum: 'Secure passwords in the terminal or the browser.', why: 'A small utility done well: cryptographic randomness, no bias.',
-    tech: ['System cryptographic generator', 'Rejection sampling', 'Shows the entropy', 'With tests'], pend: [] },
-  feelings: { sum: 'Classifies a text as positive or negative in a few lines.', why: 'The minimal example of how to use a pretrained model.',
-    tech: ['Hugging Face Transformers', 'Returns label and confidence'], pend: ['The default model is trained in English: it does worse in Spanish'] },
   isleta: { sum: 'Build and decorate your own island.', why: 'A calm game you just open and play, also on your phone.',
     tech: ['More than 40 things to build', 'Isometric view drawn by code', 'Day and night, missions and several saved islands', 'No dependencies, no build step'], pend: [] },
   neon: { sum: 'Real-time multiplayer 2D PvP shooter.', why: 'Solve, at a small scale, the network problems of a competitive game.',
@@ -43,12 +33,6 @@ export const projects = {
     tech: ['Clean content in Markdown', 'Respects robots.txt and does not bypass captchas', 'Deduplicates by URL and hash', 'WebGL map of the findings', 'Downloads are never executed'], pend: ['The cloud sync service does not exist yet'] },
   parkour: { sum: 'Third-person parkour template to start your game.', why: 'Start a movement game with the hard part already solved, tested and separated from rendering.',
     tech: ['Deterministic simulation at 60 Hz', 'Vault, mantle, ledges, wall run and roll', 'Procedural animation with two-bone IK', 'Two control variants with A/B comparison', '32 unit and A/B tests, and 5 in the browser'], pend: ['Ramps and meshes in collisions', 'Multiplayer', 'Test gamepad and touch on physical devices'] },
-  qr: { name: 'QR generator', sum: 'QR codes with colours, shapes and a logo.', why: 'Your own QR without sign-ups, servers or redirects in between.',
-    tech: ['Download as PNG or SVG', 'Adjustable error correction', 'Everything happens in the browser'], pend: ['Needs a connection to load the library'] },
-  pdf: { name: 'Merge PDF', sum: 'Merges several PDFs from a local page.', why: 'Merge private documents without uploading them to an unknown website.',
-    tech: ['Processed in memory, up to 500 MB in total', 'Only listens on 127.0.0.1', 'Drag to change the order'], pend: [] },
-  gamehub: { sum: 'Local workspace to produce a complete video game.', why: 'Design, art, sound, tests and licences in a normal folder, with standard formats.',
-    tech: ['No npm dependencies', 'Checks every asset when it comes in', 'Exports with credits, licences and hashes', '10 automated tests', 'Rejects requests from other origins'], pend: [] },
   vision: { sum: 'An interface made only of points.', why: 'Emojis, text and images you can touch and connect, still sharp when you get close. With free demos and a paid studio.',
     tech: ['GPU simulation with transform feedback', 'Points spread over what you see as you get closer', '3D deck: each emoji opens a place', 'Demo in a single HTML file'], pend: [] },
   prisma: { sum: 'Talk and work with Claude in a 3D space.', why: 'It grew out of vxtop, but it is another project: vxtop watches, Prisma talks and, if you let it, edits.',
