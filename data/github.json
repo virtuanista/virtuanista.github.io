@@ -1,15 +1,51 @@
 {
- "at": "2026-11-25T16:49:35.878Z",
+ "at": "2026-12-04T01:12:10.820Z",
  "repos": {
+  "mogubstudio/mogub": {
+   "created": "2026-11-27T17:35:14Z",
+   "pushed": "2026-12-01T15:26:53Z",
+   "license": null,
+   "lang": {},
+   "commits": 14,
+   "last": [
+    {
+     "d": "2026-12-01T15:26:52Z",
+     "m": "README: dirección completa del banner para que cargue en la app de GitHub",
+     "u": "https://github.com/mogubstudio/mogub/commit/c6b7a793b947eb6221969d181a64e6266ee2f1af"
+    },
+    {
+     "d": "2026-12-01T12:33:57Z",
+     "m": "Enlace a la comunidad de Discord",
+     "u": "https://github.com/mogubstudio/mogub/commit/1b2b80912c04dd38907e420a68ef0de6a01a5f9a"
+    },
+    {
+     "d": "2026-11-30T23:38:23Z",
+     "m": "Al día: Mogubs, Brainmap, Ópalo y planes",
+     "u": "https://github.com/mogubstudio/mogub/commit/e0f72b5b4b866432b4d424840fea97c0536d617d"
+    },
+    {
+     "d": "2026-11-30T11:56:08Z",
+     "m": "MCP 1.1.0: pedir tareas a los Mogubs",
+     "u": "https://github.com/mogubstudio/mogub/commit/61410f38f16e490fc59eabea321b50b8cb6ad621"
+    }
+   ],
+   "release": null,
+   "ci": null
+  },
   "virtuanista/llmql": {
    "created": "2025-02-20T22:35:24Z",
-   "pushed": "2026-11-25T15:36:17Z",
+   "pushed": "2026-12-04T01:12:09Z",
    "license": "MIT",
    "lang": {
     "Python": 2957
    },
-   "commits": 9,
+   "commits": 10,
    "last": [
+    {
+     "d": "2026-12-04T01:12:07Z",
+     "m": "README profesional: arquitectura, seguridad, limitaciones y siguientes pasos",
+     "u": "https://github.com/virtuanista/llmql/commit/90f81be6bcc041f3e8c576b457b26dd9c0ee5542"
+    },
     {
      "d": "2026-11-25T15:56:33Z",
      "m": "No registra credenciales, usa rutas relativas y la CLI acepta la pregunta como argumento",
@@ -24,53 +60,10 @@
      "d": "2026-07-06T11:06:28Z",
      "m": "Update README.md",
      "u": "https://github.com/virtuanista/llmql/commit/538bc946dee91e4ce2d741c72bb0f0fac6fd6acb"
-    },
-    {
-     "d": "2026-07-06T11:01:08Z",
-     "m": "Update example.env",
-     "u": "https://github.com/virtuanista/llmql/commit/48ba4d35945afa4fdc4c87e749fa5fb63b2582f4"
     }
    ],
    "release": null,
    "ci": null
-  },
-  "virtuanista/chatgpt-walker": {
-   "created": "2025-04-19T08:10:58Z",
-   "pushed": "2026-11-25T15:56:59Z",
-   "license": "MIT",
-   "lang": {
-    "HTML": 17423,
-    "Python": 4886
-   },
-   "commits": 10,
-   "last": [
-    {
-     "d": "2026-11-25T15:56:57Z",
-     "m": "Corrige el README para que coincida con el código",
-     "u": "https://github.com/virtuanista/chatgpt-walker/commit/fa1098d17d3a270f1d7eb4afc1e1e434eb559c74"
-    },
-    {
-     "d": "2026-11-25T15:36:22Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/chatgpt-walker/commit/1d633904662aa38fedb3ab8c4b390945c467a09b"
-    },
-    {
-     "d": "2026-11-25T13:08:39Z",
-     "m": "Separa build y despliegue de Pages",
-     "u": "https://github.com/virtuanista/chatgpt-walker/commit/43a5b0ca99efa1ab3865be57c7bde0339c415300"
-    },
-    {
-     "d": "2026-11-25T13:04:41Z",
-     "m": "Restaura los enlaces a la web",
-     "u": "https://github.com/virtuanista/chatgpt-walker/commit/55c0f5d08d41cccb0d93ed74d31c81850b68e982"
-    }
-   ],
-   "release": null,
-   "ci": {
-    "ok": true,
-    "name": "Publicar en GitHub Pages",
-    "u": "https://github.com/virtuanista/chatgpt-walker/actions/runs/45649912643"
-   }
   },
   "virtuanista/vector-explorer": {
    "created": "2025-05-12T12:52:11Z",
@@ -101,39 +94,6 @@
      "d": "2025-08-18T02:14:50Z",
      "m": "Actualizar README.md",
      "u": "https://github.com/virtuanista/vector-explorer/commit/422d4735776a3158b9b08fceb6f1d4817ce0d510"
-    }
-   ],
-   "release": null,
-   "ci": null
-  },
-  "virtuanista/node-criteria": {
-   "created": "2025-07-08T22:57:44Z",
-   "pushed": "2026-11-25T15:36:12Z",
-   "license": "MIT",
-   "lang": {
-    "Python": 18674
-   },
-   "commits": 6,
-   "last": [
-    {
-     "d": "2026-11-25T15:56:51Z",
-     "m": "Corrige el README para que coincida con el código",
-     "u": "https://github.com/virtuanista/node-criteria/commit/1e8cdb93b6f22b34b5a449526ec9af6736d49d6f"
-    },
-    {
-     "d": "2026-11-25T15:36:10Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/node-criteria/commit/b89c246f599a4759e8c744b84bb4550f7627a2d4"
-    },
-    {
-     "d": "2026-11-16T14:46:15Z",
-     "m": "README: URL de clonado correcta",
-     "u": "https://github.com/virtuanista/node-criteria/commit/b147dc60e44f90b4624eb587089c03694b000431"
-    },
-    {
-     "d": "2025-07-09T07:44:15Z",
-     "m": "Update README.md",
-     "u": "https://github.com/virtuanista/node-criteria/commit/46c0e80ba3d629bb61469d5da4076ab46ecdc54b"
     }
    ],
    "release": null,
@@ -330,72 +290,6 @@
     "u": "https://github.com/virtuanista/retro-fantasy-shooter/actions/runs/45649923896"
    }
   },
-  "virtuanista/password-generator": {
-   "created": "2026-11-16T13:31:18Z",
-   "pushed": "2026-11-25T15:36:26Z",
-   "license": "MIT",
-   "lang": {
-    "HTML": 8994,
-    "JavaScript": 3709
-   },
-   "commits": 7,
-   "last": [
-    {
-     "d": "2026-11-25T15:36:25Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/password-generator/commit/5eba84982375e0c93b56401e3495b6ce39dec61b"
-    },
-    {
-     "d": "2026-11-25T13:08:41Z",
-     "m": "Separa build y despliegue de Pages",
-     "u": "https://github.com/virtuanista/password-generator/commit/21756004e58b8e7623293896b4fa1b2d6691b16a"
-    },
-    {
-     "d": "2026-11-25T13:04:46Z",
-     "m": "Restaura los enlaces a la web",
-     "u": "https://github.com/virtuanista/password-generator/commit/a78af7172bdf1bfb006a2c82562ce73c3689fe1c"
-    },
-    {
-     "d": "2026-11-25T12:36:43Z",
-     "m": "Quita enlaces a la web no publicada",
-     "u": "https://github.com/virtuanista/password-generator/commit/97e46f998afe3703be7bd1fa07dcfd6d70d925e3"
-    }
-   ],
-   "release": null,
-   "ci": {
-    "ok": true,
-    "name": "Publicar en GitHub Pages",
-    "u": "https://github.com/virtuanista/password-generator/actions/runs/45647077630"
-   }
-  },
-  "virtuanista/feelings-classifier": {
-   "created": "2026-11-16T13:31:26Z",
-   "pushed": "2026-11-25T15:38:26Z",
-   "license": "MIT",
-   "lang": {
-    "Python": 393
-   },
-   "commits": 3,
-   "last": [
-    {
-     "d": "2026-11-25T15:38:24Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/feelings-classifier/commit/56f96204cc3006b1a2c930a7805a9811e6cd4e7f"
-    },
-    {
-     "d": "2026-11-25T12:12:52Z",
-     "m": "Unifica el footer del README",
-     "u": "https://github.com/virtuanista/feelings-classifier/commit/cd5e2e63f40df964b041709d2ca0dff4fb679069"
-    },
-    {
-     "d": "2026-11-16T13:31:09Z",
-     "m": "Versión inicial",
-     "u": "https://github.com/virtuanista/feelings-classifier/commit/8e4bdb6aa03bd84520c3f495a90ece4c47289650"
-    }
-   ],
-   "release": null,
-   "ci": null
-  },
   "virtuanista/isleta": {
    "created": "2026-11-16T13:39:19Z",
    "pushed": "2026-11-25T16:01:17Z",
@@ -531,7 +425,7 @@
    "ci": {
     "ok": true,
     "name": "pages build and deployment",
-    "u": "https://github.com/virtuanista/knowledge-atlas/actions/runs/45647057891"
+    "u": "https://github.com/virtuanista/knowledge-atlas/actions/runs/45663619035"
    }
   },
   "virtuanista/data-miner": {
@@ -610,125 +504,26 @@
     "u": "https://github.com/virtuanista/parkour-template/actions/runs/45647439765"
    }
   },
-  "virtuanista/qr-code": {
-   "created": "2026-11-25T13:04:15Z",
-   "pushed": "2026-11-25T15:38:28Z",
-   "license": "MIT",
-   "lang": {
-    "HTML": 4086,
-    "JavaScript": 2747,
-    "CSS": 1252
-   },
-   "commits": 3,
-   "last": [
-    {
-     "d": "2026-11-25T15:38:27Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/qr-code/commit/8446385542413d1a7003a912f261400a4efabf65"
-    },
-    {
-     "d": "2026-11-25T14:46:18Z",
-     "m": "Añade una captura al README",
-     "u": "https://github.com/virtuanista/qr-code/commit/fdad89dcb80576adc410ef639f62958b4dacca42"
-    },
-    {
-     "d": "2026-11-25T13:04:12Z",
-     "m": "Primera versión pública",
-     "u": "https://github.com/virtuanista/qr-code/commit/a48da90c84d7ba9edc660e2108afd454474edcfe"
-    }
-   ],
-   "release": null,
-   "ci": {
-    "ok": true,
-    "name": "pages build and deployment",
-    "u": "https://github.com/virtuanista/qr-code/actions/runs/45647452621"
-   }
-  },
-  "virtuanista/unir-pdf": {
-   "created": "2026-11-25T13:04:23Z",
-   "pushed": "2026-11-25T15:38:31Z",
-   "license": "MIT",
-   "lang": {
-    "HTML": 9772,
-    "Python": 1674
-   },
-   "commits": 3,
-   "last": [
-    {
-     "d": "2026-11-25T15:38:30Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/unir-pdf/commit/5bc805304258b0dddc91adff98575f0e19431d89"
-    },
-    {
-     "d": "2026-11-25T14:46:16Z",
-     "m": "Añade una captura al README",
-     "u": "https://github.com/virtuanista/unir-pdf/commit/7128029bc97d9d812f815d80130e1a7406b1263b"
-    },
-    {
-     "d": "2026-11-25T13:04:20Z",
-     "m": "Primera versión pública",
-     "u": "https://github.com/virtuanista/unir-pdf/commit/778bfc85c20f637c7af028ef3b06b700b94b8e9c"
-    }
-   ],
-   "release": null,
-   "ci": null
-  },
-  "virtuanista/gamehub": {
-   "created": "2026-11-25T13:25:58Z",
-   "pushed": "2026-11-25T15:36:06Z",
-   "license": "MIT",
-   "lang": {
-    "JavaScript": 111293,
-    "CSS": 11621,
-    "HTML": 2509,
-    "Batchfile": 233
-   },
-   "commits": 3,
-   "last": [
-    {
-     "d": "2026-11-25T15:36:04Z",
-     "m": "Español por defecto e inglés como segundo idioma",
-     "u": "https://github.com/virtuanista/gamehub/commit/6f05d72fd1917d1c1f8bac18cb462aad022a1d11"
-    },
-    {
-     "d": "2026-11-25T14:46:13Z",
-     "m": "Añade una captura al README",
-     "u": "https://github.com/virtuanista/gamehub/commit/2cf3636de3d58eabcf5aaea344f45c6fd57ec006"
-    },
-    {
-     "d": "2026-11-25T13:25:55Z",
-     "m": "Primera versión pública",
-     "u": "https://github.com/virtuanista/gamehub/commit/cc76af98be0f29eef052fc9f03082ff7be450042"
-    }
-   ],
-   "release": null,
-   "ci": null
-  },
   "virtuanista/vision": {
    "created": "2026-11-25T13:26:05Z",
-   "pushed": "2026-11-25T16:49:35Z",
+   "pushed": "2026-11-25T17:41:11Z",
    "license": null,
    "lang": {
-    "HTML": 26312
+    "HTML": 57180
    },
-   "commits": 2,
+   "commits": 1,
    "last": [
     {
-     "d": "2026-11-25T16:49:32Z",
+     "d": "2026-11-25T17:41:08Z",
      "m": "VISION",
-     "u": "https://github.com/virtuanista/vision/commit/5c72b928bbeb159d8ed48b3c2f844b73326db068"
-    },
-    {
-     "d": "2026-11-25T16:32:32Z",
-     "m": "VISIÓN",
-     "u": "https://github.com/virtuanista/vision/commit/9f3d3560d6f4458de78efecaf41fedc53524d5b7"
+     "u": "https://github.com/virtuanista/vision/commit/c7dce86efb05516a56da95a5e19b2d87fa3365bd"
     }
    ],
    "release": null,
    "ci": {
     "ok": true,
     "name": "pages build and deployment",
-    "u": "https://github.com/virtuanista/vision/actions/runs/45658111042"
+    "u": "https://github.com/virtuanista/vision/actions/runs/45667361785"
    }
   },
   "vxtop/prisma": {

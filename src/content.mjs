@@ -9,11 +9,15 @@ export const STAGES = {
   code: ['Desde el código', 'Se clona y se ejecuta en local'],
 };
 export const projects = [
+  { id: 'mogub', since: '2026-11-27', repo: 'mogubstudio/mogub', name: 'MOGUB', type: 'ia', stage: 'release', web: 'https://mogub.app/', stack: ['IA local', 'MCP', 'API compatible con OpenAI', 'Windows'], img: ['mogub'],
+    sum: 'Estudio de IA local para Windows: webs, imagen, vídeo, 3D, voz y documentos, todo en tu equipo.',
+    why: 'Quería usar IA sin depender de la nube ni de cuentas: un solo programa que corre los modelos en tu PC y se conecta con las herramientas que ya usas.',
+    tech: ['Crea webs y programas con vista previa, imágenes, vídeo y modelos 3D', 'Voz en tiempo real y búsqueda en la web con fuentes', 'Preguntas a tus documentos, con el origen de cada respuesta', 'API compatible con OpenAI y servidor MCP (@mogub/mcp) para Claude, Cursor y otros clientes', 'Extensión para Chrome y Edge', 'Plan gratuito y plan Pro; instalación con un comando'], pend: ['Solo Windows 10 y 11; se recomienda una NVIDIA RTX', 'API y MCP forman parte del plan Pro'] },
   { id: 'llmql', since: '2025-02-20', repo: `${V}/llmql`, name: 'LLMQL', type: 'ia', stage: 'code', stack: ['Python', 'MySQL', 'LLM local'], img: ['llmql'],
     sum: 'Pregunta a una base de datos en español o inglés y obtén la consulta SQL y su resultado.',
     why: 'Un modelo local escribe el SQL, pero no se confía en él: la protección está en la base de datos, con un usuario que solo puede leer.',
     tech: ['Conexión a MySQL o MariaDB con un usuario limitado a SELECT', 'Comprobación de formato en el código como primera capa', 'Registro de cada consulta generada y ejecutada', 'El modelo se puede sustituir por otro'],
-    pend: ['Es un concepto de proyecto, no un producto terminado'] },
+    pend: ['No envía el esquema de la base al modelo todavía', 'Sin tests ni evaluación de precisión publicada'] },
   { id: 'vector-explorer', since: '2025-05-12', repo: `${V}/vector-explorer`, name: 'Vector Explorer', type: 'ia', stage: 'code', stack: ['Python', 'TensorBoard'], img: ['vector-explorer'],
     sum: 'Extrae los embeddings de un modelo de lenguaje y los explora en 3D.',
     why: 'Ver cómo un modelo coloca las palabras en el espacio ayuda a entender qué ha aprendido y qué sesgos tiene.',

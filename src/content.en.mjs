@@ -4,9 +4,12 @@ export const STAGES = { web: 'On the web', release: 'Download', code: 'From sour
 // Webs que se ven en inglés con ?lang=en
 export const LANG_PARAM = ['dataminer', 'prisma'];
 export const projects = {
+  mogub: { stack: ['Local AI', 'MCP', 'OpenAI-compatible API', 'Windows'], sum: 'A local AI studio for Windows: websites, images, video, 3D, voice and documents, all on your computer.',
+    why: 'I wanted to use AI without depending on the cloud or on accounts: one program that runs the models on your PC and connects to the tools you already use.',
+    tech: ['Builds websites and programs with a live preview, images, video and 3D models', 'Real-time voice and sourced web search', 'Questions about your documents, with the source of each answer', 'OpenAI-compatible API and MCP server (@mogub/mcp) for Claude, Cursor and other clients', 'Chrome and Edge extension', 'Free plan and Pro plan; one-command install'], pend: ['Windows 10 and 11 only; an NVIDIA RTX is recommended', 'The API and MCP are part of the Pro plan'] },
   llmql: { stack: ['Python', 'MySQL', 'Local LLM'], sum: 'Ask a database in Spanish or English and get the SQL query and its result.',
     why: 'A local model writes the SQL, but it is not trusted: the protection is in the database, with a user that can only read.',
-    tech: ['Connects to MySQL or MariaDB with a user limited to SELECT', 'Format check in the code as a first layer', 'Log of every generated and executed query', 'The model can be replaced by another one'], pend: ['It is a project concept, not a finished product'] },
+    tech: ['Connects to MySQL or MariaDB with a user limited to SELECT', 'Format check in the code as a first layer', 'Log of every generated and executed query', 'The model can be replaced by another one'], pend: ['It does not send the database schema to the model yet', 'No tests or published accuracy evaluation'] },
   'vector-explorer': { sum: 'Extracts the embeddings of a language model and explores them in 3D.',
     why: 'Seeing how a model places words in space helps you understand what it has learned and which biases it has.',
     tech: ['Extracts the full vocabulary of pretrained models', '3D view with TensorBoard', 'Interactive command line'], pend: [] },
