@@ -2,6 +2,7 @@
 // Datos: src/escaparate.json (todos los proyectos; lo genera LINKEDIN/github/escaparate.py), src/content*.mjs (fichas de los
 // públicos) y data/github.json (cifras de GitHub; --sync las refresca). El README del perfil NO sale de aquí.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { projects as DETAIL } from '../src/content.mjs';
 import * as EN from '../src/content.en.mjs';
 const ROOT = new URL('..', import.meta.url), P = f => new URL(f, ROOT), SNAP = P('data/github.json');
@@ -28,6 +29,7 @@ for (const p of DETAIL) if (!EN.projects[p.id]) throw new Error('Falta la traduc
 for (const p of ALL.filter(p => p.link)) if (!DETAIL.find(d => d.id === (DID[p.id] ?? p.id))) throw new Error('Falta la ficha de ' + p.id);
 fs.rmSync(P('dist/'), { recursive: true, force: true }); fs.mkdirSync(P('dist/en/'), { recursive: true });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(P('src/' + f), P('dist/' + f));
+const V = createHash('md5').update(fs.readFileSync(P('src/style.css')) + fs.readFileSync(P('src/app.js'))).digest('hex').slice(0, 8);
 fs.cpSync(P('img/'), P('dist/img/'), { recursive: true });
 
 const T = {
@@ -112,7 +114,7 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${
 <title>${t.title}</title><meta name="description" content="${e(t.desc(list.length))}"><meta name="color-scheme" content="dark light">
 <meta property="og:title" content="${t.title}"><meta property="og:description" content="${e(t.desc(list.length))}"><meta property="og:image" content="${SITE}img/og${en ? '-en' : ''}.png"><meta property="og:url" content="${SITE}${en ? 'en/' : ''}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${SITE}${en ? 'en/' : ''}"><link rel="alternate" hreflang="es" href="${SITE}"><link rel="alternate" hreflang="en" href="${SITE}en/"><link rel="alternate" hreflang="x-default" href="${SITE}">
-<link rel="icon" href="${A}img/avatar.png"><link rel="stylesheet" href="${A}style.css"><script src="${A}app.js" defer></script></head><body>
+<link rel="icon" href="${A}img/avatar.png"><link rel="stylesheet" href="${A}style.css?v=${V}"><script src="${A}app.js?v=${V}" defer></script></head><body>
 <a class="skip" href="#proyectos">${t.skip}</a>
 <header class="nav"><div class="wrap"><a class="me" href="#top"><img src="${A}img/avatar.png" alt="" width="28" height="28">Pepe Alvar</a>
 <nav aria-label="${t.nav[0]}"><a href="#proyectos">${t.nav[0]}</a><a href="#sobre-mi">${t.nav[1]}</a><a href="#stack">${t.nav[2]}</a><a href="#contacto">${t.nav[3]}</a></nav>
@@ -152,7 +154,7 @@ ${pubs.map(sheet).join('\n')}
 <title>${e(title)}</title><meta name="description" content="${e(p.s)}"><meta name="color-scheme" content="dark light"><meta name="author" content="Pepe Alvar">
 <meta property="og:type" content="article"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(p.s)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="es" href="${SITE}p/${p.id}/"><link rel="alternate" hreflang="en" href="${SITE}en/p/${p.id}/">
-<link rel="icon" href="/img/avatar.png"><link rel="stylesheet" href="/style.css"></head><body class="pp">
+<link rel="icon" href="/img/avatar.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="pp">
 <header class="nav"><div class="wrap"><a class="me" href="/${en ? 'en/' : ''}"><img src="/img/avatar.png" alt="" width="28" height="28">Pepe Alvar</a>
 <nav aria-label="${t.nav[0]}"><a href="/${en ? 'en/' : ''}#proyectos">${t.nav[0]}</a><a href="/${en ? 'en/' : ''}#sobre-mi">${t.nav[1]}</a><a href="/${en ? 'en/' : ''}#contacto">${t.nav[3]}</a></nav>
 <span class="lang">${en ? `<a href="${other}" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>` : `<b aria-current="true">ES</b><a href="${other}" lang="en" hreflang="en">EN</a>`}</span></div></header>
