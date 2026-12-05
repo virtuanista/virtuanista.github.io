@@ -1,35 +1,37 @@
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-# Portfolio de virtuanista
+<a href="https://virtuanista.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/captura-oscuro.webp"><img src="docs/captura-claro.webp" width="100%" alt="Portfolio de virtuanista"></picture></a>
 
-Web con los proyectos públicos de [virtuanista](https://github.com/virtuanista): **[virtuanista.github.io](https://virtuanista.github.io/)**.
+<h1 align="center">Portfolio de virtuanista</h1>
 
-![virtuanista](img/perfil/portada.png)
+<p align="center">Todos mis proyectos en una web: los públicos con su estado, tecnología y cambios, y los privados en un escaparate.</p>
 
-Tablero con filtros por tipo, tabla, pendientes, actividad y una ficha por proyecto. Sin dependencias.
+<p align="center">
+<a href="https://virtuanista.github.io/"><img alt="Web" src="https://img.shields.io/badge/web-virtuanista.github.io-24292f?style=flat-square&logo=github"></a>
+<a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-1f6b45?style=flat-square"></a>
+<img alt="Sin dependencias" src="https://img.shields.io/badge/dependencias-0-625d66?style=flat-square">
+</p>
 
-- **Contenido:** `src/content.mjs` en español (por defecto) y `src/content.en.mjs` en inglés (`/en/`).
-- **Datos:** `node scripts/build.mjs --sync` lee GitHub (fechas, commits, lenguajes, CI y versiones) y genera `dist/`.
-- **Perfil:** el mismo comando genera `dist-profile/README.md` y las cifras en SVG (claro y oscuro).
-- **Portadas:** `img/t/<id>.webp`, 800×450, una por proyecto.
-- **Publicación:** GitHub Actions, en cada push y los lunes, sin crear commits.
+## Qué hay
+
+- **Públicos:** tablero con filtros por tipo, tabla, pendientes, actividad y una ficha por proyecto con capturas, concepto, tecnología y últimos cambios.
+- **Privados:** escaparate con una tarjeta por proyecto (captura real en su ventana). El código no es público: se pide por LinkedIn.
+- Español en `/` e inglés en `/en/`. Tema claro y oscuro según el sistema.
+
+## Cómo se hace
+
+| Pieza | Dónde |
+|:--|:--|
+| Contenido de los públicos | `src/content.mjs` (español) y `src/content.en.mjs` (inglés) |
+| Lista de privados | `src/privados.json` y sus tarjetas en `img/privados/` |
+| Portadas de los públicos | `img/t/<id>.webp`, 800×450 |
+| Datos de GitHub | `node scripts/build.mjs --sync` lee fechas, commits, lenguajes, CI y versiones, y genera `dist/` |
+| Publicación | GitHub Actions en cada push y los lunes, sin crear commits |
+
+El README del perfil de GitHub ya no sale de aquí: no hay que copiar `dist-profile/`.
 
 ## Licencia
 
 Código bajo [MIT](LICENSE). Las capturas muestran proyectos con sus propias licencias y créditos.
 
-<p align="center">
-	Repositorio generado por <a href="https://github.com/virtuanista" target="_blank">virtu 🎣</a>
-</p>
-
-<p align="center">
-	<img src="https://open.soniditos.com/cat_footer.svg" alt="Gatito" />
-</p>
-
-<p align="center">
-	Copyright &copy; 2026
-</p>
-
-<p align="center">
-	<a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8" alt="Licencia MIT" /></a>
-</p>
+<p align="center"><sub>Hecho por <a href="https://github.com/virtuanista">Pepe Alvar</a></sub></p>

@@ -19,6 +19,8 @@ async function sync() {
 }
 if (process.argv.includes('--sync')) try { await sync(); } catch (e) { if (!fs.existsSync(SNAP)) throw e; console.warn('Se usa la última copia:', e.message); }
 const gh = JSON.parse(fs.readFileSync(SNAP)), G = p => gh.repos[p.repo];
+const PRIV = JSON.parse(fs.readFileSync(P('src/privados.json'))); // proyectos privados: tarjetas de img/privados (las genera escaparate.py)
+const LI = 'https://www.linkedin.com/in/pepe-alvar/';
 for (const p of projects) if (!EN.projects[p.id]) throw new Error('Falta la traducción de ' + p.id);
 fs.rmSync(P('dist/'), { recursive: true, force: true }); fs.mkdirSync(P('dist/en/'), { recursive: true }); fs.mkdirSync(P('dist-profile/'), { recursive: true });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(P('src/' + f), P('dist/' + f));
@@ -56,15 +58,15 @@ const langs = top(lang, 5);
 const html = `<!doctype html>
 <html lang="${L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t('virtuanista: proyectos')}</title>
-<meta name="description" content="${t('Juegos de navegador, herramientas, IA y 3D')}: ${sum.n} ${t('proyectos abiertos con su estado, tecnología y cambios')}.">
+<meta name="description" content="${t('Datos, IA aplicada, herramientas y 3D')}: ${sum.n} ${t('proyectos abiertos con su estado, tecnología y cambios')}.">
 <meta property="og:title" content="${t('virtuanista: proyectos')}"><meta property="og:description" content="${t('Estado, concepto y tecnología de')} ${sum.n} ${t('proyectos abiertos')}."><meta property="og:image" content="https://virtuanista.github.io/img/perfil/portada.png"><meta property="og:url" content="https://virtuanista.github.io/${en ? 'en/' : ''}"><link rel="canonical" href="https://virtuanista.github.io/${en ? 'en/' : ''}"><link rel="alternate" hreflang="es" href="https://virtuanista.github.io/"><link rel="alternate" hreflang="en" href="https://virtuanista.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://virtuanista.github.io/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${A}img/avatar.png"><link rel="stylesheet" href="${A}style.css"><script src="${A}app.js" defer></script></head><body>
 <a class="skip" href="#panel">${t('Ir al panel')}</a>
 <header class="top"><div class="wrap"><nav aria-label="${t('Enlaces')}"><span class="lang">${en ? '<a href="../" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>' : '<b aria-current="true">ES</b><a href="en/" lang="en" hreflang="en">EN</a>'}</span><a href="https://github.com/virtuanista">GitHub</a><a href="https://www.linkedin.com/in/pepe-alvar/">LinkedIn</a><a href="https://github.com/vxtop">vxtop</a><a href="https://github.com/soniditos">Soniditos</a></nav>
 <h1><picture><source media="(prefers-reduced-motion: reduce)" srcset="${A}img/perfil/virtuanista-fija.webp"><img src="${A}img/perfil/virtuanista.webp" alt="virtuanista" width="860" height="230"></picture></h1>
-<p>${t('Desarrollo · Tecnología · Inteligencia Artificial')}</p><p class="made">${t('El nombre está escrito con las 60.000 partículas de')} <a href="#vision">Vision</a>.</p></div></header>
+<p>${t('Data & AI Engineer · Madrid · Escucho ofertas en remoto')}</p><p class="made">${t('El nombre está escrito con las 60.000 partículas de')} <a href="#vision">Vision</a>.</p></div></header>
 <main class="wrap" id="panel">
-<dl class="sum"><div><dt>${t('Proyectos abiertos')}</dt><dd>${sum.n}</dd></div><div><dt>${t('Con web propia')}</dt><dd>${sum.web}</dd></div><div><dt>Commits</dt><dd>${sum.commits.toLocaleString(LOC)}</dd></div><div><dt>${t('Código')}</dt><dd>${kb(sum.code)}</dd></div><div><dt>${t('Ejecuciones correctas')}</dt><dd>${sum.ci.filter(p => G(p).ci.ok).length} ${t('de')} ${sum.ci.length}</dd></div><div class="wide"><dt>${t('Lenguajes')}</dt><dd><span class="bar">${langs.map(([k, v]) => `<i style="flex:${v.toFixed(3)};background:${COL[k] ?? COL.otros}"></i>`).join('')}</span><span class="leg">${langs.map(([k, v]) => `<span><i style="background:${COL[k] ?? COL.otros}"></i>${e(k)} ${Math.round(v * 100)}${PC}</span>`).join('')}</span></dd></div></dl>
+<dl class="sum"><div><dt>${t('Proyectos abiertos')}</dt><dd>${sum.n}</dd></div><div><dt><a href="#privados">${t('Privados')}</a></dt><dd>${PRIV.length}</dd></div><div><dt>${t('Con web propia')}</dt><dd>${sum.web}</dd></div><div><dt>Commits</dt><dd>${sum.commits.toLocaleString(LOC)}</dd></div><div><dt>${t('Código')}</dt><dd>${kb(sum.code)}</dd></div><div><dt>${t('Ejecuciones correctas')}</dt><dd>${sum.ci.filter(p => G(p).ci.ok).length} ${t('de')} ${sum.ci.length}</dd></div><div class="wide"><dt>${t('Lenguajes')}</dt><dd><span class="bar">${langs.map(([k, v]) => `<i style="flex:${v.toFixed(3)};background:${COL[k] ?? COL.otros}"></i>`).join('')}</span><span class="leg">${langs.map(([k, v]) => `<span><i style="background:${COL[k] ?? COL.otros}"></i>${e(k)} ${Math.round(v * 100)}${PC}</span>`).join('')}</span></dd></div></dl>
 <div class="chips" role="group" aria-label="${t('Tipo')}">${[['', t('Todos')], ...Object.entries(TYPES)].map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${!k}">${n} <span>${k ? list.filter(p => p.type === k).length : list.length}</span></button>`).join('')}</div>
 <div class="tools"><div class="seg" role="group" aria-label="${t('Vista')}">${[['board', t('Tablero')], ['table', t('Tabla')], ['todo', t('Pendientes')], ['log', t('Actividad')]].map(([k, n], i) => `<button type="button" data-view="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
 <label>${t('Estado')} <select id="stage"><option value="">${t('Todos')}</option>${Object.entries(STAGES).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select></label><label>${t('Orden')} <select id="order"><option value="new">${t('Nuevos primero')}</option><option value="old">${t('Antiguos primero')}</option></select></label><label>${t('Buscar')} <input id="q" type="search" placeholder="three.js…"></label><span id="count" role="status"></span></div>
@@ -73,6 +75,7 @@ const html = `<!doctype html>
 <section id="todo" class="view" aria-label="${t('Pendientes')}" hidden><h2>${t('Pendientes y límites conocidos')}</h2><ul class="todo big">${pend.map(([p, t]) => `<li ${attrs(p, (p.name + ' ' + t))}>${e(t)} <a href="#${p.id}">${e(p.name)}</a></li>`).join('')}</ul></section>
 <section id="log" class="view" aria-label="${t('Actividad')}" hidden><h2>${t('Últimos cambios')}</h2><ol class="log big">${list.flatMap(p => G(p).last.map(c => [p, c])).sort((a, b) => b[1].d.localeCompare(a[1].d)).slice(0, 40).map(([p, c]) => `<li ${attrs(p, (p.name + ' ' + c.m))}><time datetime="${c.d}">${day(c.d)}</time><a href="#${p.id}">${e(p.name)}</a><a class="msg" href="${c.u}">${e(c.m)}</a></li>`).join('')}</ol></section>
 <p id="empty" hidden>${t('Ningún proyecto coincide. Prueba con otro tipo o borra la búsqueda.')}</p>
+<section id="privados" class="priv" aria-labelledby="priv-t"><h2 id="priv-t">${t('Privados')} <span>${PRIV.length}</span></h2><p>${t('Proyectos con el código privado. Pide acceso o más información')} <a href="${LI}">${t('por LinkedIn')}</a>.</p><div class="pgrid">${PRIV.map(p => `<a href="${LI}" title="${e(p.name)}: ${e(p.sum)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${A}img/privados/${p.id}-oscuro.webp"><img loading="lazy" src="${A}img/privados/${p.id}-claro.webp" alt="${e(p.name)}: ${e(p.sum)}" width="600" height="640"></picture></a>`).join('')}</div></section>
 </main>
 <footer class="wrap"><p>${t('Datos de GitHub del')} ${day(gh.at)}. ${t('Las fechas de inicio salen del primer commit o del código más antiguo conservado. Las tareas pendientes salen del README de cada proyecto.')}</p><p>${t('Hecho por')} <a href="https://github.com/virtuanista">virtu 🎣</a></p><img src="https://open.soniditos.com/cat_footer.svg" alt="${t('Gatito')}"><p>Copyright © 2026</p></footer>
 ${list.map(sheet).join('\n')}
@@ -88,7 +91,7 @@ const svg = (ink, soft) => {
 const S = en ? '-en' : '';
 fs.writeFileSync(P(`dist/img/perfil/cifras-oscuro${S}.svg`), svg('#f0f6fc', '#9198a1')); fs.writeFileSync(P(`dist/img/perfil/cifras-claro${S}.svg`), svg('#1f2328', '#59636e'));
 // ---------- README del perfil ----------
-// El encabezado (lema, botones y frase) lo escribió a mano su autor: no cambiarlo. Sin captura del panel ni presentación personal.
+// OJO: el README del perfil (virtuanista/virtuanista) ya no sale de aquí; se mantiene con LINKEDIN/github/perfil_readme.py. No copiar dist-profile.
 const I = 'https://virtuanista.github.io/img/', HUB = `https://virtuanista.github.io/${en ? 'en/' : ''}#`;
 const PLAY = ['parkour', 'ceniza', 'myrmex', 'neon'], TOOLS = ['mogub', 'dataminer', 'atlas', 'prisma', 'vxtop', 'soniditos'];
 const SUF = en ? '-en' : '';

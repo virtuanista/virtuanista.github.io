@@ -1,0 +1,297 @@
+[
+{
+"id": "ecos",
+"name": "ECOS",
+"sum": "Memoria local de tus conversaciones con IA: busca, mide costes y pregunta."
+},
+{
+"id": "pandora",
+"name": "PANDORA",
+"sum": "Imagen y vídeo con IA en local y sin internet, en una sola interfaz."
+},
+{
+"id": "3df",
+"name": "3DF Forge",
+"sum": "Assets de juego con IA: imagen, Gaussian Splat y GLB PBR en tu GPU."
+},
+{
+"id": "forja",
+"name": "FORJA",
+"sum": "De una imagen a una pieza 3D .glb para juego en 3–4 minutos, en local."
+},
+{
+"id": "taskq",
+"name": "TaskQueue",
+"sum": "Cola de tareas que despacha prompts a Claude Code y Codex por MCP."
+},
+{
+"id": "ytmap",
+"name": "Transcript Atlas",
+"sum": "Busca vídeos, los puntúa, los transcribe y los mapea por conceptos."
+},
+{
+"id": "nodecrit",
+"name": "node-criteria",
+"sum": "Explica cualquier concepto con un modelo local y lo guarda en Markdown."
+},
+{
+"id": "ollamat",
+"name": "Ollama Tunner",
+"sum": "Interfaz Gradio para crear modelos de Ollama con tu prompt y parámetros."
+},
+{
+"id": "feelings",
+"name": "Feelings Classifier",
+"sum": "Clasificador de sentimientos en pocas líneas con Transformers."
+},
+{
+"id": "imggen",
+"name": "Image Generator",
+"sum": "Imágenes con frases para redes: recorte, oscurecido, tipografía y logo."
+},
+{
+"id": "vgen",
+"name": "Video Generator",
+"sum": "Vídeos verticales con Remotion a partir de audios: tinta, acuarela y subtítulos."
+},
+{
+"id": "videopipe",
+"name": "VIDEOPIPE Studio",
+"sum": "Vídeos cortos listos para publicar: guion con IA, voz, subtítulos y portada."
+},
+{
+"id": "plato",
+"name": "Plató",
+"sum": "Tu canal de YouTube en piloto automático: crea, programa, publica y emite."
+},
+{
+"id": "autopost",
+"name": "Post Generator",
+"sum": "Genera publicaciones de LinkedIn con IA a partir de una noticia."
+},
+{
+"id": "crm",
+"name": "CRM local",
+"sum": "CRM de personas en Python y DuckDB: duplicados, etiquetas y exportación."
+},
+{
+"id": "n8n",
+"name": "n8n Extract",
+"sum": "Descarga y organiza más de 3.600 workflows públicos de n8n."
+},
+{
+"id": "leads",
+"name": "Leads Finder",
+"sum": "Extrae teléfonos de empresas europeas por sector y país con Google."
+},
+{
+"id": "trading",
+"name": "Trading Bot",
+"sum": "Bot de grid trading adaptativo para Binance con gestión de riesgo."
+},
+{
+"id": "modex",
+"name": "Modex Chat",
+"sum": "Interfaz de chat para la IA de Modealo con Markdown e historial local."
+},
+{
+"id": "chatgptw",
+"name": "ChatGPT Walker",
+"sum": "Convierte tu exportación de ChatGPT en Markdown para Obsidian."
+},
+{
+"id": "pdf",
+"name": "Unir PDF",
+"sum": "Une varios PDF en uno desde una página local, sin subir nada."
+},
+{
+"id": "qr",
+"name": "QR Code",
+"sum": "Códigos QR personalizados en el navegador: colores, formas, logo, PNG y SVG."
+},
+{
+"id": "password",
+"name": "Password Generator",
+"sum": "Contraseñas seguras desde la terminal con el generador criptográfico."
+},
+{
+"id": "tiktok",
+"name": "TikTok Downloader",
+"sum": "Descarga los vídeos de un perfil de TikTok sin marca de agua."
+},
+{
+"id": "scribd",
+"name": "Scribd Extractor",
+"sum": "Extrae enlaces de documentos de Scribd y los pasa a formato embed."
+},
+{
+"id": "discordm",
+"name": "Discord Media",
+"sum": "Sube los vídeos de una carpeta a un webhook de Discord."
+},
+{
+"id": "bip39",
+"name": "BIP39 Wordlists",
+"sum": "Listas de palabras BIP39 en varios idiomas para frases semilla."
+},
+{
+"id": "assetopia",
+"name": "ASSETOPÍA",
+"sum": "Catálogo local de assets para juegos con panel, API y OpenAPI."
+},
+{
+"id": "gamehub",
+"name": "GameHub",
+"sum": "Espacio de trabajo local para producir un videojuego completo."
+},
+{
+"id": "gaussians",
+"name": "Gaussians",
+"sum": "Tu equipo entero como gaussianas: seis lentes, en C++ y Direct3D 11."
+},
+{
+"id": "pagora",
+"name": "Pagora",
+"sum": "Pasarela de pagos en Bitcoin sin custodia, escrita en Rust."
+},
+{
+"id": "sonweb",
+"name": "Soniditos",
+"sum": "Plataforma de música en streaming sobre BeMusic: Laravel, React, Stripe y PayPal."
+},
+{
+"id": "sonios",
+"name": "Soniditos iOS",
+"sum": "App de iOS en Flutter con audio en segundo plano y controles nativos."
+},
+{
+"id": "sonandroid",
+"name": "Soniditos Android",
+"sum": "App de Android en Java para la plataforma Soniditos."
+},
+{
+"id": "sonstudio",
+"name": "Soniditos Estudio",
+"sum": "DAW en el navegador con IA para crear y remasterizar canciones."
+},
+{
+"id": "playlists",
+"name": "Importador de playlists",
+"sum": "Lleva playlists de Spotify al catálogo de Soniditos."
+},
+{
+"id": "teknimal",
+"name": "TEKNIMAL",
+"sum": "Tienda de ropa con QR editable (TOTP) y pago con Bizum (Redsys)."
+},
+{
+"id": "amatista",
+"name": "Amatista",
+"sum": "Un coro que se dirige con las manos ante la cámara (TensorFlow.js)."
+},
+{
+"id": "mogubcli",
+"name": "Mogub CLI",
+"sum": "Terminal con asistente en Rust: Claude, Ollama y servidores OpenAI."
+},
+{
+"id": "3dassets",
+"name": "3D Assets",
+"sum": "Genera modelos 3D desde imágenes o texto (Next.js + Rodin)."
+},
+{
+"id": "runaterra",
+"name": "Runaterra",
+"sum": "Juego web 3D de rol de acción, fan-made e inspirado en League of Legends."
+},
+{
+"id": "rea",
+"name": "REA · herramientas",
+"sum": "Extracción y conversión de assets 3D y audio de juegos a gran escala."
+},
+{
+"id": "webhub",
+"name": "Atlas de Runaterra",
+"sum": "Lore, regiones y mapas reunidos con Next.js, DuckDB y Cheerio."
+},
+{
+"id": "salt",
+"name": "SALTPETER",
+"sum": "Motor en Rust + wgpu que se programa hablando con Claude desde el juego."
+},
+{
+"id": "salitre",
+"name": "SALITRE",
+"sum": "Mundo abierto en 3.ª persona en un barrio mediterráneo. Rust + Vulkan."
+},
+{
+"id": "barco",
+"name": "What the Water Keeps",
+"sum": "Reconstrucción del código de un juego WebGL por ingeniería inversa."
+},
+{
+"id": "anima",
+"name": "Ánima",
+"sum": "Visor de criaturas animadas de WoW y exportación a GLB, FBX y GIF."
+},
+{
+"id": "sandbox",
+"name": "Horizonte",
+"sum": "Sandbox 3D con editor, cámara libre y gizmos (Electron + three.js)."
+},
+{
+"id": "easytoil",
+"name": "EASYTOIL",
+"sum": "Construcción mecánica y supervivencia con físicas reales (three.js + Rapier)."
+},
+{
+"id": "sos",
+"name": "GRAVEWAVE",
+"sum": "Shooter 3D en WebGL2 de oleadas, con lanzador de minijuegos."
+},
+{
+"id": "rito",
+"name": "RITO",
+"sum": "Duelo MOBA 1v1 en pixel art, online."
+},
+{
+"id": "casino",
+"name": "Casino Offline",
+"sum": "15 juegos de casino con motores propios y 151 tests, sin conexión."
+},
+{
+"id": "grimorio",
+"name": "Grimorio",
+"sum": "Lanza hechizos trazando runas en el aire, en una cripta. three.js."
+},
+{
+"id": "inmybrain",
+"name": "In My Brain",
+"sum": "Vive la misma mañana desde la mente de 34 cosas de una cocina."
+},
+{
+"id": "fantasy1",
+"name": "Hilos de Estrella",
+"sum": "Plataformas pixel art con ecos que recuperar."
+},
+{
+"id": "fantasy2",
+"name": "El Último Santuario",
+"sum": "RPG de acción cenital con combate de timing (Phaser 3 y Tiled)."
+},
+{
+"id": "parallax",
+"name": "Musgoluz",
+"sum": "Plataformas con parallax: la senda del mago azul."
+},
+{
+"id": "gato",
+"name": "Gato Callejero",
+"sum": "Un gato ex-agente busca a los 4 agentes del C.A.P. escondidos por el barrio."
+},
+{
+"id": "roguelite",
+"name": "Roguelite",
+"sum": "Action roguelite RPG para navegador: combate, loot y progresión."
+}
+]

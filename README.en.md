@@ -1,35 +1,37 @@
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
-# virtuanista's portfolio
+<a href="https://virtuanista.github.io/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/captura-oscuro.webp"><img src="docs/captura-claro.webp" width="100%" alt="virtuanista's portfolio"></picture></a>
 
-Website with the public projects of [virtuanista](https://github.com/virtuanista): **[virtuanista.github.io](https://virtuanista.github.io/)**.
+<h1 align="center">virtuanista's portfolio</h1>
 
-![virtuanista](img/perfil/portada.png)
-
-A board with filters by type, a table, pending work, activity and a page for each project. No dependencies.
-
-- **Content:** `src/content.mjs` in Spanish (default) and `src/content.en.mjs` in English (`/en/`).
-- **Data:** `node scripts/build.mjs --sync` reads GitHub (dates, commits, languages, CI and releases) and generates `dist/`.
-- **Profile:** the same command generates `dist-profile/README.md` and the figures as SVG (light and dark).
-- **Covers:** `img/t/<id>.webp`, 800×450, one per project.
-- **Publishing:** GitHub Actions, on every push and on Mondays, without creating commits.
-
-## License
-
-Code under [MIT](LICENSE). The screenshots show projects with their own licenses and credits.
+<p align="center">All my projects on one site: the public ones with their status, technology and changes, and the private ones in a showcase.</p>
 
 <p align="center">
-	Repository made by <a href="https://github.com/virtuanista" target="_blank">virtu 🎣</a>
+<a href="https://virtuanista.github.io/en/"><img alt="Website" src="https://img.shields.io/badge/web-virtuanista.github.io-24292f?style=flat-square&logo=github"></a>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-1f6b45?style=flat-square"></a>
+<img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-625d66?style=flat-square">
 </p>
 
-<p align="center">
-	<img src="https://open.soniditos.com/cat_footer.svg" alt="Cat" />
-</p>
+## What's inside
 
-<p align="center">
-	Copyright &copy; 2026
-</p>
+- **Public:** a board with filters by type, a table, open tasks, activity and one sheet per project with screenshots, concept, technology and recent changes.
+- **Private:** a showcase with one card per project (a real screenshot inside its window). The code is not public: ask on LinkedIn.
+- Spanish at `/` and English at `/en/`. Light and dark theme follow the system.
 
-<p align="center">
-	<a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8" alt="MIT License" /></a>
-</p>
+## How it's built
+
+| Piece | Where |
+|:--|:--|
+| Public project content | `src/content.mjs` (Spanish) and `src/content.en.mjs` (English) |
+| Private project list | `src/privados.json` and its cards in `img/privados/` |
+| Public project covers | `img/t/<id>.webp`, 800×450 |
+| GitHub data | `node scripts/build.mjs --sync` reads dates, commits, languages, CI and releases, and builds `dist/` |
+| Publishing | GitHub Actions on every push and on Mondays, without creating commits |
+
+The GitHub profile README is no longer generated here: do not copy `dist-profile/`.
+
+## Licence
+
+Code under [MIT](LICENSE). Screenshots show projects with their own licences and credits.
+
+<p align="center"><sub>Made by <a href="https://github.com/virtuanista">Pepe Alvar</a></sub></p>

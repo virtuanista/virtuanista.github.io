@@ -43,6 +43,8 @@ export const projects = {
 };
 // Textos de la interfaz: español → inglés
 export const UI = {
+  'Privados': 'Private', 'Proyectos con el código privado. Pide acceso o más información': 'Projects with private code. Ask for access or more details', 'por LinkedIn': 'on LinkedIn',
+  'Data & AI Engineer · Madrid · Escucho ofertas en remoto': 'Data & AI Engineer · Madrid · Open to remote offers', 'Datos, IA aplicada, herramientas y 3D': 'Data, applied AI, tools and 3D',
   'virtuanista: proyectos': 'virtuanista: projects', 'Juegos de navegador, herramientas, IA y 3D': 'Browser games, tools, AI and 3D', 'proyectos abiertos con su estado, tecnología y cambios': 'open projects with their status, technology and changes',
   'Estado, concepto y tecnología de': 'Status, concept and technology of', 'proyectos abiertos': 'open projects', 'Ir al panel': 'Skip to projects', 'Enlaces': 'Links', 'Desarrollo · Tecnología · Inteligencia Artificial': 'Development · Technology · Artificial Intelligence',
   'El nombre está escrito con las 60.000 partículas de': 'The name is written with the 60,000 particles of', 'Proyectos abiertos': 'Open projects', 'Con web propia': 'With a website', 'Código': 'Code', 'Ejecuciones correctas': 'Passing runs', 'de': 'of', 'Lenguajes': 'Languages',
