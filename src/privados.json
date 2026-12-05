@@ -20,11 +20,6 @@
 "sum": "De una imagen a una pieza 3D .glb para juego en 3–4 minutos, en local."
 },
 {
-"id": "taskq",
-"name": "TaskQueue",
-"sum": "Cola de tareas que despacha prompts a Claude Code y Codex por MCP."
-},
-{
 "id": "ytmap",
 "name": "Transcript Atlas",
 "sum": "Busca vídeos, los puntúa, los transcribe y los mapea por conceptos."
