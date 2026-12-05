@@ -103,3 +103,12 @@ aside { border-left: 1px solid var(--line); padding-left: 28px; } dl:not(.stats)
 @media (max-width: 860px) { .hgrid, .two-col, .sh-in .two { grid-template-columns: 1fr; } .hwin { display: none; } .feats { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: repeat(3, 1fr); } .stats .wide { grid-column: 1 / -1; } aside { border: 0; padding: 0; } .nav nav { display: none; } .lang { margin-left: auto; } }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hgrid { padding-top: 44px; } .tools { position: static; } .q, .q input { width: 100%; } #count { margin: 0; } .sh-in { padding: 18px; } .sec { padding-top: 56px; } }
+
+/* Página de cada proyecto */
+.crumb { margin: 26px 0 0; font-size: 14px; } .crumb a { color: var(--soft); text-decoration: none; } .crumb a:hover { color: var(--acc); }
+.ph { margin: 22px 0 24px; } .ph h1 { font-size: clamp(36px, 6vw, 56px); margin: 10px 0 6px; } .ph .lead { max-width: 760px; } .ph .pill { display: inline-block; margin-top: 6px; font-size: 12px; }
+.phero img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
+.pp .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-top: 26px; } .pp main h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 22px 0 8px; }
+.pp main ul { padding-left: 20px; } .privbox { margin: 26px 0 0; padding: 22px 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); font-size: 17px; } .privbox p { margin: 0; } .privbox .act { margin-top: 16px; }
+.pp .grid .hd h3 { font-size: 18px; text-transform: none; letter-spacing: -.02em; color: var(--ink); margin: 0; }
+@media (max-width: 860px) { .pp .two { grid-template-columns: 1fr; } }

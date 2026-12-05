@@ -40,7 +40,7 @@ const T = {
     showT: 'Escaparate', showS: n => `Todo lo que he construido: ${n} proyectos. Cada imagen es una captura real dentro de su ventana.`,
     cats: { '': 'Todos', datos: 'Datos e IA', herr: 'Herramientas', apps: 'Apps y plataformas', '3d': '3D y gráficos', juego: 'Juegos' },
     vis: { '': 'Todos', pub: 'Públicos', priv: 'Privados' }, search: 'Buscar', ph: 'SQL, three.js, Rust…', none: 'Ningún proyecto coincide.',
-    pub: 'Público', priv: 'Privado', sheet: 'Ver ficha', code: 'Código', openW: 'Abrir', play: 'Jugar', ask: 'Pedir acceso',
+    pub: 'Público', priv: 'Privado', sheet: 'Ver ficha', more: 'Ver más', page: 'Página del proyecto', all: '← Todos los proyectos', related: 'Más proyectos', privTxt: 'El código es privado. Si te interesa cómo está hecho, escríbeme por LinkedIn y te lo enseño.', askLi: 'Pedir acceso por LinkedIn', code: 'Código', openW: 'Abrir', play: 'Jugar', ask: 'Pedir acceso',
     aboutT: 'Sobre mí', about: ['<b>10 años en datos corporativos</b>, de la web a sistemas y a BI: modelos de datos, SQL sobre grandes volúmenes, <b>ETL con PySpark</b> y cuadros de mando para dirección (los KPIs de un programa corporativo que ahorra ~1,5 M€ al año).',
       '<b>Desde 2025 construyo sistemas con IA</b>: texto a SQL con modelos locales, agentes que investigan con fuentes, servidores <b>MCP</b> y herramientas para trabajar con agentes de código con método (tareas, evidencias, comprobaciones y despliegue).',
       'Me gusta que las cosas se puedan comprobar: <b>usuarios de solo lectura</b>, registros, pruebas automáticas y fuentes citadas.'],
@@ -59,7 +59,7 @@ const T = {
     showT: 'Showcase', showS: n => `Everything I have built: ${n} projects. Each image is a real screenshot inside its window.`,
     cats: { '': 'All', datos: 'Data and AI', herr: 'Tools', apps: 'Apps and platforms', '3d': '3D and graphics', juego: 'Games' },
     vis: { '': 'All', pub: 'Public', priv: 'Private' }, search: 'Search', ph: 'SQL, three.js, Rust…', none: 'No project matches.',
-    pub: 'Public', priv: 'Private', sheet: 'Details', code: 'Code', openW: 'Open', play: 'Play', ask: 'Ask for access',
+    pub: 'Public', priv: 'Private', sheet: 'Details', more: 'More', page: 'Project page', all: '← All projects', related: 'More projects', privTxt: 'The code is private. If you want to see how it is built, message me on LinkedIn and I will show you.', askLi: 'Ask for access on LinkedIn', code: 'Code', openW: 'Open', play: 'Play', ask: 'Ask for access',
     aboutT: 'About me', about: ['<b>10 years in corporate data</b>, from web to systems to BI: data models, SQL over large volumes, <b>PySpark ETL</b> and executive dashboards (KPIs for a company-wide programme that saves ~€1.5M a year).',
       '<b>Since 2025 I build AI systems</b>: text-to-SQL with local models, agents that research with sources, <b>MCP</b> servers and tooling to work with coding agents methodically (tasks, evidence, checks and deployment).',
       'I like things that can be checked: <b>read-only users</b>, logs, automated tests and cited sources.'],
@@ -88,22 +88,24 @@ for (const L of ['es', 'en']) {
   const top = (o, n) => { const s = Object.values(o).reduce((a, b) => a + b, 0) || 1; return Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => [k, v / s]).filter(([, v]) => v >= .005); };
   const bar = o => `<span class="bar">${top(o, 5).map(([k, v]) => `<i style="flex:${v.toFixed(3)};background:${COL[k] ?? COL.otros}"></i>`).join('')}</span>`;
   const commits = pubs.reduce((a, p) => a + (G(p.d)?.commits ?? 0), 0);
-  const pic = (base, alt, w, h, lazy = true) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${A}img/${base}-oscuro.webp"><img${lazy ? ' loading="lazy"' : ''} src="${A}img/${base}-claro.webp" alt="${e(alt)}" width="${w}" height="${h}"></picture>`;
+  const pic = (base, alt, w, h, lazy = true, pre = A) => `<picture><source media="(prefers-color-scheme: dark)" srcset="${pre}img/${base}-oscuro.webp"><img${lazy ? ' loading="lazy"' : ''} src="${pre}img/${base}-claro.webp" alt="${e(alt)}" width="${w}" height="${h}"></picture>`;
   const go = p => p.d?.web ? `<a class="lnk" href="${p.d.web}">${p.cat === 'juego' ? t.play : t.openW} ↗</a>` : '';
-  const card = p => `<article class="card" data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${e((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
-<a class="shot" href="${p.d ? '#' + p.id : LI}" tabindex="-1" aria-hidden="true">${pic('s/' + p.id, '', 600, 380)}</a>
-<div class="body"><div class="hd"><h3>${p.d ? `<a href="#${p.id}">${e(p.n)}</a>` : e(p.n)}</h3><span class="pill ${p.link ? 'pub' : ''}">${p.link ? '● ' + t.pub : '🔒 ' + t.priv}</span></div>
-<p>${e(p.s)}</p><div class="ft">${p.d ? `<a class="lnk" href="#${p.id}">${t.sheet}</a><a class="lnk" href="${p.link}">${t.code} ↗</a>${go(p)}` : `<a class="lnk" href="${LI}">${t.ask} ↗</a>`}</div></div></article>`;
+  const PG = p => `/${en ? 'en/' : ''}p/${p.id}/`;
+  const card = (p, pre = A) => `<article class="card" data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${e((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
+<a class="shot" href="${pre === A && p.d ? '#' + p.id : PG(p)}" tabindex="-1" aria-hidden="true">${pic('s/' + p.id, '', 600, 380, true, pre)}</a>
+<div class="body"><div class="hd"><h3><a href="${pre === A && p.d ? '#' + p.id : PG(p)}">${e(p.n)}</a></h3><span class="pill ${p.link ? 'pub' : ''}">${p.link ? '● ' + t.pub : '🔒 ' + t.priv}</span></div>
+<p>${e(p.s)}</p><div class="ft">${p.d ? `<a class="lnk" href="${pre === A ? '#' + p.id : PG(p)}">${t.sheet}</a><a class="lnk" href="${p.link}">${t.code} ↗</a>${go(p)}` : `<a class="lnk" href="${PG(p)}">${t.more}</a><a class="lnk" href="${LI}">${t.ask} ↗</a>`}</div></div></article>`;
   const feat = p => `<article class="feat"><a href="#${p.id}" class="fimg">${pic('h/' + p.id, p.n, 1600, 760)}</a><div class="fbody"><h3><a href="#${p.id}">${e(p.n)}</a></h3><p>${e(p.s)}</p><p class="chips sm">${p.d.stack.map(s => `<span>${e(s)}</span>`).join('')}</p><div class="ft"><a class="lnk" href="#${p.id}">${t.sheet}</a><a class="lnk" href="${p.link}">${t.code} ↗</a>${go(p)}</div></div></article>`;
   const ci = g => g?.ci ? `<a class="ci ${g.ci.ok ? 'ok' : 'ko'}" href="${g.ci.u}">${g.ci.ok ? t.ok : t.ko}</a>` : t.noci;
-  const sheet = p => { const d = p.d, g = G(d) ?? { lang: {}, last: [] };
-    return `<dialog id="${p.id}" aria-labelledby="t-${p.id}"><div class="sheet"><button class="close" type="button" aria-label="${t.close}">✕</button>
-<div class="sh-hero">${pic('h/' + p.id, p.n, 1600, 760)}</div><div class="sh-in"><h2 id="t-${p.id}">${e(p.n)}</h2><p class="lead">${e(d.sum)}</p>
-<p class="act">${d.web ? `<a class="btn" href="${d.web}">${p.cat === 'juego' ? t.play : t.openW} ↗</a>` : ''}<a class="btn alt" href="${p.link}">${t.code} ↗</a>${g.release ? `<a class="btn alt" href="${p.link}/releases/latest">${t.dl} ${e(g.release)}</a>` : ''}</p>
-<div class="two"><div><h3>${t.why}</h3><p>${e(d.why)}</p><h3>${t.how}</h3><ul>${d.tech.map(x => `<li>${e(x)}</li>`).join('')}</ul><h3>${t.todo}</h3>${d.pend.length ? `<ul class="todo">${d.pend.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : `<p class="soft">${t.nothing}</p>`}</div>
+  const detail = (p, pre = A) => { const d = p.d, g = G(d) ?? { lang: {}, last: [] };
+    return `<div class="two"><div><h3>${t.why}</h3><p>${e(d.why)}</p><h3>${t.how}</h3><ul>${d.tech.map(x => `<li>${e(x)}</li>`).join('')}</ul><h3>${t.todo}</h3>${d.pend.length ? `<ul class="todo">${d.pend.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : `<p class="soft">${t.nothing}</p>`}</div>
 <aside><h3>${t.facts}</h3><dl><dt>${t.tech}</dt><dd>${d.stack.map(e).join(', ')}</dd>${Object.keys(g.lang).length ? `<dt>${t.langs}</dt><dd>${bar(g.lang)}${top(g.lang, 3).map(([k, v]) => `${e(k)} ${Math.round(v * 100)}${t.pc}`).join(', ')}</dd>` : ''}<dt>${t.started}</dt><dd>${day(d.since)}</dd>${g.pushed ? `<dt>${t.lastc}</dt><dd>${day(g.pushed)}</dd>` : ''}<dt>Commits</dt><dd>${g.commits ?? '—'}</dd><dt>${t.ci}</dt><dd>${ci(g)}</dd><dt>${t.lic}</dt><dd>${g.license === 'NOASSERTION' ? t.mixed : g.license ?? '—'}</dd></dl>
 ${g.last.length ? `<h3>${t.changes}</h3><ol class="log">${g.last.map(c => `<li><time datetime="${c.d}">${day(c.d)}</time><a href="${c.u}">${e(c.m)}</a></li>`).join('')}</ol>` : ''}</aside></div>
-${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${A}img/${i}.webp"><img loading="lazy" src="${A}img/${i}.webp" alt="${e(p.n)}, ${t.shot} ${k + 1}"></a>`).join('')}</div>` : ''}</div></div></dialog>`; };
+${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${i}.webp"><img loading="lazy" src="${pre}img/${i}.webp" alt="${e(p.n)}, ${t.shot} ${k + 1}"></a>`).join('')}</div>` : ''}`; };
+  const acts = p => { const d = p.d, g = G(d) ?? {}; return `${d.web ? `<a class="btn" href="${d.web}">${p.cat === 'juego' ? t.play : t.openW} ↗</a>` : ''}<a class="btn alt" href="${p.link}">${t.code} ↗</a>${g.release ? `<a class="btn alt" href="${p.link}/releases/latest">${t.dl} ${e(g.release)}</a>` : ''}`; };
+  const sheet = p => `<dialog id="${p.id}" aria-labelledby="t-${p.id}"><div class="sheet"><button class="close" type="button" aria-label="${t.close}">✕</button>
+<div class="sh-hero">${pic('h/' + p.id, p.n, 1600, 760)}</div><div class="sh-in"><h2 id="t-${p.id}">${e(p.n)}</h2><p class="lead">${e(p.d.sum)}</p>
+<p class="act">${acts(p)}<a class="btn alt" href="${PG(p)}">${t.page}</a></p>${detail(p)}</div></div></dialog>`;
   const cats = Object.entries(t.cats);
   const html = `<!doctype html>
 <html lang="${L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,5 +143,29 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${A}img/${i}
 ${pubs.map(sheet).join('\n')}
 </body></html>`;
   fs.writeFileSync(P(en ? 'dist/en/index.html' : 'dist/index.html'), html);
+  // Página propia de cada proyecto (/p/<id>/): es la que se comparte en LinkedIn, con su imagen y su texto.
+  for (const p of list) {
+    const url = SITE.slice(0, -1) + PG(p), other = `/${en ? '' : 'en/'}p/${p.id}/`, img = `${SITE}img/og/${p.id}${en ? '-en' : ''}.jpg`;
+    const title = `${p.n} · Pepe Alvar`, rel = list.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => !!b.link - !!a.link).slice(0, 4);
+    const pageHtml = `<!doctype html>
+<html lang="${L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}</title><meta name="description" content="${e(p.s)}"><meta name="color-scheme" content="dark light"><meta name="author" content="Pepe Alvar">
+<meta property="og:type" content="article"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(p.s)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${url}"><link rel="alternate" hreflang="es" href="${SITE}p/${p.id}/"><link rel="alternate" hreflang="en" href="${SITE}en/p/${p.id}/">
+<link rel="icon" href="/img/avatar.png"><link rel="stylesheet" href="/style.css"></head><body class="pp">
+<header class="nav"><div class="wrap"><a class="me" href="/${en ? 'en/' : ''}"><img src="/img/avatar.png" alt="" width="28" height="28">Pepe Alvar</a>
+<nav aria-label="${t.nav[0]}"><a href="/${en ? 'en/' : ''}#proyectos">${t.nav[0]}</a><a href="/${en ? 'en/' : ''}#sobre-mi">${t.nav[1]}</a><a href="/${en ? 'en/' : ''}#contacto">${t.nav[3]}</a></nav>
+<span class="lang">${en ? `<a href="${other}" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>` : `<b aria-current="true">ES</b><a href="${other}" lang="en" hreflang="en">EN</a>`}</span></div></header>
+<main class="wrap"><p class="crumb"><a href="/${en ? 'en/' : ''}#proyectos">${t.all}</a></p>
+<header class="ph"><p class="eyebrow">${t.cats[p.cat]}</p><h1>${e(p.n)}</h1><p class="lead">${e(p.d ? p.d.sum : p.s)}</p><p><span class="pill ${p.link ? 'pub' : ''}">${p.link ? '● ' + t.pub : '🔒 ' + t.priv}</span></p></header>
+<div class="phero">${p.d ? pic('h/' + p.id, p.n, 1600, 760, false, '/') : pic('s/' + p.id, p.n, 600, 380, false, '/')}</div>
+${p.d ? `<p class="act">${acts(p)}</p>${detail(p, '/')}` : `<div class="privbox"><p>${t.privTxt}</p><p class="act"><a class="btn" href="${LI}">${t.askLi} ↗</a></p></div>`}
+${rel.length ? `<section class="sec"><h2>${t.related}: ${t.cats[p.cat]}</h2><div class="grid">${rel.map(x => card(x, '/')).join('')}</div></section>` : ''}
+<section class="sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="/${en ? 'en/' : ''}">${t.see}</a></p></div></section>
+</main><footer class="wrap"><p>© 2026 Pepe Alvar</p><p><a href="/${en ? 'en/' : ''}">virtuanista.github.io</a></p></footer></body></html>`;
+    fs.mkdirSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/`), { recursive: true });
+    fs.writeFileSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/index.html`), pageHtml);
+  }
+
   console.log(L, list.length, 'proyectos,', pubs.length, 'públicos,', commits, 'commits');
 }
