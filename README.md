@@ -14,7 +14,7 @@
 
 ## Qué hay
 
-- **Públicos:** tablero con filtros por tipo, tabla, pendientes, actividad y una ficha por proyecto con capturas, concepto, tecnología y últimos cambios.
+- **Públicos:** tarjetas con filtros por tipo y buscador, y una ficha por proyecto con capturas, concepto, tecnología y últimos cambios.
 - **Privados:** escaparate con una tarjeta por proyecto (captura real en su ventana). El código no es público: se pide por LinkedIn.
 - Español en `/` e inglés en `/en/`. Tema claro y oscuro según el sistema.
 

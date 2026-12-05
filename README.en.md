@@ -14,7 +14,7 @@
 
 ## What's inside
 
-- **Public:** a board with filters by type, a table, open tasks, activity and one sheet per project with screenshots, concept, technology and recent changes.
+- **Public:** cards with filters by type and a search box, and one sheet per project with screenshots, concept, technology and recent changes.
 - **Private:** a showcase with one card per project (a real screenshot inside its window). The code is not public: ask on LinkedIn.
 - Spanish at `/` and English at `/en/`. Light and dark theme follow the system.
 
