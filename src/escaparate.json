@@ -1,13 +1,193 @@
 [
 {
-"id": "llmql",
-"name": "LLMQL",
-"name_en": "LLMQL",
-"sum": "Pregunta a tu base de datos en lenguaje natural: SQL de solo lectura y auditado.",
-"sum_en": "Ask your database in plain language: read-only, audited SQL.",
+"id": "ecos",
+"name": "ECOS",
+"name_en": "ECOS",
+"sum": "Memoria local de tus conversaciones con IA: busca, mide costes y pregunta.",
+"sum_en": "Local memory of your AI conversations: search, track costs and ask.",
 "cat": "datos",
-"link": "https://github.com/virtuanista/llmql",
+"link": null,
+"kind": "app"
+},
+{
+"id": "pagora",
+"name": "Pagora",
+"name_en": "Pagora",
+"sum": "Pasarela de pagos en Bitcoin sin custodia, escrita en Rust.",
+"sum_en": "Non-custodial Bitcoin payment gateway, written in Rust.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "teknimal",
+"name": "TEKNIMAL",
+"name_en": "TEKNIMAL",
+"sum": "Tienda de ropa con QR editable (TOTP) y pago con Bizum (Redsys).",
+"sum_en": "Clothing shop with editable QR (TOTP) and Bizum payments (Redsys).",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "amatista",
+"name": "Amatista",
+"name_en": "Amatista",
+"sum": "Un coro que se dirige con las manos ante la cámara (TensorFlow.js).",
+"sum_en": "A choir you conduct with your hands in front of the camera (TensorFlow.js).",
+"cat": "apps",
+"link": null,
 "kind": "term"
+},
+{
+"id": "voces",
+"name": "Laboratorio de voces",
+"name_en": "Voice Lab",
+"sum": "Laboratorio local de voces e IA: varios modelos a la vez, agentes, atención y un transformer en 3D.",
+"sum_en": "Local voice and AI lab: several models at once, agents, attention and a 3D transformer.",
+"cat": "datos",
+"link": null,
+"kind": "term"
+},
+{
+"id": "mogubcli",
+"name": "Mogub CLI",
+"name_en": "Mogub CLI",
+"sum": "Terminal con asistente en Rust: Claude, Ollama y servidores OpenAI.",
+"sum_en": "Terminal with an assistant in Rust: Claude, Ollama and OpenAI servers.",
+"cat": "herr",
+"link": null,
+"kind": "term"
+},
+{
+"id": "sonstudio",
+"name": "Soniditos Estudio",
+"name_en": "Soniditos Studio",
+"sum": "DAW en el navegador con IA para crear y remasterizar canciones.",
+"sum_en": "In-browser DAW with AI to create and remaster songs.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "plato",
+"name": "Plató",
+"name_en": "Plató",
+"sum": "Tu canal de YouTube en piloto automático: crea, programa, publica y emite.",
+"sum_en": "Your YouTube channel on autopilot: create, schedule, publish and stream.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "salt",
+"name": "SALTPETER",
+"name_en": "SALTPETER",
+"sum": "Motor en Rust + wgpu que se programa hablando con Claude desde el juego.",
+"sum_en": "Rust + wgpu engine you program by talking to Claude from inside the game.",
+"cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "mogubskill",
+"name": "Skills Mogub",
+"name_en": "Mogub Skills",
+"sum": "Skills para Claude Code: Jaspe programa en tu web, Walktra traduce en local y Hyperlapse graba el avance.",
+"sum_en": "Claude Code skills: Jaspe codes in your site, Walktra translates locally and Hyperlapse records progress.",
+"cat": "herr",
+"link": null,
+"kind": "movil"
+},
+{
+"id": "mogub",
+"name": "MOGUB",
+"name_en": "MOGUB",
+"sum": "Estudio de IA local: modelos, escritorio, extensión, CLI en Rust y MCP.",
+"sum_en": "Local AI studio: models, desktop, extension, Rust CLI and MCP.",
+"cat": "herr",
+"link": "https://github.com/mogubstudio/mogub",
+"kind": "app"
+},
+{
+"id": "prisma",
+"name": "Prisma",
+"name_en": "Prisma",
+"sum": "Habla y trabaja con Claude en un espacio 3D donde las carpetas son cubos.",
+"sum_en": "Talk and work with Claude in a 3D space where folders are cubes.",
+"cat": "herr",
+"link": "https://github.com/vxtop/prisma",
+"kind": "web"
+},
+{
+"id": "vision",
+"name": "VISION",
+"name_en": "VISION",
+"sum": "Interfaces hechas solo de puntos gaussianos, con estudio y versión Pro.",
+"sum_en": "Interfaces made only of Gaussian points, with a studio and a Pro version.",
+"cat": "3d",
+"link": "https://github.com/virtuanista/vision",
+"kind": "web"
+},
+{
+"id": "parkour",
+"name": "Parkour Template",
+"name_en": "Parkour Template",
+"sum": "Plantilla abierta de parkour en 3.ª persona: vault, cornisas y wall run.",
+"sum_en": "Open third-person parkour template: vault, ledges and wall run.",
+"cat": "3d",
+"link": "https://github.com/virtuanista/parkour-template",
+"kind": "web"
+},
+{
+"id": "pdf",
+"name": "Unir PDF",
+"name_en": "Merge PDF",
+"sum": "Une varios PDF en uno desde una página local, sin subir nada.",
+"sum_en": "Merges several PDFs into one from a local page, uploading nothing.",
+"cat": "herr",
+"link": null,
+"kind": "web"
+},
+{
+"id": "qr",
+"name": "QR Code",
+"name_en": "QR Code",
+"sum": "Códigos QR personalizados en el navegador: colores, formas, logo, PNG y SVG.",
+"sum_en": "Custom QR codes in the browser: colours, shapes, logo, PNG and SVG.",
+"cat": "herr",
+"link": null,
+"kind": "web"
+},
+{
+"id": "salitre",
+"name": "SALITRE",
+"name_en": "SALITRE",
+"sum": "Mundo abierto en 3.ª persona en un barrio mediterráneo. Rust + Vulkan.",
+"sum_en": "Third-person open world in a Mediterranean neighbourhood. Rust + Vulkan.",
+"cat": "3d",
+"link": null,
+"kind": "app"
+},
+{
+"id": "3df",
+"name": "3DF Forge",
+"name_en": "3DF Forge",
+"sum": "Assets de juego con IA: imagen, Gaussian Splat y GLB PBR en tu GPU.",
+"sum_en": "AI game assets: image, Gaussian Splat and PBR GLB on your GPU.",
+"cat": "3d",
+"link": null,
+"kind": "web"
+},
+{
+"id": "grimorio",
+"name": "Grimorio",
+"name_en": "Grimorio",
+"sum": "Lanza hechizos trazando runas en el aire, en una cripta. three.js.",
+"sum_en": "Cast spells by drawing runes in the air, in a crypt. three.js.",
+"cat": "juego",
+"link": null,
+"kind": "web"
 },
 {
 "id": "dataminer",
@@ -30,6 +210,66 @@
 "kind": "web"
 },
 {
+"id": "videopipe",
+"name": "VIDEOPIPE Studio",
+"name_en": "VIDEOPIPE Studio",
+"sum": "Vídeos cortos listos para publicar: guion con IA, voz, subtítulos y portada.",
+"sum_en": "Short videos ready to publish: AI script, voice, subtitles and cover.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "gaussians",
+"name": "Gaussians",
+"name_en": "Gaussians",
+"sum": "Tu equipo entero como gaussianas: seis lentes, en C++ y Direct3D 11.",
+"sum_en": "Your whole computer as Gaussians: six lenses, in C++ and Direct3D 11.",
+"cat": "herr",
+"link": null,
+"kind": "app"
+},
+{
+"id": "pandora",
+"name": "PANDORA",
+"name_en": "PANDORA",
+"sum": "Imagen y vídeo con IA en local y sin internet, en una sola interfaz.",
+"sum_en": "AI image and video, local and offline, in a single interface.",
+"cat": "3d",
+"link": null,
+"kind": "web"
+},
+{
+"id": "forja",
+"name": "FORJA",
+"name_en": "FORJA",
+"sum": "De una imagen a una pieza 3D .glb para juego en 3–4 minutos, en local.",
+"sum_en": "From one image to a game-ready 3D .glb in 3-4 minutes, locally.",
+"cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "restauracion",
+"name": "Restauración WebGL",
+"name_en": "WebGL Restoration",
+"sum": "Restauración de un juego WebGL, trabajo a medida.",
+"sum_en": "Restoration of a WebGL game, custom work.",
+"cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "gamehub",
+"name": "GameHub",
+"name_en": "GameHub",
+"sum": "Espacio de trabajo local para producir un videojuego completo.",
+"sum_en": "Local workspace to produce a complete video game.",
+"cat": "3d",
+"link": null,
+"kind": "web"
+},
+{
 "id": "agent",
 "name": "agent-test",
 "name_en": "agent-test",
@@ -38,66 +278,6 @@
 "cat": "datos",
 "link": "https://github.com/virtuanista/agent-test",
 "kind": "term"
-},
-{
-"id": "vector",
-"name": "Vector Explorer",
-"name_en": "Vector Explorer",
-"sum": "Extrae los embeddings de un modelo de lenguaje y los explora en 3D.",
-"sum_en": "Extracts a language model's embeddings and explores them in 3D.",
-"cat": "datos",
-"link": "https://github.com/virtuanista/vector-explorer",
-"kind": "web"
-},
-{
-"id": "vxtop",
-"name": "vxtop",
-"name_en": "vxtop",
-"sum": "Observatorio 3D de tu equipo, de solo lectura, abierto a agentes por MCP.",
-"sum_en": "Read-only 3D observatory of your computer, open to agents over MCP.",
-"cat": "herr",
-"link": "https://github.com/vxtop/vxtop",
-"kind": "web"
-},
-{
-"id": "prisma",
-"name": "Prisma",
-"name_en": "Prisma",
-"sum": "Habla y trabaja con Claude en un espacio 3D donde las carpetas son cubos.",
-"sum_en": "Talk and work with Claude in a 3D space where folders are cubes.",
-"cat": "herr",
-"link": "https://github.com/vxtop/prisma",
-"kind": "web"
-},
-{
-"id": "sondesk",
-"name": "Soniditos Desktop",
-"name_en": "Soniditos Desktop",
-"sum": "Cliente de escritorio de Soniditos con actualización automática y Discord.",
-"sum_en": "Soniditos desktop client with automatic updates and Discord.",
-"cat": "apps",
-"link": "https://github.com/soniditos/soniditos-desktop",
-"kind": "app"
-},
-{
-"id": "vision",
-"name": "VISION",
-"name_en": "VISION",
-"sum": "Interfaces hechas solo de puntos gaussianos, con estudio y versión Pro.",
-"sum_en": "Interfaces made only of Gaussian points, with a studio and a Pro version.",
-"cat": "3d",
-"link": "https://github.com/virtuanista/vision",
-"kind": "web"
-},
-{
-"id": "parkour",
-"name": "Parkour Template",
-"name_en": "Parkour Template",
-"sum": "Plantilla abierta de parkour en 3.ª persona: vault, cornisas y wall run.",
-"sum_en": "Open third-person parkour template: vault, ledges and wall run.",
-"cat": "3d",
-"link": "https://github.com/virtuanista/parkour-template",
-"kind": "web"
 },
 {
 "id": "neon",
@@ -150,52 +330,182 @@
 "kind": "web"
 },
 {
-"id": "mogub",
-"name": "MOGUB",
-"name_en": "MOGUB",
-"sum": "Estudio de IA local: modelos, escritorio, extensión, CLI en Rust y MCP.",
-"sum_en": "Local AI studio: models, desktop, extension, Rust CLI and MCP.",
-"cat": "herr",
-"link": "https://github.com/mogubstudio/mogub",
-"kind": "app"
-},
-{
-"id": "ecos",
-"name": "ECOS",
-"name_en": "ECOS",
-"sum": "Memoria local de tus conversaciones con IA: busca, mide costes y pregunta.",
-"sum_en": "Local memory of your AI conversations: search, track costs and ask.",
+"id": "feelings",
+"name": "Feelings Classifier",
+"name_en": "Feelings Classifier",
+"sum": "Clasificador de sentimientos en pocas líneas con Transformers.",
+"sum_en": "Sentiment classifier in a few lines with Transformers.",
 "cat": "datos",
 "link": null,
+"kind": "web"
+},
+{
+"id": "easytoil",
+"name": "EASYTOIL",
+"name_en": "EASYTOIL",
+"sum": "Construcción mecánica y supervivencia con físicas reales (three.js + Rapier).",
+"sum_en": "Mechanical building and survival with real physics (three.js + Rapier).",
+"cat": "juego",
+"link": null,
 "kind": "app"
 },
 {
-"id": "pandora",
-"name": "PANDORA",
-"name_en": "PANDORA",
-"sum": "Imagen y vídeo con IA en local y sin internet, en una sola interfaz.",
-"sum_en": "AI image and video, local and offline, in a single interface.",
-"cat": "3d",
+"id": "rito",
+"name": "RITO",
+"name_en": "RITO",
+"sum": "Duelo 1v1 en pixel art, online, trabajo a medida.",
+"sum_en": "Online 1v1 pixel art duel, custom work.",
+"cat": "juego",
+"link": null,
+"kind": "term"
+},
+{
+"id": "inmybrain",
+"name": "In My Brain",
+"name_en": "In My Brain",
+"sum": "Vive la misma mañana desde la mente de 34 cosas de una cocina.",
+"sum_en": "Live the same morning from the mind of 34 things in a kitchen.",
+"cat": "juego",
 "link": null,
 "kind": "web"
 },
 {
-"id": "3df",
-"name": "3DF Forge",
-"name_en": "3DF Forge",
-"sum": "Assets de juego con IA: imagen, Gaussian Splat y GLB PBR en tu GPU.",
-"sum_en": "AI game assets: image, Gaussian Splat and PBR GLB on your GPU.",
-"cat": "3d",
+"id": "gato",
+"name": "Gato Callejero",
+"name_en": "Gato Callejero",
+"sum": "Un gato busca a 4 agentes escondidos por el barrio.",
+"sum_en": "A cat looks for 4 agents hiding around the neighbourhood.",
+"cat": "juego",
 "link": null,
+"kind": "app"
+},
+{
+"id": "vxtop",
+"name": "vxtop",
+"name_en": "vxtop",
+"sum": "Observatorio 3D de tu equipo, de solo lectura, abierto a agentes por MCP.",
+"sum_en": "Read-only 3D observatory of your computer, open to agents over MCP.",
+"cat": "herr",
+"link": "https://github.com/vxtop/vxtop",
 "kind": "web"
 },
 {
-"id": "forja",
-"name": "FORJA",
-"name_en": "FORJA",
-"sum": "De una imagen a una pieza 3D .glb para juego en 3–4 minutos, en local.",
-"sum_en": "From one image to a game-ready 3D .glb in 3-4 minutes, locally.",
+"id": "assetopia",
+"name": "ASSETOPÍA",
+"name_en": "ASSETOPÍA",
+"sum": "Catálogo local de assets para juegos con panel, API y OpenAPI.",
+"sum_en": "Local game asset catalogue with a panel, API and OpenAPI.",
 "cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "sandbox",
+"name": "Horizonte",
+"name_en": "Horizonte",
+"sum": "Sandbox 3D con editor, cámara libre y gizmos (Electron + three.js).",
+"sum_en": "3D sandbox with editor, free camera and gizmos (Electron + three.js).",
+"cat": "3d",
+"link": null,
+"kind": "app"
+},
+{
+"id": "fantasy2",
+"name": "El Último Santuario",
+"name_en": "El Último Santuario",
+"sum": "RPG de acción cenital con combate de timing (Phaser 3 y Tiled).",
+"sum_en": "Top-down action RPG with timing-based combat (Phaser 3 and Tiled).",
+"cat": "juego",
+"link": null,
+"kind": "app"
+},
+{
+"id": "fantasy1",
+"name": "Hilos de Estrella",
+"name_en": "Hilos de Estrella",
+"sum": "Plataformas pixel art con ecos que recuperar.",
+"sum_en": "Pixel art platformer with echoes to recover.",
+"cat": "juego",
+"link": null,
+"kind": "app"
+},
+{
+"id": "parallax",
+"name": "Musgoluz",
+"name_en": "Musgoluz",
+"sum": "Plataformas con parallax: la senda del mago azul.",
+"sum_en": "Parallax platformer: the path of the blue mage.",
+"cat": "juego",
+"link": null,
+"kind": "app"
+},
+{
+"id": "roguelite",
+"name": "Roguelite",
+"name_en": "Roguelite",
+"sum": "Action roguelite RPG para navegador: combate, loot y progresión.",
+"sum_en": "Browser action roguelite RPG: combat, loot and progression.",
+"cat": "juego",
+"link": null,
+"kind": "term"
+},
+{
+"id": "rea",
+"name": "REA · herramientas",
+"name_en": "REA tools",
+"sum": "Conversión de assets 3D y audio a gran escala, trabajo a medida.",
+"sum_en": "Large-scale 3D asset and audio conversion, custom work.",
+"cat": "herr",
+"link": null,
+"kind": "term"
+},
+{
+"id": "mesa",
+"name": "Juegos de mesa",
+"name_en": "Table Games",
+"sum": "Juegos de cartas y mesa con motores propios y 151 tests.",
+"sum_en": "Card and table games with their own engines and 151 tests.",
+"cat": "juego",
+"link": null,
+"kind": "term"
+},
+{
+"id": "vgen",
+"name": "Video Generator",
+"name_en": "Video Generator",
+"sum": "Vídeos verticales con Remotion a partir de audios: tinta, acuarela y subtítulos.",
+"sum_en": "Vertical videos from audio with Remotion: ink, watercolour and subtitles.",
+"cat": "apps",
+"link": null,
+"kind": "movil"
+},
+{
+"id": "atlasf",
+"name": "Atlas de fantasía",
+"name_en": "Fantasy Atlas",
+"sum": "Atlas web de regiones y mapas con Next.js y DuckDB, trabajo a medida.",
+"sum_en": "Web atlas of regions and maps with Next.js and DuckDB, custom work.",
+"cat": "apps",
+"link": null,
+"kind": "term"
+},
+{
+"id": "anima",
+"name": "Ánima",
+"name_en": "Ánima",
+"sum": "Visor de criaturas 3D animadas con exportación a GLB, FBX y GIF.",
+"sum_en": "Animated 3D creature viewer with GLB, FBX and GIF export.",
+"cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "rpg3d",
+"name": "RPG 3D web",
+"name_en": "3D Web RPG",
+"sum": "Juego web 3D de rol de acción, trabajo a medida.",
+"sum_en": "3D action RPG for the web, custom work.",
+"cat": "juego",
 "link": null,
 "kind": "term"
 },
@@ -205,6 +515,116 @@
 "name_en": "Transcript Atlas",
 "sum": "Busca vídeos, los puntúa, los transcribe y los mapea por conceptos.",
 "sum_en": "Finds videos, scores them, transcribes them and maps them by concept.",
+"cat": "datos",
+"link": null,
+"kind": "term"
+},
+{
+"id": "crm",
+"name": "CRM local",
+"name_en": "Local CRM",
+"sum": "CRM de personas en Python y DuckDB: duplicados, etiquetas y exportación.",
+"sum_en": "People CRM in Python and DuckDB: duplicates, tags and export.",
+"cat": "datos",
+"link": null,
+"kind": "term"
+},
+{
+"id": "sonios",
+"name": "Soniditos iOS",
+"name_en": "Soniditos iOS",
+"sum": "App de iOS en Flutter con audio en segundo plano y controles nativos.",
+"sum_en": "iOS app in Flutter with background audio and native controls.",
+"cat": "apps",
+"link": null,
+"kind": "movil"
+},
+{
+"id": "sonweb",
+"name": "Soniditos",
+"name_en": "Soniditos",
+"sum": "Plataforma de música en streaming: Laravel, React, Stripe y PayPal.",
+"sum_en": "Music streaming platform: Laravel, React, Stripe and PayPal.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "sonandroid",
+"name": "Soniditos Android",
+"name_en": "Soniditos Android",
+"sum": "App de Android en Java para la plataforma Soniditos.",
+"sum_en": "Android app in Java for the Soniditos platform.",
+"cat": "apps",
+"link": null,
+"kind": "term"
+},
+{
+"id": "ollamat",
+"name": "Ollama Tunner",
+"name_en": "Ollama Tunner",
+"sum": "Interfaz Gradio para crear modelos de Ollama con tu prompt y parámetros.",
+"sum_en": "Gradio interface to build Ollama models with your prompt and parameters.",
+"cat": "datos",
+"link": null,
+"kind": "term"
+},
+{
+"id": "discordm",
+"name": "Discord Media",
+"name_en": "Discord Media",
+"sum": "Sube los vídeos de una carpeta a un webhook de Discord.",
+"sum_en": "Uploads the videos in a folder to a Discord webhook.",
+"cat": "herr",
+"link": null,
+"kind": "term"
+},
+{
+"id": "autopost",
+"name": "Post Generator",
+"name_en": "Post Generator",
+"sum": "Genera publicaciones de LinkedIn con IA a partir de una noticia.",
+"sum_en": "Generates LinkedIn posts with AI from a news article.",
+"cat": "apps",
+"link": null,
+"kind": "web"
+},
+{
+"id": "bip39",
+"name": "BIP39 Wordlists",
+"name_en": "BIP39 Wordlists",
+"sum": "Listas de palabras BIP39 en varios idiomas para frases semilla.",
+"sum_en": "BIP39 word lists in several languages for seed phrases.",
+"cat": "herr",
+"link": null,
+"kind": "term"
+},
+{
+"id": "3dassets",
+"name": "3D Assets",
+"name_en": "3D Assets",
+"sum": "Genera modelos 3D desde imágenes o texto (Next.js + Rodin).",
+"sum_en": "Generates 3D models from images or text (Next.js + Rodin).",
+"cat": "3d",
+"link": null,
+"kind": "term"
+},
+{
+"id": "sondesk",
+"name": "Soniditos Desktop",
+"name_en": "Soniditos Desktop",
+"sum": "Cliente de escritorio de Soniditos con actualización automática y Discord.",
+"sum_en": "Soniditos desktop client with automatic updates and Discord.",
+"cat": "apps",
+"link": "https://github.com/soniditos/soniditos-desktop",
+"kind": "app"
+},
+{
+"id": "n8n",
+"name": "n8n Extract",
+"name_en": "n8n Extract",
+"sum": "Descarga y organiza más de 3.600 workflows públicos de n8n.",
+"sum_en": "Downloads and organises more than 3,600 public n8n workflows.",
 "cat": "datos",
 "link": null,
 "kind": "term"
@@ -220,23 +640,13 @@
 "kind": "web"
 },
 {
-"id": "ollamat",
-"name": "Ollama Tunner",
-"name_en": "Ollama Tunner",
-"sum": "Interfaz Gradio para crear modelos de Ollama con tu prompt y parámetros.",
-"sum_en": "Gradio interface to build Ollama models with your prompt and parameters.",
+"id": "vector",
+"name": "Vector Explorer",
+"name_en": "Vector Explorer",
+"sum": "Extrae los embeddings de un modelo de lenguaje y los explora en 3D.",
+"sum_en": "Extracts a language model's embeddings and explores them in 3D.",
 "cat": "datos",
-"link": null,
-"kind": "term"
-},
-{
-"id": "feelings",
-"name": "Feelings Classifier",
-"name_en": "Feelings Classifier",
-"sum": "Clasificador de sentimientos en pocas líneas con Transformers.",
-"sum_en": "Sentiment classifier in a few lines with Transformers.",
-"cat": "datos",
-"link": null,
+"link": "https://github.com/virtuanista/vector-explorer",
 "kind": "web"
 },
 {
@@ -250,72 +660,32 @@
 "kind": "movil"
 },
 {
-"id": "vgen",
-"name": "Video Generator",
-"name_en": "Video Generator",
-"sum": "Vídeos verticales con Remotion a partir de audios: tinta, acuarela y subtítulos.",
-"sum_en": "Vertical videos from audio with Remotion: ink, watercolour and subtitles.",
-"cat": "apps",
-"link": null,
-"kind": "movil"
-},
-{
-"id": "videopipe",
-"name": "VIDEOPIPE Studio",
-"name_en": "VIDEOPIPE Studio",
-"sum": "Vídeos cortos listos para publicar: guion con IA, voz, subtítulos y portada.",
-"sum_en": "Short videos ready to publish: AI script, voice, subtitles and cover.",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "plato",
-"name": "Plató",
-"name_en": "Plató",
-"sum": "Tu canal de YouTube en piloto automático: crea, programa, publica y emite.",
-"sum_en": "Your YouTube channel on autopilot: create, schedule, publish and stream.",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "autopost",
-"name": "Post Generator",
-"name_en": "Post Generator",
-"sum": "Genera publicaciones de LinkedIn con IA a partir de una noticia.",
-"sum_en": "Generates LinkedIn posts with AI from a news article.",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "crm",
-"name": "CRM local",
-"name_en": "Local CRM",
-"sum": "CRM de personas en Python y DuckDB: duplicados, etiquetas y exportación.",
-"sum_en": "People CRM in Python and DuckDB: duplicates, tags and export.",
-"cat": "datos",
+"id": "documentos",
+"name": "Gestor de documentos",
+"name_en": "Document Manager",
+"sum": "Utilidad para organizar enlaces de documentos, trabajo a medida.",
+"sum_en": "Utility to organise document links, custom work.",
+"cat": "herr",
 "link": null,
 "kind": "term"
 },
 {
-"id": "n8n",
-"name": "n8n Extract",
-"name_en": "n8n Extract",
-"sum": "Descarga y organiza más de 3.600 workflows públicos de n8n.",
-"sum_en": "Downloads and organises more than 3,600 public n8n workflows.",
+"id": "chatgptw",
+"name": "ChatGPT Walker",
+"name_en": "ChatGPT Walker",
+"sum": "Convierte tu exportación de ChatGPT en Markdown para Obsidian.",
+"sum_en": "Turns your ChatGPT export into Markdown for Obsidian.",
 "cat": "datos",
 "link": null,
-"kind": "term"
+"kind": "web"
 },
 {
-"id": "leads",
-"name": "Leads Finder",
-"name_en": "Leads Finder",
-"sum": "Herramienta de prospección comercial, trabajo a medida.",
-"sum_en": "Sales prospecting tool, custom work.",
-"cat": "datos",
+"id": "archivo",
+"name": "Archivo de vídeo",
+"name_en": "Video Archive",
+"sum": "Utilidad para archivar vídeos, trabajo a medida.",
+"sum_en": "Video archiving utility, custom work.",
+"cat": "herr",
 "link": null,
 "kind": "term"
 },
@@ -340,164 +710,14 @@
 "kind": "web"
 },
 {
-"id": "chatgptw",
-"name": "ChatGPT Walker",
-"name_en": "ChatGPT Walker",
-"sum": "Convierte tu exportación de ChatGPT en Markdown para Obsidian.",
-"sum_en": "Turns your ChatGPT export into Markdown for Obsidian.",
+"id": "leads",
+"name": "Leads Finder",
+"name_en": "Leads Finder",
+"sum": "Herramienta de prospección comercial, trabajo a medida.",
+"sum_en": "Sales prospecting tool, custom work.",
 "cat": "datos",
 "link": null,
-"kind": "web"
-},
-{
-"id": "pdf",
-"name": "Unir PDF",
-"name_en": "Merge PDF",
-"sum": "Une varios PDF en uno desde una página local, sin subir nada.",
-"sum_en": "Merges several PDFs into one from a local page, uploading nothing.",
-"cat": "herr",
-"link": null,
-"kind": "web"
-},
-{
-"id": "qr",
-"name": "QR Code",
-"name_en": "QR Code",
-"sum": "Códigos QR personalizados en el navegador: colores, formas, logo, PNG y SVG.",
-"sum_en": "Custom QR codes in the browser: colours, shapes, logo, PNG and SVG.",
-"cat": "herr",
-"link": null,
-"kind": "web"
-},
-{
-"id": "password",
-"name": "Password Generator",
-"name_en": "Password Generator",
-"sum": "Contraseñas seguras desde la terminal con el generador criptográfico.",
-"sum_en": "Secure passwords from the terminal with the cryptographic generator.",
-"cat": "herr",
-"link": null,
-"kind": "web"
-},
-{
-"id": "archivo",
-"name": "Archivo de vídeo",
-"name_en": "Video Archive",
-"sum": "Utilidad para archivar vídeos, trabajo a medida.",
-"sum_en": "Video archiving utility, custom work.",
-"cat": "herr",
-"link": null,
 "kind": "term"
-},
-{
-"id": "documentos",
-"name": "Gestor de documentos",
-"name_en": "Document Manager",
-"sum": "Utilidad para organizar enlaces de documentos, trabajo a medida.",
-"sum_en": "Utility to organise document links, custom work.",
-"cat": "herr",
-"link": null,
-"kind": "term"
-},
-{
-"id": "discordm",
-"name": "Discord Media",
-"name_en": "Discord Media",
-"sum": "Sube los vídeos de una carpeta a un webhook de Discord.",
-"sum_en": "Uploads the videos in a folder to a Discord webhook.",
-"cat": "herr",
-"link": null,
-"kind": "term"
-},
-{
-"id": "bip39",
-"name": "BIP39 Wordlists",
-"name_en": "BIP39 Wordlists",
-"sum": "Listas de palabras BIP39 en varios idiomas para frases semilla.",
-"sum_en": "BIP39 word lists in several languages for seed phrases.",
-"cat": "herr",
-"link": null,
-"kind": "term"
-},
-{
-"id": "assetopia",
-"name": "ASSETOPÍA",
-"name_en": "ASSETOPÍA",
-"sum": "Catálogo local de assets para juegos con panel, API y OpenAPI.",
-"sum_en": "Local game asset catalogue with a panel, API and OpenAPI.",
-"cat": "3d",
-"link": null,
-"kind": "term"
-},
-{
-"id": "gamehub",
-"name": "GameHub",
-"name_en": "GameHub",
-"sum": "Espacio de trabajo local para producir un videojuego completo.",
-"sum_en": "Local workspace to produce a complete video game.",
-"cat": "3d",
-"link": null,
-"kind": "web"
-},
-{
-"id": "gaussians",
-"name": "Gaussians",
-"name_en": "Gaussians",
-"sum": "Tu equipo entero como gaussianas: seis lentes, en C++ y Direct3D 11.",
-"sum_en": "Your whole computer as Gaussians: six lenses, in C++ and Direct3D 11.",
-"cat": "herr",
-"link": null,
-"kind": "app"
-},
-{
-"id": "pagora",
-"name": "Pagora",
-"name_en": "Pagora",
-"sum": "Pasarela de pagos en Bitcoin sin custodia, escrita en Rust.",
-"sum_en": "Non-custodial Bitcoin payment gateway, written in Rust.",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "sonweb",
-"name": "Soniditos",
-"name_en": "Soniditos",
-"sum": "Plataforma de música en streaming: Laravel, React, Stripe y PayPal.",
-"sum_en": "Music streaming platform: Laravel, React, Stripe and PayPal.",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "sonios",
-"name": "Soniditos iOS",
-"name_en": "Soniditos iOS",
-"sum": "App de iOS en Flutter con audio en segundo plano y controles nativos.",
-"sum_en": "iOS app in Flutter with background audio and native controls.",
-"cat": "apps",
-"link": null,
-"kind": "movil"
-},
-{
-"id": "sonandroid",
-"name": "Soniditos Android",
-"name_en": "Soniditos Android",
-"sum": "App de Android en Java para la plataforma Soniditos.",
-"sum_en": "Android app in Java for the Soniditos platform.",
-"cat": "apps",
-"link": null,
-"kind": "term"
-},
-{
-"id": "sonstudio",
-"name": "Soniditos Estudio",
-"name_en": "Soniditos Studio",
-"sum": "DAW en el navegador con IA para crear y remasterizar canciones.",
-"sum_en": "In-browser DAW with AI to create and remaster songs.",
-"cat": "apps",
-"link": null,
-"kind": "web"
 },
 {
 "id": "catalogos",
@@ -510,243 +730,23 @@
 "kind": "term"
 },
 {
-"id": "teknimal",
-"name": "TEKNIMAL",
-"name_en": "TEKNIMAL",
-"sum": "Tienda de ropa con QR editable (TOTP) y pago con Bizum (Redsys).",
-"sum_en": "Clothing shop with editable QR (TOTP) and Bizum payments (Redsys).",
-"cat": "apps",
-"link": null,
-"kind": "web"
-},
-{
-"id": "amatista",
-"name": "Amatista",
-"name_en": "Amatista",
-"sum": "Un coro que se dirige con las manos ante la cámara (TensorFlow.js).",
-"sum_en": "A choir you conduct with your hands in front of the camera (TensorFlow.js).",
-"cat": "apps",
-"link": null,
-"kind": "term"
-},
-{
-"id": "mogubcli",
-"name": "Mogub CLI",
-"name_en": "Mogub CLI",
-"sum": "Terminal con asistente en Rust: Claude, Ollama y servidores OpenAI.",
-"sum_en": "Terminal with an assistant in Rust: Claude, Ollama and OpenAI servers.",
-"cat": "herr",
-"link": null,
-"kind": "term"
-},
-{
-"id": "3dassets",
-"name": "3D Assets",
-"name_en": "3D Assets",
-"sum": "Genera modelos 3D desde imágenes o texto (Next.js + Rodin).",
-"sum_en": "Generates 3D models from images or text (Next.js + Rodin).",
-"cat": "3d",
-"link": null,
-"kind": "term"
-},
-{
-"id": "rpg3d",
-"name": "RPG 3D web",
-"name_en": "3D Web RPG",
-"sum": "Juego web 3D de rol de acción, trabajo a medida.",
-"sum_en": "3D action RPG for the web, custom work.",
-"cat": "juego",
-"link": null,
-"kind": "term"
-},
-{
-"id": "rea",
-"name": "REA · herramientas",
-"name_en": "REA tools",
-"sum": "Conversión de assets 3D y audio a gran escala, trabajo a medida.",
-"sum_en": "Large-scale 3D asset and audio conversion, custom work.",
-"cat": "herr",
-"link": null,
-"kind": "term"
-},
-{
-"id": "atlasf",
-"name": "Atlas de fantasía",
-"name_en": "Fantasy Atlas",
-"sum": "Atlas web de regiones y mapas con Next.js y DuckDB, trabajo a medida.",
-"sum_en": "Web atlas of regions and maps with Next.js and DuckDB, custom work.",
-"cat": "apps",
-"link": null,
-"kind": "term"
-},
-{
-"id": "salt",
-"name": "SALTPETER",
-"name_en": "SALTPETER",
-"sum": "Motor en Rust + wgpu que se programa hablando con Claude desde el juego.",
-"sum_en": "Rust + wgpu engine you program by talking to Claude from inside the game.",
-"cat": "3d",
-"link": null,
-"kind": "term"
-},
-{
-"id": "salitre",
-"name": "SALITRE",
-"name_en": "SALITRE",
-"sum": "Mundo abierto en 3.ª persona en un barrio mediterráneo. Rust + Vulkan.",
-"sum_en": "Third-person open world in a Mediterranean neighbourhood. Rust + Vulkan.",
-"cat": "3d",
-"link": null,
-"kind": "app"
-},
-{
-"id": "restauracion",
-"name": "Restauración WebGL",
-"name_en": "WebGL Restoration",
-"sum": "Restauración de un juego WebGL, trabajo a medida.",
-"sum_en": "Restoration of a WebGL game, custom work.",
-"cat": "3d",
-"link": null,
-"kind": "term"
-},
-{
-"id": "anima",
-"name": "Ánima",
-"name_en": "Ánima",
-"sum": "Visor de criaturas 3D animadas con exportación a GLB, FBX y GIF.",
-"sum_en": "Animated 3D creature viewer with GLB, FBX and GIF export.",
-"cat": "3d",
-"link": null,
-"kind": "term"
-},
-{
-"id": "sandbox",
-"name": "Horizonte",
-"name_en": "Horizonte",
-"sum": "Sandbox 3D con editor, cámara libre y gizmos (Electron + three.js).",
-"sum_en": "3D sandbox with editor, free camera and gizmos (Electron + three.js).",
-"cat": "3d",
-"link": null,
-"kind": "app"
-},
-{
-"id": "easytoil",
-"name": "EASYTOIL",
-"name_en": "EASYTOIL",
-"sum": "Construcción mecánica y supervivencia con físicas reales (three.js + Rapier).",
-"sum_en": "Mechanical building and survival with real physics (three.js + Rapier).",
-"cat": "juego",
-"link": null,
-"kind": "app"
-},
-{
-"id": "rito",
-"name": "RITO",
-"name_en": "RITO",
-"sum": "Duelo 1v1 en pixel art, online, trabajo a medida.",
-"sum_en": "Online 1v1 pixel art duel, custom work.",
-"cat": "juego",
-"link": null,
-"kind": "term"
-},
-{
-"id": "mesa",
-"name": "Juegos de mesa",
-"name_en": "Table Games",
-"sum": "Juegos de cartas y mesa con motores propios y 151 tests.",
-"sum_en": "Card and table games with their own engines and 151 tests.",
-"cat": "juego",
-"link": null,
-"kind": "term"
-},
-{
-"id": "grimorio",
-"name": "Grimorio",
-"name_en": "Grimorio",
-"sum": "Lanza hechizos trazando runas en el aire, en una cripta. three.js.",
-"sum_en": "Cast spells by drawing runes in the air, in a crypt. three.js.",
-"cat": "juego",
-"link": null,
-"kind": "web"
-},
-{
-"id": "inmybrain",
-"name": "In My Brain",
-"name_en": "In My Brain",
-"sum": "Vive la misma mañana desde la mente de 34 cosas de una cocina.",
-"sum_en": "Live the same morning from the mind of 34 things in a kitchen.",
-"cat": "juego",
-"link": null,
-"kind": "web"
-},
-{
-"id": "fantasy1",
-"name": "Hilos de Estrella",
-"name_en": "Hilos de Estrella",
-"sum": "Plataformas pixel art con ecos que recuperar.",
-"sum_en": "Pixel art platformer with echoes to recover.",
-"cat": "juego",
-"link": null,
-"kind": "app"
-},
-{
-"id": "fantasy2",
-"name": "El Último Santuario",
-"name_en": "El Último Santuario",
-"sum": "RPG de acción cenital con combate de timing (Phaser 3 y Tiled).",
-"sum_en": "Top-down action RPG with timing-based combat (Phaser 3 and Tiled).",
-"cat": "juego",
-"link": null,
-"kind": "app"
-},
-{
-"id": "parallax",
-"name": "Musgoluz",
-"name_en": "Musgoluz",
-"sum": "Plataformas con parallax: la senda del mago azul.",
-"sum_en": "Parallax platformer: the path of the blue mage.",
-"cat": "juego",
-"link": null,
-"kind": "app"
-},
-{
-"id": "gato",
-"name": "Gato Callejero",
-"name_en": "Gato Callejero",
-"sum": "Un gato busca a 4 agentes escondidos por el barrio.",
-"sum_en": "A cat looks for 4 agents hiding around the neighbourhood.",
-"cat": "juego",
-"link": null,
-"kind": "app"
-},
-{
-"id": "roguelite",
-"name": "Roguelite",
-"name_en": "Roguelite",
-"sum": "Action roguelite RPG para navegador: combate, loot y progresión.",
-"sum_en": "Browser action roguelite RPG: combat, loot and progression.",
-"cat": "juego",
-"link": null,
-"kind": "term"
-},
-{
-"id": "mogubskill",
-"name": "Skills Mogub",
-"name_en": "Mogub Skills",
-"sum": "Skills para Claude Code: Jaspe programa en tu web, Walktra traduce en local y Hyperlapse graba el avance.",
-"sum_en": "Claude Code skills: Jaspe codes in your site, Walktra translates locally and Hyperlapse records progress.",
-"cat": "herr",
-"link": null,
-"kind": "movil"
-},
-{
-"id": "voces",
-"name": "Laboratorio de voces",
-"name_en": "Voice Lab",
-"sum": "Laboratorio local de voces e IA: varios modelos a la vez, agentes, atención y un transformer en 3D.",
-"sum_en": "Local voice and AI lab: several models at once, agents, attention and a 3D transformer.",
+"id": "llmql",
+"name": "LLMQL",
+"name_en": "LLMQL",
+"sum": "Pregunta a tu base de datos en lenguaje natural: SQL de solo lectura y auditado.",
+"sum_en": "Ask your database in plain language: read-only, audited SQL.",
 "cat": "datos",
-"link": null,
+"link": "https://github.com/virtuanista/llmql",
 "kind": "term"
+},
+{
+"id": "password",
+"name": "Password Generator",
+"name_en": "Password Generator",
+"sum": "Contraseñas seguras desde la terminal con el generador criptográfico.",
+"sum_en": "Secure passwords from the terminal with the cryptographic generator.",
+"cat": "herr",
+"link": null,
+"kind": "web"
 }
 ]
