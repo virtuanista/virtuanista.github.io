@@ -170,7 +170,7 @@ ${p.d ? `<p class="act">${acts(p)}</p>` : `<p class="privtxt">${t.privTxt}</p><p
 ${p.d ? detail(p, '/') : ''}
 ${rel.length ? `<section class="sec"><h2>${t.related}: ${t.cats[p.cat]}</h2><div class="grid">${rel.map(x => card(x, '/')).join('')}</div></section>` : ''}
 <section class="sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="/${en ? 'en/' : ''}">${t.see}</a></p></div></section>
-</main><footer class="wrap"><p>© 2026 Pepe Alvar</p><p><a href="/${en ? 'en/' : ''}">virtuanista.github.io</a></p></footer></body></html>`;
+</main><footer class="wrap"><p><a href="/${en ? 'en/' : ''}">virtuanista.github.io</a></p><p>© 2026 Pepe Alvar · ${en ? 'Made by' : 'Hecho por'} <a href="https://github.com/virtuanista">virtu 🎣</a></p><img class="gato" src="/img/gatito.svg" alt="${en ? 'Cat' : 'Gatito'}"></footer></body></html>`;
     fs.mkdirSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/`), { recursive: true });
     fs.writeFileSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/index.html`), pageHtml);
   }

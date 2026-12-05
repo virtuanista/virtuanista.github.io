@@ -85,7 +85,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.02em; }
 .two-col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 22px 0 10px; } #stack h2 { margin-bottom: 4px; }
 .cta { text-align: center; padding: 56px 24px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(500px 260px at 50% 0%, var(--glow), transparent 70%), var(--bg2); }
 .cta .status { font-size: 22px; padding: 10px 22px 12px; } .cta > p:not(.status):not(.act) { color: var(--soft); font-size: 18px; } .cta .act { justify-content: center; }
-footer { padding-block: 56px 40px; color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 28px; } footer p { margin: 0; }
+footer { padding-block: 56px 48px; color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 28px; text-align: center; } footer p { margin: 0; }
 
 /* Ficha */
 dialog { width: min(1080px, 100% - 24px); max-height: calc(100% - 32px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--ink); }
@@ -116,5 +116,7 @@ aside { border-left: 1px solid var(--line); padding-left: 28px; } dl:not(.stats)
 .pp main ul { padding-left: 20px; } .privbox { margin: 26px 0 0; padding: 22px 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); font-size: 17px; } .privbox p { margin: 0; } .privbox .act { margin-top: 16px; }
 .pp .grid .hd h3 { font-size: 18px; text-transform: none; letter-spacing: -.02em; color: var(--ink); margin: 0; }
 @media (max-width: 860px) { .pp .two { grid-template-columns: 1fr; } }
-footer .gato { flex-basis: 100%; width: 100%; max-width: 600px; height: auto; margin-top: 14px; opacity: .85; }
+footer .gato { flex: 0 0 100%; width: 100%; max-width: 520px; height: auto; margin: 18px auto 0; opacity: .85; }
+@media (max-width: 640px) { footer { flex-direction: column; gap: 6px; padding-block: 40px 36px; } footer .gato { max-width: 92%; flex-basis: auto; } }
 .grafo svg { width: 100%; height: auto; max-width: 880px; display: block; margin: 8px auto; } .ayl { columns: 2 280px; color: var(--soft); }
+@media (max-width: 640px) { .cta { padding: 40px 18px; } .cta .status { font-size: 17px; padding: 8px 16px 9px; } .cta > p:not(.status):not(.act) { font-size: 16px; } }
