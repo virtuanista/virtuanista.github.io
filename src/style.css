@@ -107,7 +107,10 @@ aside { border-left: 1px solid var(--line); padding-left: 28px; } dl:not(.stats)
 /* Página de cada proyecto */
 .crumb { margin: 26px 0 0; font-size: 14px; } .crumb a { color: var(--soft); text-decoration: none; } .crumb a:hover { color: var(--acc); }
 .ph { margin: 22px 0 24px; } .ph h1 { font-size: clamp(36px, 6vw, 56px); margin: 10px 0 6px; } .ph .lead { max-width: 760px; } .ph .pill { display: inline-block; margin-top: 6px; font-size: 12px; }
-.phero img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
+.ptop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 44px; align-items: center; margin: 22px 0 10px; } .ptop .ph { margin: 0; } .ptop .act { margin-top: 20px; }
+.privtxt { color: var(--soft); margin: 18px 0 0; max-width: 460px; }
+.phero img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; } .phero.s { max-width: 600px; justify-self: end; }
+@media (max-width: 860px) { .ptop { grid-template-columns: 1fr; gap: 24px; } .phero.s { justify-self: start; } }
 .pp .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-top: 26px; } .pp main h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 22px 0 8px; }
 .pp main ul { padding-left: 20px; } .privbox { margin: 26px 0 0; padding: 22px 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); font-size: 17px; } .privbox p { margin: 0; } .privbox .act { margin-top: 16px; }
 .pp .grid .hd h3 { font-size: 18px; text-transform: none; letter-spacing: -.02em; color: var(--ink); margin: 0; }

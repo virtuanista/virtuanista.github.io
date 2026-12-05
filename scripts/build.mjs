@@ -157,9 +157,10 @@ ${pubs.map(sheet).join('\n')}
 <nav aria-label="${t.nav[0]}"><a href="/${en ? 'en/' : ''}#proyectos">${t.nav[0]}</a><a href="/${en ? 'en/' : ''}#sobre-mi">${t.nav[1]}</a><a href="/${en ? 'en/' : ''}#contacto">${t.nav[3]}</a></nav>
 <span class="lang">${en ? `<a href="${other}" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>` : `<b aria-current="true">ES</b><a href="${other}" lang="en" hreflang="en">EN</a>`}</span></div></header>
 <main class="wrap"><p class="crumb"><a href="/${en ? 'en/' : ''}#proyectos">${t.all}</a></p>
-<header class="ph"><p class="eyebrow">${t.cats[p.cat]}</p><h1>${e(p.n)}</h1><p class="lead">${e(p.d ? p.d.sum : p.s)}</p><p><span class="pill ${p.link ? 'pub' : ''}">${p.link ? '● ' + t.pub : '🔒 ' + t.priv}</span></p></header>
-<div class="phero">${p.d ? pic('h/' + p.id, p.n, 1600, 760, false, '/') : pic('s/' + p.id, p.n, 600, 380, false, '/')}</div>
-${p.d ? `<p class="act">${acts(p)}</p>${detail(p, '/')}` : `<div class="privbox"><p>${t.privTxt}</p><p class="act"><a class="btn" href="${LI}">${t.askLi} ↗</a></p></div>`}
+<div class="ptop"><header class="ph"><p class="eyebrow">${t.cats[p.cat]}</p><h1>${e(p.n)}</h1><p class="lead">${e(p.d ? p.d.sum : p.s)}</p><p><span class="pill ${p.link ? 'pub' : ''}">${p.link ? '● ' + t.pub : '🔒 ' + t.priv}</span></p>
+${p.d ? `<p class="act">${acts(p)}</p>` : `<p class="privtxt">${t.privTxt}</p><p class="act"><a class="btn" href="${LI}">${t.askLi} ↗</a></p>`}</header>
+<div class="phero ${p.d ? 'h' : 's'}">${p.d ? pic('h/' + p.id, p.n, 1600, 760, false, '/') : pic('s/' + p.id, p.n, 600, 380, false, '/')}</div></div>
+${p.d ? detail(p, '/') : ''}
 ${rel.length ? `<section class="sec"><h2>${t.related}: ${t.cats[p.cat]}</h2><div class="grid">${rel.map(x => card(x, '/')).join('')}</div></section>` : ''}
 <section class="sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="/${en ? 'en/' : ''}">${t.see}</a></p></div></section>
 </main><footer class="wrap"><p>© 2026 Pepe Alvar</p><p><a href="/${en ? 'en/' : ''}">virtuanista.github.io</a></p></footer></body></html>`;
