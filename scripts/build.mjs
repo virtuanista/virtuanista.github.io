@@ -134,7 +134,7 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${
 <div class="tools"><div class="chips" role="group" aria-label="${t.showT}">${cats.map(([k, n]) => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${n} <span>${k ? list.filter(p => p.cat === k).length : list.length}</span></button>`).join('')}</div>
 <div class="seg" role="group">${Object.entries(t.vis).map(([k, n], i) => `<button type="button" data-vis="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
 <label class="q"><span class="sr">${t.search}</span><input id="q" type="search" placeholder="${t.search}: ${t.ph}"></label><span id="count" role="status"></span></div>
-<div class="grid">${[...list.filter(p => p.link), ...list.filter(p => !p.link)].map(card).join('\n')}</div><p id="empty" hidden>${t.none}</p></section>
+<div class="grid">${[...list.filter(p => p.link), ...list.filter(p => !p.link)].map(p => card(p)).join('\n')}</div><p id="empty" hidden>${t.none}</p></section>
 <section class="wrap sec two-col" id="sobre-mi"><div><h2>${t.aboutT}</h2>${t.about.map(x => `<p>${x}</p>`).join('')}</div>
 <div id="stack"><h2>${t.stackT}</h2>${STACK.map((g, i) => `<h3>${t.groups[i]}</h3><p class="chips sm">${g.map(s => `<span>${e(en ? STACK_EN[s] ?? s : s)}</span>`).join('')}</p>`).join('')}</div></section>
 <section class="wrap sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="${GHU}">GitHub ↗</a></p></div></section>
