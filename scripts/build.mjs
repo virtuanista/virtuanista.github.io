@@ -45,7 +45,7 @@ const T = {
     featT: 'Destacados', featS: 'Datos e IA aplicada, con el código abierto.',
     showT: 'Escaparate', showS: n => `Todo lo que he construido: ${n} proyectos. Cada imagen es una captura real dentro de su ventana.`,
     cats: { '': 'Todos', datos: 'Datos e IA', herr: 'Herramientas', apps: 'Apps y plataformas', '3d': '3D y gráficos', juego: 'Juegos' },
-    vis: { '': 'Todos', pub: 'Públicos', priv: 'Privados' }, search: 'Buscar', ph: 'SQL, three.js, Rust…', none: 'Ningún proyecto coincide.',
+    vis: { '': 'Todos', pub: 'Públicos', priv: 'Privados' }, search: 'Buscar', ph: 'SQL, Rust…', none: 'Ningún proyecto coincide.',
     pub: 'Público', priv: 'Privado', sheet: 'Ver ficha', more: 'Ver más', page: 'Página del proyecto', all: '← Todos los proyectos', related: 'Más proyectos', privTxt: 'El código es privado. Si te interesa cómo está hecho, escríbeme por LinkedIn y te lo enseño.', askLi: 'Pedir acceso por LinkedIn', code: 'Código', openW: 'Abrir', play: 'Jugar', ask: 'Pedir acceso',
     aboutT: 'Sobre mí', about: ['<b>10 años en datos corporativos</b>, de la web a sistemas y a BI: modelos de datos, SQL sobre grandes volúmenes, <b>ETL con PySpark</b> y cuadros de mando para dirección (los KPIs de un programa corporativo que ahorra ~1,5 M€ al año).',
       '<b>Desde 2025 construyo sistemas con IA</b>: texto a SQL con modelos locales, agentes que investigan con fuentes, servidores <b>MCP</b> y herramientas para trabajar con agentes de código con método (tareas, evidencias, comprobaciones y despliegue).',
@@ -64,7 +64,7 @@ const T = {
     featT: 'Featured', featS: 'Data and applied AI, with open source code.',
     showT: 'Showcase', showS: n => `Everything I have built: ${n} projects. Each image is a real screenshot inside its window.`,
     cats: { '': 'All', datos: 'Data and AI', herr: 'Tools', apps: 'Apps and platforms', '3d': '3D and graphics', juego: 'Games' },
-    vis: { '': 'All', pub: 'Public', priv: 'Private' }, search: 'Search', ph: 'SQL, three.js, Rust…', none: 'No project matches.',
+    vis: { '': 'All', pub: 'Public', priv: 'Private' }, search: 'Search', ph: 'SQL, Rust…', none: 'No project matches.',
     pub: 'Public', priv: 'Private', sheet: 'Details', more: 'More', page: 'Project page', all: '← All projects', related: 'More projects', privTxt: 'The code is private. If you want to see how it is built, message me on LinkedIn and I will show you.', askLi: 'Ask for access on LinkedIn', code: 'Code', openW: 'Open', play: 'Play', ask: 'Ask for access',
     aboutT: 'About me', about: ['<b>10 years in corporate data</b>, from web to systems to BI: data models, SQL over large volumes, <b>PySpark ETL</b> and executive dashboards (KPIs for a company-wide programme that saves ~€1.5M a year).',
       '<b>Since 2025 I build AI systems</b>: text-to-SQL with local models, agents that research with sources, <b>MCP</b> servers and tooling to work with coding agents methodically (tasks, evidence, checks and deployment).',
@@ -106,7 +106,7 @@ for (const L of ['es', 'en']) {
   const detail = (p, pre = A) => { const d = p.d, g = G(d) ?? { lang: {}, last: [] };
     return `<div class="two"><div><h3>${t.why}</h3><p>${e(d.why)}</p><h3>${t.how}</h3><ul>${d.tech.map(x => `<li>${e(x)}</li>`).join('')}</ul><h3>${t.todo}</h3>${d.pend.length ? `<ul class="todo">${d.pend.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : `<p class="soft">${t.nothing}</p>`}</div>
 <aside><h3>${t.facts}</h3><dl><dt>${t.tech}</dt><dd>${d.stack.map(e).join(', ')}</dd>${Object.keys(g.lang).length ? `<dt>${t.langs}</dt><dd>${bar(g.lang)}${top(g.lang, 3).map(([k, v]) => `${e(k)} ${Math.round(v * 100)}${t.pc}`).join(', ')}</dd>` : ''}<dt>${t.started}</dt><dd>${day(d.since)}</dd>${g.pushed ? `<dt>${t.lastc}</dt><dd>${day(g.pushed)}</dd>` : ''}<dt>Commits</dt><dd>${g.commits ?? '—'}</dd><dt>${t.ci}</dt><dd>${ci(g)}</dd><dt>${t.lic}</dt><dd>${g.license === 'NOASSERTION' ? t.mixed : g.license ?? '—'}</dd></dl>
-${g.last.length ? `<h3>${t.changes}</h3><ol class="log">${g.last.map(c => `<li><time datetime="${c.d}">${day(c.d)}</time><a href="${c.u}">${e(c.m)}</a></li>`).join('')}</ol>` : ''}</aside></div>
+${g.last.length ? `<h3>${t.changes}</h3>${en ? '<p class="soft note">Commit messages are shown as written, mostly in Spanish.</p>' : ''}<ol class="log">${g.last.map(c => `<li><time datetime="${c.d}">${day(c.d)}</time><a href="${c.u}">${e(c.m)}</a></li>`).join('')}</ol>` : ''}</aside></div>
 ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${i}.webp"><img loading="lazy" src="${pre}img/${i}.webp" alt="${e(p.n)}, ${t.shot} ${k + 1}"></a>`).join('')}</div>` : ''}`; };
   const acts = p => { const d = p.d, g = G(d) ?? {}; return `${d.web ? `<a class="btn" href="${d.web}">${p.cat === 'juego' ? t.play : t.openW} ↗</a>` : ''}<a class="btn alt" href="${p.link}">${t.code} ↗</a>${g.release ? `<a class="btn alt" href="${p.link}/releases/latest">${t.dl} ${e(g.release)}</a>` : ''}`; };
   const sheet = p => `<dialog id="${p.id}" aria-labelledby="t-${p.id}"><div class="sheet"><button class="close" type="button" aria-label="${t.close}">✕</button>

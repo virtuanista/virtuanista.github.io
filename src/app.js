@@ -9,7 +9,7 @@ function apply() {
     const ok = (!cat || c.dataset.cat === cat) && (!vis || c.dataset.vis === vis) && (!q || c.dataset.q.includes(q));
     c.hidden = !ok; n += ok;
   }
-  $('#count').textContent = `${n} ${en ? (n === 1 ? 'project' : 'projects') : (n === 1 ? 'proyecto' : 'proyectos')}`;
+  $('#count').textContent = !(cat || vis || q) ? '' : `${n} ${en ? (n === 1 ? 'project' : 'projects') : (n === 1 ? 'proyecto' : 'proyectos')}`;
   $('#empty').hidden = n > 0;
 }
 function press(group, btn) { for (const b of $$('button', group)) b.setAttribute('aria-pressed', b === btn); }

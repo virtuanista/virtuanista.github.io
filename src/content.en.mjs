@@ -5,7 +5,7 @@ export const STAGES = { web: 'On the web', release: 'Download', code: 'From sour
 export const LANG_PARAM = ['dataminer', 'prisma'];
 export const projects = {
   mogub: { stack: ['Local AI', 'MCP', 'OpenAI-compatible API', 'Windows'], sum: 'A local AI studio for Windows: websites, images, video, 3D, voice and documents, all on your computer.',
-    why: 'I wanted to use AI without depending on the cloud or on accounts: one program that runs the models on your PC and connects to the tools you already use.',
+    why: 'I wanted to use AI without depending on the cloud: one program that runs the models on your PC and connects to the tools you already use.',
     tech: ['Builds websites and programs with a live preview, images, video and 3D models', 'Real-time voice and sourced web search', 'Questions about your documents, with the source of each answer', 'OpenAI-compatible API and MCP server (@mogub/mcp) for Claude, Cursor and other clients', 'Chrome and Edge extension', 'Free plan and Pro plan; one-command install'], pend: ['Windows 10 and 11 only; an NVIDIA RTX is recommended', 'The API and MCP are part of the Pro plan'] },
   llmql: { stack: ['Python', 'MySQL', 'Local LLM'], sum: 'Ask a database in Spanish or English and get the SQL query and its result.',
     why: 'A local model writes the SQL, but it is not trusted: the protection is in the database, with a user that can only read.',
