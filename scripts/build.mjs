@@ -114,9 +114,9 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${
 <title>${t.title}</title><meta name="description" content="${e(t.desc(list.length))}"><meta name="color-scheme" content="dark light">
 <meta property="og:title" content="${t.title}"><meta property="og:description" content="${e(t.desc(list.length))}"><meta property="og:image" content="${SITE}img/og${en ? '-en' : ''}.png"><meta property="og:url" content="${SITE}${en ? 'en/' : ''}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${SITE}${en ? 'en/' : ''}"><link rel="alternate" hreflang="es" href="${SITE}"><link rel="alternate" hreflang="en" href="${SITE}en/"><link rel="alternate" hreflang="x-default" href="${SITE}">
-<link rel="icon" href="${A}img/avatar.png"><link rel="stylesheet" href="${A}style.css?v=${V}"><script src="${A}app.js?v=${V}" defer></script></head><body>
+<link rel="icon" href="${A}img/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="${A}style.css?v=${V}"><script src="${A}app.js?v=${V}" defer></script></head><body>
 <a class="skip" href="#proyectos">${t.skip}</a>
-<header class="nav"><div class="wrap"><a class="me" href="#top"><img src="${A}img/avatar.png" alt="" width="28" height="28">Pepe Alvar</a>
+<header class="nav"><div class="wrap"><a class="me" href="#top"><img src="${A}img/logo.svg" alt="" width="36" height="36"><span>Pepe <b>Alvar</b></span></a>
 <nav aria-label="${t.nav[0]}"><a href="#proyectos">${t.nav[0]}</a><a href="#sobre-mi">${t.nav[1]}</a><a href="#stack">${t.nav[2]}</a><a href="#contacto">${t.nav[3]}</a></nav>
 <span class="lang">${en ? '<a href="../" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>' : '<b aria-current="true">ES</b><a href="en/" lang="en" hreflang="en">EN</a>'}</span></div></header>
 <main id="top">
@@ -154,8 +154,8 @@ ${pubs.map(sheet).join('\n')}
 <title>${e(title)}</title><meta name="description" content="${e(p.s)}"><meta name="color-scheme" content="dark light"><meta name="author" content="Pepe Alvar">
 <meta property="og:type" content="article"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(p.s)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="es" href="${SITE}p/${p.id}/"><link rel="alternate" hreflang="en" href="${SITE}en/p/${p.id}/">
-<link rel="icon" href="/img/avatar.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="pp">
-<header class="nav"><div class="wrap"><a class="me" href="/${en ? 'en/' : ''}"><img src="/img/avatar.png" alt="" width="28" height="28">Pepe Alvar</a>
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="pp">
+<header class="nav"><div class="wrap"><a class="me" href="/${en ? 'en/' : ''}"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Pepe <b>Alvar</b></span></a>
 <nav aria-label="${t.nav[0]}"><a href="/${en ? 'en/' : ''}#proyectos">${t.nav[0]}</a><a href="/${en ? 'en/' : ''}#sobre-mi">${t.nav[1]}</a><a href="/${en ? 'en/' : ''}#contacto">${t.nav[3]}</a></nav>
 <span class="lang">${en ? `<a href="${other}" lang="es" hreflang="es">ES</a><b aria-current="true">EN</b>` : `<b aria-current="true">ES</b><a href="${other}" lang="en" hreflang="en">EN</a>`}</span></div></header>
 <main class="wrap"><p class="crumb"><a href="/${en ? 'en/' : ''}#proyectos">${t.all}</a></p>

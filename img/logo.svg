@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79c0ff"/><stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3340"/><stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+  </defs>
+  <!-- placa -->
+  <rect x="6" y="16" width="52" height="44" rx="13" fill="#0d1117" stroke="url(#g)" stroke-width="3"/>
+  <text x="32" y="48.5" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="23" font-weight="800" letter-spacing="-1" fill="url(#g)">PA</text>
+  <!-- sombrerito (fedora) inclinado sobre la placa -->
+  <g transform="rotate(-12 34 14)">
+    <ellipse cx="34" cy="19" rx="20" ry="4.6" fill="url(#h)" stroke="#f0f6fc" stroke-width="1.6"/>
+    <path d="M22 18.5 C22 8 25 3.5 34 3.5 C43 3.5 46 8 46 18.5 Z" fill="url(#h)" stroke="#f0f6fc" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M30 4.5 Q34 8.5 38 4.5" fill="none" stroke="#f0f6fc" stroke-width="1.3" stroke-linecap="round"/>
+    <rect x="22.4" y="13.2" width="23.2" height="4.4" fill="url(#g)"/>
+  </g>
+</svg>

@@ -17,7 +17,8 @@ h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.02em; }
 /* Barra superior */
 .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-.me { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; } .me img { border-radius: 50%; }
+.me { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; } .me img { display: block; transition: transform .25s; } .me:hover img { transform: rotate(-6deg) scale(1.06); }
+.me b { background: linear-gradient(90deg, #79c0ff, #3fb950); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; } .nav nav a { text-decoration: none; color: var(--soft); } .nav nav a:hover { color: var(--ink); }
 .lang { display: inline-flex; gap: 2px; font: 600 13px "Cascadia Code", Consolas, monospace; } .lang > * { padding: 3px 8px; border-radius: 6px; text-decoration: none; } .lang b { background: var(--ink); color: var(--bg); }
 
