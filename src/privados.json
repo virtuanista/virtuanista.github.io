@@ -240,11 +240,6 @@
 "sum": "Construcción mecánica y supervivencia con físicas reales (three.js + Rapier)."
 },
 {
-"id": "sos",
-"name": "GRAVEWAVE",
-"sum": "Shooter 3D en WebGL2 de oleadas, con lanzador de minijuegos."
-},
-{
 "id": "rito",
 "name": "RITO",
 "sum": "Duelo MOBA 1v1 en pixel art, online."
