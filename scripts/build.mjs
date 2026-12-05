@@ -23,6 +23,10 @@ async function sync() {
 if (process.argv.includes('--sync')) try { await sync(); } catch (e) { if (!fs.existsSync(SNAP)) throw e; console.warn('Se usa la última copia:', e.message); }
 const gh = JSON.parse(fs.readFileSync(SNAP));
 const ALL = JSON.parse(fs.readFileSync(P('src/escaparate.json')));
+const AY = fs.existsSync(P('src/ayudas.json')) ? JSON.parse(fs.readFileSync(P('src/ayudas.json'))) : [];
+const AYSVG = AY.length && fs.existsSync(P('img/ayudas.svg')) ? fs.readFileSync(P('img/ayudas.svg'), 'utf8') : '';
+const AYT = { 'permisos-workflow': ['permisos mínimos en workflows', 'least-privilege workflow permissions'], gitignore: ['.env en .gitignore', '.env in .gitignore'], 'enlace-roto': ['enlaces rotos', 'broken links'] };
+const AYE = { abierta: ['abierta', 'open'], aceptada: ['aceptada', 'merged'], cerrada: ['cerrada', 'closed'] };
 const DID = { vector: 'vector-explorer', sondesk: 'soniditos' }; // id del escaparate -> id de la ficha
 const LI = 'https://www.linkedin.com/in/pepe-alvar/', GHU = 'https://github.com/virtuanista', SITE = 'https://virtuanista.github.io/';
 for (const p of DETAIL) if (!EN.projects[p.id]) throw new Error('Falta la traducción de ' + p.id);
@@ -137,11 +141,12 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${
 <div class="seg" role="group">${Object.entries(t.vis).map(([k, n], i) => `<button type="button" data-vis="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
 <label class="q"><span class="sr">${t.search}</span><input id="q" type="search" placeholder="${t.search}: ${t.ph}"></label><span id="count" role="status"></span></div>
 <div class="grid">${[...list.filter(p => p.link), ...list.filter(p => !p.link)].map(p => card(p)).join('\n')}</div><p id="empty" hidden>${t.none}</p></section>
+${AYSVG ? `<section class="wrap sec" id="ayudas"><h2>${en ? 'Helping other projects' : 'Ayudas a otros proyectos'}</h2><p class="lede">${en ? 'Small but important fixes I send to projects similar to mine. A read-only script finds them; I review every PR before it goes out.' : 'Arreglos pequeños pero importantes que envío a proyectos parecidos a los míos. Los encuentra un script que solo lee; cada PR la reviso yo antes de enviarla.'}</p><div class="grafo">${AYSVG}</div><ul class="ayl">${AY.slice().reverse().map(a => `<li><a href="${a.url}">${e(a.repo)}</a> · ${AYT[a.tipo][en ? 1 : 0]} · ${AYE[a.estado][en ? 1 : 0]}</li>`).join('')}</ul></section>` : ''}
 <section class="wrap sec two-col" id="sobre-mi"><div><h2>${t.aboutT}</h2>${t.about.map(x => `<p>${x}</p>`).join('')}</div>
 <div id="stack"><h2>${t.stackT}</h2>${STACK.map((g, i) => `<h3>${t.groups[i]}</h3><p class="chips sm">${g.map(s => `<span>${e(en ? STACK_EN[s] ?? s : s)}</span>`).join('')}</p>`).join('')}</div></section>
 <section class="wrap sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="${GHU}">GitHub ↗</a></p></div></section>
 </main>
-<footer class="wrap"><p>${t.orgs}: <a href="https://github.com/vxtop">vxtop</a> · <a href="https://github.com/soniditos">Soniditos</a></p><p>${t.foot(day(gh.at))}</p><p>© 2026 Pepe Alvar</p></footer>
+<footer class="wrap"><p>${t.orgs}: <a href="https://github.com/vxtop">vxtop</a> · <a href="https://github.com/soniditos">Soniditos</a></p><p>${t.foot(day(gh.at))}</p><p>© 2026 Pepe Alvar · ${en ? 'Made by' : 'Hecho por'} <a href="https://github.com/virtuanista">virtu 🎣</a></p><img class="gato" src="${A}img/gatito.svg" alt="${en ? 'Cat' : 'Gatito'}"></footer>
 ${pubs.map(sheet).join('\n')}
 </body></html>`;
   fs.writeFileSync(P(en ? 'dist/en/index.html' : 'dist/index.html'), html);
