@@ -4,7 +4,7 @@
 
 <h1 align="center">virtuanista's portfolio</h1>
 
-<p align="center">All my projects on one site: the public ones with their status, technology and changes, and the private ones in a showcase.</p>
+<p align="center">All my projects on one site: in a filterable showcase; the public ones with their sheet, technology and changes.</p>
 
 <p align="center">
 <a href="https://virtuanista.github.io/en/"><img alt="Website" src="https://img.shields.io/badge/web-virtuanista.github.io-24292f?style=flat-square&logo=github"></a>
@@ -23,8 +23,8 @@
 | Piece | Where |
 |:--|:--|
 | Public project content | `src/content.mjs` (Spanish) and `src/content.en.mjs` (English) |
-| Private project list | `src/privados.json` and its cards in `img/privados/` |
-| Public project covers | `img/t/<id>.webp`, 800×450 |
+| List of every project | `src/escaparate.json` and the mockups `img/s/<id>-<theme>.webp` (built by `escaparate.py`, outside this repo) |
+| Public project headers | `img/h/<id>-<theme>.webp`, 1600×760 |
 | GitHub data | `node scripts/build.mjs --sync` reads dates, commits, languages, CI and releases, and builds `dist/` |
 | Publishing | GitHub Actions on every push and on Mondays, without creating commits |
 

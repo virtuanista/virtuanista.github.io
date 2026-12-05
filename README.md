@@ -4,7 +4,7 @@
 
 <h1 align="center">Portfolio de virtuanista</h1>
 
-<p align="center">Todos mis proyectos en una web: los públicos con su estado, tecnología y cambios, y los privados en un escaparate.</p>
+<p align="center">Todos mis proyectos en una web: en un escaparate con filtros; los públicos, con su ficha, tecnología y cambios.</p>
 
 <p align="center">
 <a href="https://virtuanista.github.io/"><img alt="Web" src="https://img.shields.io/badge/web-virtuanista.github.io-24292f?style=flat-square&logo=github"></a>
@@ -23,8 +23,8 @@
 | Pieza | Dónde |
 |:--|:--|
 | Contenido de los públicos | `src/content.mjs` (español) y `src/content.en.mjs` (inglés) |
-| Lista de privados | `src/privados.json` y sus tarjetas en `img/privados/` |
-| Portadas de los públicos | `img/t/<id>.webp`, 800×450 |
+| Lista de todos los proyectos | `src/escaparate.json` y las maquetas `img/s/<id>-<tema>.webp` (las genera `escaparate.py`, fuera de este repo) |
+| Cabeceras de los públicos | `img/h/<id>-<tema>.webp`, 1600×760 |
 | Datos de GitHub | `node scripts/build.mjs --sync` lee fechas, commits, lenguajes, CI y versiones, y genera `dist/` |
 | Publicación | GitHub Actions en cada push y los lunes, sin crear commits |
 
