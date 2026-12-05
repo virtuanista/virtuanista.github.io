@@ -313,8 +313,8 @@
 "id": "leads",
 "name": "Leads Finder",
 "name_en": "Leads Finder",
-"sum": "Extrae teléfonos de empresas europeas por sector y país con Google.",
-"sum_en": "Extracts phone numbers of European companies by sector and country.",
+"sum": "Herramienta de prospección comercial, trabajo a medida.",
+"sum_en": "Sales prospecting tool, custom work.",
 "cat": "datos",
 "link": null,
 "kind": "term"
@@ -323,8 +323,8 @@
 "id": "trading",
 "name": "Trading Bot",
 "name_en": "Trading Bot",
-"sum": "Bot de grid trading adaptativo para Binance con gestión de riesgo.",
-"sum_en": "Adaptive grid trading bot for Binance with risk management.",
+"sum": "Bot de trading algorítmico con gestión de riesgo, trabajo a medida.",
+"sum_en": "Algorithmic trading bot with risk management, custom work.",
 "cat": "datos",
 "link": null,
 "kind": "term"
@@ -380,21 +380,21 @@
 "kind": "web"
 },
 {
-"id": "tiktok",
-"name": "TikTok Downloader",
-"name_en": "TikTok Downloader",
-"sum": "Descarga los vídeos de un perfil de TikTok sin marca de agua.",
-"sum_en": "Downloads a TikTok profile's videos without watermark.",
+"id": "archivo",
+"name": "Archivo de vídeo",
+"name_en": "Video Archive",
+"sum": "Utilidad para archivar vídeos, trabajo a medida.",
+"sum_en": "Video archiving utility, custom work.",
 "cat": "herr",
 "link": null,
 "kind": "term"
 },
 {
-"id": "scribd",
-"name": "Scribd Extractor",
-"name_en": "Scribd Extractor",
-"sum": "Extrae enlaces de documentos de Scribd y los pasa a formato embed.",
-"sum_en": "Extracts Scribd document links and turns them into embeds.",
+"id": "documentos",
+"name": "Gestor de documentos",
+"name_en": "Document Manager",
+"sum": "Utilidad para organizar enlaces de documentos, trabajo a medida.",
+"sum_en": "Utility to organise document links, custom work.",
 "cat": "herr",
 "link": null,
 "kind": "term"
@@ -463,8 +463,8 @@
 "id": "sonweb",
 "name": "Soniditos",
 "name_en": "Soniditos",
-"sum": "Plataforma de música en streaming sobre BeMusic: Laravel, React, Stripe y PayPal.",
-"sum_en": "Music streaming platform on BeMusic: Laravel, React, Stripe and PayPal.",
+"sum": "Plataforma de música en streaming: Laravel, React, Stripe y PayPal.",
+"sum_en": "Music streaming platform: Laravel, React, Stripe and PayPal.",
 "cat": "apps",
 "link": null,
 "kind": "web"
@@ -500,11 +500,11 @@
 "kind": "web"
 },
 {
-"id": "playlists",
-"name": "Importador de playlists",
-"name_en": "Playlist Importer",
-"sum": "Lleva playlists de Spotify al catálogo de Soniditos.",
-"sum_en": "Brings Spotify playlists into the Soniditos catalogue.",
+"id": "catalogos",
+"name": "Importador de catálogos",
+"name_en": "Catalogue Importer",
+"sum": "Importa catálogos musicales a una plataforma de streaming.",
+"sum_en": "Imports music catalogues into a streaming platform.",
 "cat": "apps",
 "link": null,
 "kind": "term"
@@ -550,31 +550,31 @@
 "kind": "term"
 },
 {
-"id": "runaterra",
-"name": "Runaterra",
-"name_en": "Runaterra",
-"sum": "Juego web 3D de rol de acción, fan-made e inspirado en League of Legends.",
-"sum_en": "Fan-made 3D action RPG for the web, inspired by League of Legends.",
+"id": "rpg3d",
+"name": "RPG 3D web",
+"name_en": "3D Web RPG",
+"sum": "Juego web 3D de rol de acción, trabajo a medida.",
+"sum_en": "3D action RPG for the web, custom work.",
 "cat": "juego",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "rea",
 "name": "REA · herramientas",
 "name_en": "REA tools",
-"sum": "Extracción y conversión de assets 3D y audio de juegos a gran escala.",
-"sum_en": "Large-scale extraction and conversion of game 3D assets and audio.",
+"sum": "Conversión de assets 3D y audio a gran escala, trabajo a medida.",
+"sum_en": "Large-scale 3D asset and audio conversion, custom work.",
 "cat": "herr",
 "link": null,
 "kind": "term"
 },
 {
-"id": "webhub",
-"name": "Atlas de Runaterra",
-"name_en": "Runaterra Atlas",
-"sum": "Lore, regiones y mapas reunidos con Next.js, DuckDB y Cheerio.",
-"sum_en": "Lore, regions and maps gathered with Next.js, DuckDB and Cheerio.",
+"id": "atlasf",
+"name": "Atlas de fantasía",
+"name_en": "Fantasy Atlas",
+"sum": "Atlas web de regiones y mapas con Next.js y DuckDB, trabajo a medida.",
+"sum_en": "Web atlas of regions and maps with Next.js and DuckDB, custom work.",
 "cat": "apps",
 "link": null,
 "kind": "term"
@@ -587,7 +587,7 @@
 "sum_en": "Rust + wgpu engine you program by talking to Claude from inside the game.",
 "cat": "3d",
 "link": null,
-"kind": "app"
+"kind": "term"
 },
 {
 "id": "salitre",
@@ -600,24 +600,24 @@
 "kind": "app"
 },
 {
-"id": "barco",
-"name": "What the Water Keeps",
-"name_en": "What the Water Keeps",
-"sum": "Reconstrucción del código de un juego WebGL por ingeniería inversa.",
-"sum_en": "Reverse-engineered rebuild of a WebGL game's code.",
+"id": "restauracion",
+"name": "Restauración WebGL",
+"name_en": "WebGL Restoration",
+"sum": "Restauración de un juego WebGL, trabajo a medida.",
+"sum_en": "Restoration of a WebGL game, custom work.",
 "cat": "3d",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "anima",
 "name": "Ánima",
 "name_en": "Ánima",
-"sum": "Visor de criaturas animadas de WoW y exportación a GLB, FBX y GIF.",
-"sum_en": "Viewer for animated WoW creatures with GLB, FBX and GIF export.",
+"sum": "Visor de criaturas 3D animadas con exportación a GLB, FBX y GIF.",
+"sum_en": "Animated 3D creature viewer with GLB, FBX and GIF export.",
 "cat": "3d",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "sandbox",
@@ -643,21 +643,21 @@
 "id": "rito",
 "name": "RITO",
 "name_en": "RITO",
-"sum": "Duelo MOBA 1v1 en pixel art, online.",
-"sum_en": "1v1 pixel art MOBA duel, online.",
+"sum": "Duelo 1v1 en pixel art, online, trabajo a medida.",
+"sum_en": "Online 1v1 pixel art duel, custom work.",
 "cat": "juego",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
-"id": "casino",
-"name": "Casino Offline",
-"name_en": "Casino Offline",
-"sum": "15 juegos de casino con motores propios y 151 tests, sin conexión.",
-"sum_en": "15 casino games with their own engines and 151 tests, offline.",
+"id": "mesa",
+"name": "Juegos de mesa",
+"name_en": "Table Games",
+"sum": "Juegos de cartas y mesa con motores propios y 151 tests.",
+"sum_en": "Card and table games with their own engines and 151 tests.",
 "cat": "juego",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "grimorio",
@@ -713,8 +713,8 @@
 "id": "gato",
 "name": "Gato Callejero",
 "name_en": "Gato Callejero",
-"sum": "Un gato ex-agente busca a los 4 agentes del C.A.P. escondidos por el barrio.",
-"sum_en": "An ex-agent cat hunts down the 4 C.A.P. agents hiding around the neighbourhood.",
+"sum": "Un gato busca a 4 agentes escondidos por el barrio.",
+"sum_en": "A cat looks for 4 agents hiding around the neighbourhood.",
 "cat": "juego",
 "link": null,
 "kind": "app"
