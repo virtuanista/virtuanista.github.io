@@ -14,6 +14,7 @@ jobs:
         with: { node-version: 24 }
       - run: node scripts/build.mjs --sync
         env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: node scripts/inicio.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
