@@ -84,6 +84,8 @@ const V = createHash('md5').update(['a.js', 'b.js', 'e.css'].map(f => fs.readFil
 const TAM = { mogub: [1585, 1000], mogubskill: [1254, 558], mogubcli: [1600, 1000], ecos: [1474, 921], llmql: [1600, 1000], vxtop: [1584, 805] };
 const ICONOS = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icono-180.png">';
 const RUTAS = [];
+// Imagen para compartir con sello de su contenido: si cambia, LinkedIn y otras redes la vuelven a descargar.
+const ogV = r => `${r}?v=${createHash('md5').update(fs.readFileSync(P(r.slice(1)))).digest('hex').slice(0, 8)}`;
 function genera(lang) {
 const C = lang === 'es' ? ES : EN, T = TXT[lang], B = T.base, A = T.a;
 const Q = C.CUADRILLA;
@@ -242,7 +244,7 @@ for (const p of lista) {
   const aparte = `<aside class="ficha"><h2>${T.fichaT}</h2><dl class="datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="botones">${botones}</p>
 ${caso ? `<p class="sig">${E.caso}<br><a href="${B}/proyectos/${caso.id}/">${T.leer} →</a></p>` : ''}<p class="sig">${E.todos}<br><a href="${B}/escaparate/">${E.verTodos(N)} →</a></p></aside>`;
   const titulo = `${p.n} · Pepe Alvar`, desc = d ? d.sum : p.s;
-  escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc, ruta: `/p/${p.id}/`, og: `/img/og/${p.id}${en ? '-en' : ''}.jpg`, tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, 'proyectos') })
+  escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc, ruta: `/p/${p.id}/`, og: ogV(`/img/og/${p.id}${en ? '-en' : ''}.jpg`), tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, 'proyectos') })
     .replace('<meta property="og:image:alt"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt"') + cabecera(false, `/p/${p.id}/`)
     + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/escaparate/">${E.h1}</a></p>
 <header class="art-cab"><p class="tipo cab-tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><h1>${esc(p.n)}</h1><p class="frase">${esc(desc)}</p></header>${fig}
