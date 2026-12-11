@@ -189,7 +189,7 @@
     await o.espera(800);
     o.enj.deambular(() => zonaObra(o));
     // Los que esperan turno no se quedan mudos: de vez en cuando uno se asoma a lo que hacen los demás.
-    const asoma = async () => { while (!o.fin) { await o.espera(1500); const l = [...o.cursores.values()].filter(c => !c.ocupado); if (TX.revisa && l.length && l.length < IDS.length) l[Math.floor(Math.random() * l.length)].di(TX.revisa, 800 / vel); } };
+    const asoma = async () => { while (!o.fin && !o.cerrando) { await o.espera(1500); if (o.cerrando) break; const l = [...o.cursores.values()].filter(c => !c.ocupado); if (TX.revisa && l.length && l.length < IDS.length) l[Math.floor(Math.random() * l.length)].di(TX.revisa, 800 / vel); } };
     asoma().catch(() => {});
     for (const sec of secciones) {
       const tareas = [];
@@ -204,17 +204,54 @@
     raiz.classList.add('pie-lista');
     const s = Math.round((performance.now() - o.t0) / 1000);
     estado.innerHTML = pon(TX.fin, { s, p: o.piezas, m: o.cursores.size });
-    // Vuelven al orbe y se quedan rondando, como en Azabache.
-    scrollTo({ top: 0, behavior: 'smooth' });
-    await o.espera(900);
-    const c2 = centroOrbe(), lista = [...o.cursores.values()];
-    lista.forEach((c, i) => { const a = i / lista.length * Math.PI * 2; c.rapidez = 1; c.el.style.opacity = '1'; void c.ir(c2.x + Math.cos(a) * 170, c2.y + Math.sin(a) * 150); });
-    lista[0]?.di(TX.listo, 1600);
-    await o.espera(1500);
-    // Trabajo hecho: vuelven a meterse en el orbe y dejan la página limpia.
-    const c3 = centroOrbe(); lista.forEach(c => { c.rapidez = 1.4; void c.ir(c3.x, c3.y); });
-    await o.espera(520);
+    await cierra(o);
     termina(o, false);
+  }
+
+  // Final (sistema de diseño: «nacen de su orbe y vuelven a él al acabar»; «se encoge dentro y este da un latido»).
+  // 1) Nadie pasea ni habla. 2) La página sube y el equipo acompaña al orbe hasta formar un corro limpio a su alrededor.
+  // 3) «¡Listo!». 4) Uno tras otro entran en el orbe encogiéndose, y el orbe late al recibir al último. Nada se queda en pantalla.
+  async function cierra(o) {
+    o.cerrando = true;
+    o.enj.deambular(null);
+    const lista = [...o.cursores.values()], orbe = document.querySelector('.portada-orbe');
+    // De camino van sin etiqueta (en grupo se pisarían); la recuperan al estar en su sitio del corro.
+    const etiquetas = v => lista.forEach(c => { const n = c.el.querySelector('.nombre'); if (n) { n.style.transition = 'opacity .2s'; n.style.opacity = v; } });
+    lista.forEach(c => { c.modo('flecha'); c.escribiendo(false); c.globo?.classList.remove('ve'); c.el.style.opacity = '1'; });
+    etiquetas('0');
+    // Corro alrededor de la esfera (0,64 del lienzo), con hueco para las etiquetas; sin pasar bajo la cabecera.
+    const plaza = i => {
+      const r = orbe.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const rad = r.width * .32 + Math.max(34, Math.min(70, r.width * .12)), a = -Math.PI / 2 + i / lista.length * Math.PI * 2;
+      return { x: cx + Math.cos(a) * rad, y: Math.max(84, cy + Math.sin(a) * rad) };
+    };
+    let siguiendo = true;
+    const sigue = () => { if (!siguiendo || o.fin) return; lista.forEach((c, i) => { const p = plaza(i); c.tx = p.x; c.ty = p.y; }); requestAnimationFrame(sigue); };
+    lista.forEach(c => { c.rapidez = 1.15 * vel; });
+    sigue();
+    scrollTo({ top: 0, behavior: 'smooth' });
+    for (let t = 0; t < 30 && scrollY > 1; t++) await o.espera(100 * vel);
+    await o.espera(650);
+    siguiendo = false;
+    etiquetas('1');
+    await o.espera(250);
+    lista[0]?.di(TX.listo, 1100 / vel);
+    await o.espera(900);
+    lista[0]?.globo?.classList.remove('ve');
+    await o.espera(240); // el bocadillo se va antes de que Ópalo se mueva: no viaja con él
+    // Entran en el orbe: primero se recoge la etiqueta, luego la flecha se encoge y se apaga al llegar al centro.
+    const dentro = lista.map((c, i) => o.espera(i * 70).then(async () => {
+      const nom = c.el.querySelector('.nombre');
+      if (nom) { nom.style.transition = 'opacity .16s, transform .2s'; nom.style.opacity = '0'; nom.style.transform = 'scale(.7)'; }
+      // La escala va en la flecha (el contenedor lleva la posición en su transform).
+      c.el.querySelectorAll('svg').forEach(s => { s.style.transformOrigin = '3px 2px'; s.style.transition = 'transform .46s cubic-bezier(.22,1,.36,1)'; s.style.transform = 'scale(.35)'; });
+      c.el.style.transition = 'opacity .3s .2s'; c.el.style.opacity = '0';
+      const r = orbe.getBoundingClientRect(); c.rapidez = 1.6 * vel;
+      await c.ir(r.left + r.width / 2, r.top + r.height / 2);
+    }));
+    await Promise.race([Promise.all(dentro), o.espera(1400)]);
+    orbe.classList.remove('recibe'); void orbe.offsetWidth; orbe.classList.add('recibe');
+    await o.espera(380);
   }
 
   function termina(o, saltada) {
@@ -225,18 +262,21 @@
     raiz.classList.remove('obra', 'cab-lista', 'pie-lista');
     o.velo.remove(); o.guiasCapa.remove();
     o.enj.deambular(null); o.enj.parar();
-    if (saltada) { estado.textContent = TX.saltada; setTimeout(() => { if (obra === o) dock.hidden = true; }, 1600); }
-    else dock.hidden = true;
+    // El panel no desaparece de golpe: se funde y baja un poco.
+    const quitaDock = ms => setTimeout(() => { if (obra !== o) return; dock.classList.add('sale'); setTimeout(() => { if (obra === o) { dock.hidden = true; dock.classList.remove('sale'); } }, 320); }, ms);
+    if (saltada) { estado.textContent = TX.saltada; quitaDock(1600); }
+    else quitaDock(500);
     for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) removeEventListener(t, corta, true);
   }
 
-  function corta(e) { if (e.target?.closest?.('.dock')) return; termina(obra, true); }
+  // Si ya estaba despidiéndose, la obra está terminada: no se anuncia como saltada.
+  function corta(e) { if (e.target?.closest?.('.dock')) return; termina(obra, !obra?.cerrando); }
 
   function empieza() {
     if (obra && !obra.fin) return;
     if (obra) obra.enj.parar();
     document.querySelectorAll('[data-o]').forEach(el => el.classList.remove('hecho'));
-    raiz.classList.add('obra');
+    raiz.classList.add('obra'); dock.classList.remove('sale'); document.querySelector('.portada-orbe')?.classList.remove('recibe');
     const o = obra = nuevaObra();
     for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, corta, { capture: true, passive: true });
     corre(o).catch(e => { if (e !== PARA) { console.error(e); termina(o, true); } });

@@ -268,3 +268,8 @@ html.obra [data-o].brota.hecho { transition: opacity .3s, transform .5s cubic-be
 .cifras em { line-height: 1.35; }
 .marca { white-space: nowrap; }
 @media (max-width: 960px) { .cab { grid-template-columns: auto 1fr; } .cab .cab-der { grid-column: 2; } }
+/* Final de la visita: el orbe late al recibir a su equipo (rebote del sistema de diseño) y el panel se funde al irse. */
+.portada-orbe.recibe canvas.orbe { animation: recibe .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes recibe { 40% { transform: scale(1.055); filter: brightness(1.22) saturate(1.1); } }
+.dock { transition: opacity .3s var(--suave-curva), transform .3s var(--suave-curva); }
+.dock.sale { opacity: 0; transform: translate(-50%, 10px); }
