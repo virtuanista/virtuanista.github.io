@@ -11,27 +11,27 @@ const TXT = {
   es: { base: '', lang: 'es', otro: ['/en/', 'EN', 'en'], saltar: 'Saltar al contenido', inicio: 'Inicio', secciones: 'Secciones', menu: 'Menú', ahora: 'Ahora', todos: 'Los 75 proyectos',
     nav: ['Sobre mí', 'Trayectoria', 'Proyectos', 'Laboratorio', 'Método', 'Contacto'], viven: 'Los Mogubs viven en', escaparate: 'Escaparate', hecho: 'Hecho por', gato: 'Gatito',
     tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agentes y datos', tituloEsc: 'Escaparate: 75 proyectos · Pepe Alvar', captura: 'Captura de', leer: 'Leer el caso', ficha: 'Ficha técnica', fichaT: 'Ficha',
-    verProy: 'Ver proyectos', r: [['Sobre mí', 'Madrid · en remoto'], ['Lo que hago', 'Con pruebas, no con adjetivos'], ['Trayectoria', '2015 → hoy'], ['Proyectos', 'Mogub, agentes y datos'], ['Laboratorio', 'Lo aprendido construyendo'], ['Método', 'Reglas que no me salto'], ['Contacto', 'Respondo en LinkedIn']],
+    verProy: 'Ver proyectos', r: [['Sobre mí', 'Madrid · en remoto'], ['Lo que hago', 'Con pruebas, no con adjetivos'], ['Trayectoria', '2015 → hoy'], ['Proyectos', 'Mogub, agentes y datos'], ['Laboratorio', 'Lo aprendido construyendo'], ['Método', 'Reglas que no me salto'], ['Contacto', 'Correo o LinkedIn']],
     queHago: 'Qué hago ahora →', intro: ['Seis casos: Mogub y sus agentes primero, después datos y observabilidad. Los demás, hasta 75, están en el ', 'escaparate', '.'], leerN: 'Leer →',
-    contactoT: 'Escucho ofertas en remoto.', contactoP: 'De datos, analytics engineering o IA aplicada. Lo más rápido es LinkedIn.', escribir: 'Escribir por LinkedIn', vel: 'Velocidad', saltarObra: 'Saltar',
+    contactoT: 'Escucho ofertas en remoto.', contactoP: 'De datos, analytics engineering o IA aplicada. Escríbeme por correo o por LinkedIn.', escribir: 'LinkedIn', correo: 'Escribirme un correo', vel: 'Velocidad', saltarObra: 'Saltar',
     caso: 'caso de estudio', sigCaso: 'Siguiente caso', nota: 'Nota', sigNota: 'Siguiente nota', lab: 'Laboratorio', proy: 'Proyectos', ahoraDesc: 'En qué estoy trabajando ahora.', ahoraFrase: f => `Lo que tengo entre manos, a ${f}.`,
     queEs: '¿Qué es esto?', queEsP: ['Qué hago en este momento. Lo de antes está en la ', 'trayectoria', '.'],
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
       archiva: 'archiva la nota', regla: 'anota la regla', stack: 'ordena el stack de', despedida: 'escribe la despedida', busco: 'concreta qué busco' },
-    obra: { planifica: 'Ópalo planifica la obra…', plan: '<b>Ópalo</b> planifica la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', reparte: 'reparte el trabajo', revisa: 'echa un ojo', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
+    obra: { planifica: 'Azabache diseña la obra…', plan: '<b>Azabache</b> diseña la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', reparte: 'reparte el trabajo', revisa: 'echa un ojo', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
   en: { base: '/en', lang: 'en', otro: ['/', 'ES', 'es'], saltar: 'Skip to content', inicio: 'Home', secciones: 'Sections', menu: 'Menu', ahora: 'Now', todos: 'All 75 projects',
     nav: ['About', 'Career', 'Projects', 'Lab', 'Method', 'Contact'], viven: 'The Mogubs live at', escaparate: 'Showcase', hecho: 'Made by', gato: 'Kitten',
     tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agents and data', tituloEsc: 'Showcase: 75 projects · Pepe Alvar', captura: 'Screenshot of', leer: 'Read the case', ficha: 'Technical sheet', fichaT: 'Sheet',
-    verProy: 'See projects', r: [['About', 'Madrid · remote'], ['What I do', 'With proof, not adjectives'], ['Career', '2015 → today'], ['Projects', 'Mogub, agents and data'], ['Lab', 'Learned by building'], ['Method', 'Rules I do not skip'], ['Contact', 'I reply on LinkedIn']],
+    verProy: 'See projects', r: [['About', 'Madrid · remote'], ['What I do', 'With proof, not adjectives'], ['Career', '2015 → today'], ['Projects', 'Mogub, agents and data'], ['Lab', 'Learned by building'], ['Method', 'Rules I do not skip'], ['Contact', 'Email or LinkedIn']],
     queHago: 'What I am doing now →', intro: ['Six cases: Mogub and its agents first, then data and observability. The rest, up to 75, are in the ', 'showcase', '.'], leerN: 'Read →',
-    contactoT: 'Open to remote roles.', contactoP: 'In data, analytics engineering or applied AI. LinkedIn is the fastest way.', escribir: 'Message me on LinkedIn', vel: 'Speed', saltarObra: 'Skip',
+    contactoT: 'Open to remote roles.', contactoP: 'In data, analytics engineering or applied AI. Email me or message me on LinkedIn.', escribir: 'LinkedIn', correo: 'Send me an email', vel: 'Speed', saltarObra: 'Skip',
     caso: 'case study', sigCaso: 'Next case', nota: 'Note', sigNota: 'Next note', lab: 'Lab', proy: 'Projects', ahoraDesc: 'What I am working on now.', ahoraFrase: f => `What I have on my plate, as of ${f}.`,
     queEs: 'What is this?', queEsP: ['What I am doing at the moment. What came before is in the ', 'career section', '.'],
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
       archiva: 'files note', regla: 'notes rule', stack: 'sorts the stack for', despedida: 'writes the sign-off', busco: 'spells out what I look for' },
-    obra: { planifica: 'Ópalo is planning the build…', plan: '<b>Ópalo</b> plans the build: {s} sections, {p} pieces, {m} Mogubs', trabajando: '<b>{n}</b> working on <b>{sec}</b>', fin: 'Build finished in <b>{s} s</b> · {p} pieces · {m} Mogubs', listo: 'Done!', reparte: 'hands out the work', revisa: 'takes a look', saltada: 'Build skipped · everything is in view', portada: 'Home' } },
+    obra: { planifica: 'Azabache is designing the build…', plan: '<b>Azabache</b> designs the build: {s} sections, {p} pieces, {m} Mogubs', trabajando: '<b>{n}</b> working on <b>{sec}</b>', fin: 'Build finished in <b>{s} s</b> · {p} pieces · {m} Mogubs', listo: 'Done!', reparte: 'hands out the work', revisa: 'takes a look', saltada: 'Build skipped · everything is in view', portada: 'Home' } },
 };
 
 const ROOT = new URL('..', import.meta.url), P = f => new URL(f, ROOT), D = f => P('dist/' + f);
@@ -146,11 +146,11 @@ ${explorador}</section>
 
 <section class="seccion contacto" id="contacto">${rotulo(7)}
 <h2 ${obra('perla', A.despedida)}>${T.contactoT}</h2><p ${obra('perla', A.busco)}>${T.contactoP}</p>
-<p class="botones"><a class="btn" href="${C.PERSONA.linkedin}" ${obra('zafiro', A.enlaza + ' LinkedIn')}>${T.escribir}</a><a class="btn fantasma" href="${C.PERSONA.github}" ${obra('zafiro', A.enlaza + ' GitHub')}>GitHub</a></p></section>
+<p class="botones"><a class="btn" href="mailto:${C.PERSONA.correo}" ${obra('zafiro', A.enlaza + ' ' + C.PERSONA.correo)}>${T.correo}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}" ${obra('zafiro', A.enlaza + ' LinkedIn')}>${T.escribir}</a><a class="btn fantasma" href="${C.PERSONA.github}" ${obra('zafiro', A.enlaza + ' GitHub')}>GitHub</a></p></section>
 </main>
-<aside class="dock" hidden aria-live="polite"><div class="dock-fila"><span class="dock-orbe">${orbe('opalo')}</span><p class="dock-estado">${T.obra.planifica}</p>
+<aside class="dock" hidden aria-live="polite"><div class="dock-fila"><span class="dock-orbe" title="${C.DIRECTOR.nombre}"><canvas class="orbe" data-colores="${C.DIRECTOR.colores}" data-semilla="${C.DIRECTOR.semilla}" aria-hidden="true"></canvas></span><p class="dock-estado">${T.obra.planifica}</p>
 <button class="dock-vel" aria-label="${T.vel}">1×</button><button class="dock-saltar">${T.saltarObra}</button></div></aside>
-<script type="application/json" id="cuadrilla">${JSON.stringify(Q)}</script><script type="application/json" id="obra-t">${JSON.stringify(T.obra)}</script>
+<script type="application/json" id="cuadrilla">${JSON.stringify({ ...Q, [C.DIRECTOR.id]: { ...C.DIRECTOR, director: true } })}</script><script type="application/json" id="obra-t">${JSON.stringify(T.obra)}</script>
 ` + pie + fin(true);
 fs.writeFileSync(D(B.slice(1) + (B ? '/' : '') + 'index.html'), portada);
 

@@ -28,7 +28,7 @@ const AYSVG = AY.length && fs.existsSync(P('img/ayudas.svg')) ? fs.readFileSync(
 const AYT = { 'permisos-workflow': ['permisos mínimos en workflows', 'least-privilege workflow permissions'], gitignore: ['.env en .gitignore', '.env in .gitignore'], 'enlace-roto': ['enlaces rotos', 'broken links'] };
 const AYE = { abierta: ['abierta', 'open'], aceptada: ['aceptada', 'merged'], cerrada: ['cerrada', 'closed'] };
 const DID = { vector: 'vector-explorer', sondesk: 'soniditos' }; // id del escaparate -> id de la ficha
-const LI = 'https://www.linkedin.com/in/pepe-alvar/', GHU = 'https://github.com/virtuanista', SITE = 'https://virtuanista.github.io/';
+const MAIL = 'mailto:molla.alvar@hotmail.com', LI = 'https://www.linkedin.com/in/pepe-alvar/', GHU = 'https://github.com/virtuanista', SITE = 'https://virtuanista.github.io/';
 for (const p of DETAIL) if (!EN.projects[p.id]) throw new Error('Falta la traducción de ' + p.id);
 for (const p of ALL.filter(p => p.link)) if (!DETAIL.find(d => d.id === (DID[p.id] ?? p.id))) throw new Error('Falta la ficha de ' + p.id);
 fs.rmSync(P('dist/'), { recursive: true, force: true }); fs.mkdirSync(P('dist/en/'), { recursive: true });
@@ -51,7 +51,7 @@ const T = {
       '<b>Desde 2025 construyo sistemas con IA</b>: texto a SQL con modelos locales, agentes que investigan con fuentes, servidores <b>MCP</b> y herramientas para trabajar con agentes de código con método (tareas, evidencias, comprobaciones y despliegue).',
       'Me gusta que las cosas se puedan comprobar: <b>usuarios de solo lectura</b>, registros, pruebas automáticas y fuentes citadas.'],
     stackT: 'Stack', groups: ['Datos', 'IA', 'Desarrollo', '3D y gráficos'],
-    ctaT: 'Escucho ofertas en remoto', ctaS: 'De datos, analytics engineering o IA aplicada. Escríbeme por LinkedIn.', li: 'Escribir por LinkedIn',
+    ctaT: 'Escucho ofertas en remoto', ctaS: 'De datos, analytics engineering o IA aplicada. Escríbeme por correo o por LinkedIn.', li: 'LinkedIn', mail: 'Escribirme un correo',
     foot: d => `Cifras de GitHub del ${d}.`, orgs: 'Organizaciones', close: 'Cerrar', why: 'Concepto', how: 'Cómo está hecho', todo: 'Pendiente y límites', nothing: 'No hay nada anotado.',
     facts: 'Ficha técnica', tech: 'Tecnología', langs: 'Lenguajes', started: 'Empezado', lastc: 'Último cambio', ci: 'Última ejecución', lic: 'Licencia', changes: 'Últimos cambios',
     ok: 'Correcta', ko: 'Con fallo', noci: 'Sin CI', mixed: 'Mixta', dl: 'Descargar', shot: 'captura', skip: 'Ir a los proyectos', loc: 'es-ES', pc: ' %',
@@ -70,7 +70,7 @@ const T = {
       '<b>Since 2025 I build AI systems</b>: text-to-SQL with local models, agents that research with sources, <b>MCP</b> servers and tooling to work with coding agents methodically (tasks, evidence, checks and deployment).',
       'I like things that can be checked: <b>read-only users</b>, logs, automated tests and cited sources.'],
     stackT: 'Stack', groups: ['Data', 'AI', 'Development', '3D and graphics'],
-    ctaT: 'Open to remote offers', ctaS: 'In data, analytics engineering or applied AI. Message me on LinkedIn.', li: 'Message on LinkedIn',
+    ctaT: 'Open to remote offers', ctaS: 'In data, analytics engineering or applied AI. Email me or message me on LinkedIn.', li: 'LinkedIn', mail: 'Send me an email',
     foot: d => `GitHub figures from ${d}.`, orgs: 'Organisations', close: 'Close', why: 'Concept', how: 'How it is built', todo: 'Open tasks and limits', nothing: 'Nothing noted.',
     facts: 'Facts', tech: 'Technology', langs: 'Languages', started: 'Started', lastc: 'Last change', ci: 'Last run', lic: 'Licence', changes: 'Recent changes',
     ok: 'Passing', ko: 'Failing', noci: 'No CI', mixed: 'Mixed', dl: 'Download', shot: 'screenshot', skip: 'Skip to projects', loc: 'en-GB', pc: '%',
@@ -144,7 +144,7 @@ ${d.img?.length ? `<div class="gal">${d.img.map((i, k) => `<a href="${pre}img/${
 ${AYSVG ? `<section class="wrap sec" id="ayudas"><h2>${en ? 'Helping other projects' : 'Ayudas a otros proyectos'}</h2><p class="lede">${en ? 'Small but important fixes I send to projects similar to mine. A read-only script finds them; I review every PR before it goes out.' : 'Arreglos pequeños pero importantes que envío a proyectos parecidos a los míos. Los encuentra un script que solo lee; cada PR la reviso yo antes de enviarla.'}</p><div class="grafo">${AYSVG}</div><ul class="ayl">${AY.slice().reverse().map(a => `<li><a href="${a.url}">${e(a.repo)}</a> · ${AYT[a.tipo][en ? 1 : 0]} · ${AYE[a.estado][en ? 1 : 0]}</li>`).join('')}</ul></section>` : ''}
 <section class="wrap sec two-col" id="sobre-mi"><div><h2>${t.aboutT}</h2>${t.about.map(x => `<p>${x}</p>`).join('')}</div>
 <div id="stack"><h2>${t.stackT}</h2>${STACK.map((g, i) => `<h3>${t.groups[i]}</h3><p class="chips sm">${g.map(s => `<span>${e(en ? STACK_EN[s] ?? s : s)}</span>`).join('')}</p>`).join('')}</div></section>
-<section class="wrap sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="${GHU}">GitHub ↗</a></p></div></section>
+<section class="wrap sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${MAIL}">${t.mail}</a><a class="btn alt" href="${LI}">${t.li} ↗</a><a class="btn alt" href="${GHU}">GitHub ↗</a></p></div></section>
 </main>
 <footer class="wrap"><p>${t.orgs}: <a href="https://github.com/vxtop">vxtop</a> · <a href="https://github.com/soniditos">Soniditos</a></p><p>${t.foot(day(gh.at))}</p><p>© 2026 Pepe Alvar · ${en ? 'Made by' : 'Hecho por'} <a href="https://github.com/virtuanista">virtu 🎣</a></p><img class="gato" src="${A}img/gatito.svg" alt="${en ? 'Cat' : 'Gatito'}"></footer>
 ${pubs.map(sheet).join('\n')}
@@ -169,7 +169,7 @@ ${p.d ? `<p class="act">${acts(p)}</p>` : `<p class="privtxt">${t.privTxt}</p><p
 <div class="phero ${p.d ? 'h' : 's'}">${p.d ? pic('h/' + p.id, p.n, 1600, 760, false, '/') : pic('s/' + p.id, p.n, 600, 380, false, '/')}</div></div>
 ${p.d ? detail(p, '/') : ''}
 ${rel.length ? `<section class="sec"><h2>${t.related}: ${t.cats[p.cat]}</h2><div class="grid">${rel.map(x => card(x, '/')).join('')}</div></section>` : ''}
-<section class="sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${LI}">${t.li} ↗</a><a class="btn alt" href="/${en ? 'en/' : ''}">${t.see}</a></p></div></section>
+<section class="sec" id="contacto"><div class="cta"><p class="status"><i></i>${t.ctaT}</p><p>${t.ctaS}</p><p class="act"><a class="btn" href="${MAIL}">${t.mail}</a><a class="btn alt" href="${LI}">${t.li} ↗</a><a class="btn alt" href="/${en ? 'en/' : ''}">${t.see}</a></p></div></section>
 </main><footer class="wrap"><p><a href="/${en ? 'en/' : ''}">virtuanista.github.io</a></p><p>© 2026 Pepe Alvar · ${en ? 'Made by' : 'Hecho por'} <a href="https://github.com/virtuanista">virtu 🎣</a></p><img class="gato" src="/img/gatito.svg" alt="${en ? 'Cat' : 'Gatito'}"></footer></body></html>`;
     fs.mkdirSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/`), { recursive: true });
     fs.writeFileSync(P(`dist/${en ? 'en/' : ''}p/${p.id}/index.html`), pageHtml);

@@ -9,10 +9,13 @@ export const CUADRILLA = {
   onix: { nombre: 'Ónix', oficio: 'documentos', colores: '#15131c,#8d86a8,#e6e2f5', semilla: 14 },
   obsidiana: { nombre: 'Obsidiana', oficio: 'pruebas y calidad', colores: '#0b0b10,#6d5bd0,#bfb4ff', semilla: 18 },
 };
+// Quien diseña la obra (la visita de la portada): no coloca piezas, las reparte y da el visto bueno. Colores de Azabache en Mogub.
+export const DIRECTOR = { id: 'azabache', nombre: 'Azabache', oficio: 'diseño', colores: '#050507,#3d3858,#c9c2ee', semilla: 31 };
 
 export const PERSONA = {
   nombre: 'Pepe Alvar', rol: 'Data & AI Engineer', lugar: 'Madrid · en remoto',
   linkedin: 'https://www.linkedin.com/in/pepe-alvar/', github: 'https://github.com/virtuanista', mogub: 'https://mogub.app',
+  correo: 'molla.alvar@hotmail.com',
 };
 
 export const PORTADA = {

@@ -1,5 +1,5 @@
 // English texts. Same shape as contenido.mjs; every fact comes from that file.
-export { CUADRILLA, PERSONA } from './contenido.mjs';
+export { CUADRILLA, DIRECTOR, PERSONA } from './contenido.mjs';
 
 export const PORTADA = {
   desc: 'Pepe Alvar, Data & AI Engineer in Madrid, remote. Ten years of SQL, ETL and BI; today I build MOGUB, a local AI studio, with agents and MCP.',

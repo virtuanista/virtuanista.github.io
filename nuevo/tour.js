@@ -9,7 +9,8 @@
   window.__obra = true;
 
   const PARA = Symbol('para');
-  const IDS = Object.keys(Q);
+  const IDS = Object.keys(Q).filter(id => !Q[id].director); // los que colocan piezas
+  const DIR = Object.keys(Q).find(id => Q[id].director);       // Azabache: diseña, reparte y da el visto bueno
   const equipo = document.createElement('div'); equipo.className = 'dock-equipo'; equipo.setAttribute('aria-hidden', 'true');
   equipo.innerHTML = IDS.map(id => `<i data-m="${id}" style="--c:${Q[id].colores.split(',')[1]}" title="${Q[id].nombre}"></i>`).join('') + '<span class="dock-barra"><b></b></span>';
   dock.append(equipo);
@@ -177,15 +178,17 @@
     const secciones = [...document.querySelectorAll('main > section')];
     o.nombres = new Map(secciones.map(s => [s, nombreSeccion(s)]));
     const total = o.total = document.querySelectorAll('[data-o]:not(.hecho)').length; pinta(o);
-    estado.innerHTML = pon(TX.plan, { s: secciones.length, p: total, m: Object.keys(Q).length });
+    estado.innerHTML = pon(TX.plan, { s: secciones.length, p: total, m: IDS.length });
     // Primero se enciende el orbe; de él salen todos, en corro, y desde ese momento no se pierde de vista a ninguno.
     await o.espera(200);
     o.velo.classList.add('abierto'); raiz.classList.add('cab-lista');
     const orbe = document.querySelector('.portada-orbe'); orbe.classList.add('hecho'); o.piezas++;
     await o.espera(350);
     const ids = IDS, cen = centroOrbe(), radio = Math.min(150, orbe.getBoundingClientRect().width * .42 + 30);
+    // Azabache sale primero y se queda por encima del corro, apartado: él diseña y reparte; los demás colocan.
+    if (DIR) { void cursor(o, DIR).ir(cen.x - 40, Math.max(90, cen.y - radio - 70)); await o.espera(160); }
     for (const [i, id] of ids.entries()) { const a = i / ids.length * Math.PI * 2 - Math.PI / 2; void cursor(o, id).ir(cen.x + Math.cos(a) * radio, cen.y + Math.sin(a) * radio); await o.espera(70); }
-    if (TX.reparte) cursor(o, ids[0]).di(TX.reparte, 1100 / vel);
+    if (DIR && TX.reparte) cursor(o, DIR).di(TX.reparte, 1100 / vel);
     await o.espera(800);
     o.enj.deambular(() => zonaObra(o));
     // Los que esperan turno no se quedan mudos: de vez en cuando uno se asoma a lo que hacen los demás.
@@ -238,7 +241,7 @@
     lista[0]?.di(TX.listo, 1100 / vel);
     await o.espera(900);
     lista[0]?.globo?.classList.remove('ve');
-    await o.espera(240); // el bocadillo se va antes de que Ópalo se mueva: no viaja con él
+    await o.espera(240); // el bocadillo se va antes de que Azabache se mueva: no viaja con él
     // Entran en el orbe: primero se recoge la etiqueta, luego la flecha se encoge y se apaga al llegar al centro.
     const dentro = lista.map((c, i) => o.espera(i * 70).then(async () => {
       const nom = c.el.querySelector('.nombre');
