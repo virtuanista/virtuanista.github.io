@@ -62,3 +62,11 @@
     q.addEventListener('input', aplica);
   }
 })();
+
+// Sin menú contextual nativo ni selección/arrastre (el buscador conserva los suyos).
+(() => {
+  const campo = e => e.target?.closest?.('input, textarea');
+  addEventListener('contextmenu', e => { if (!campo(e)) e.preventDefault(); });
+  addEventListener('selectstart', e => { if (!campo(e)) e.preventDefault(); });
+  addEventListener('dragstart', e => { if (!campo(e)) e.preventDefault(); });
+})();
