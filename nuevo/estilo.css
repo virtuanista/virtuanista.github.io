@@ -60,7 +60,7 @@ main { display: block; }
 .portada-texto p { margin: 0 0 10px; }
 .lema { color: var(--texto); font-size: 22px; line-height: 1.35; font-weight: 600; }
 .cifras { grid-area: cifras; list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.cifras li { padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--sup); display: grid; }
+.cifras li { padding: 18px 20px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--sup); display: grid; align-content: start; }
 .cifras b { font-size: 34px; letter-spacing: -.03em; line-height: 1.1; }
 .cifras span { font-weight: 600; }
 .cifras em { font-style: normal; color: var(--tenue); font-size: 13px; }
@@ -183,7 +183,7 @@ main { display: block; }
 .pie p { margin: 6px 0; }
 .pie-orbes { display: flex; justify-content: center; gap: 0; margin-bottom: 14px; }
 .pie-orbes canvas.orbe { width: 40px; height: 40px; }
-.gato { margin: 16px auto 0; width: 56px; }
+.gato { display: block; margin: 22px auto 0; width: min(520px, 90%); height: auto; filter: brightness(1.7); } /* el gatito sobre su línea: a 56 px no se veía en oscuro */
 
 /* ---------- La obra: los Mogubs montan la página ---------- */
 html.obra [data-o] { opacity: 0; transform: translateY(12px); }

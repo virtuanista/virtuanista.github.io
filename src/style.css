@@ -122,5 +122,6 @@ aside { border-left: 1px solid var(--line); padding-left: 28px; } dl:not(.stats)
 @media (max-width: 860px) { .pp .two { grid-template-columns: 1fr; } }
 footer .gato { flex: 0 0 100%; width: 100%; height: 65px; object-fit: contain; margin-top: 18px; opacity: .85; }
 @media (max-width: 640px) { footer { flex-direction: column; gap: 6px; padding-block: 40px 36px; } footer .gato { width: 92%; max-width: 520px; height: auto; flex-basis: auto; } }
+@media (prefers-color-scheme: dark) { footer .gato { opacity: 1; filter: brightness(1.8); } }
 .grafo svg { width: 100%; height: auto; max-width: 880px; display: block; margin: 8px auto; } .ayl { columns: 2 280px; color: var(--soft); }
 @media (max-width: 640px) { .cta { padding: 40px 18px; } .cta .status { font-size: 17px; padding: 8px 16px 9px; } .cta > p:not(.status):not(.act) { font-size: 16px; } }
