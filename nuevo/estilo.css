@@ -341,3 +341,10 @@ html.obra [data-o].brota.hecho { transition: opacity .3s, transform .5s cubic-be
   .exp-caso { grid-template-columns: fit-content(760px) minmax(220px, 1fr); }
   .exp-texto > .datos div { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
 }
+/* Titular: la «g» de «agentes» bajaba hasta el lema. Aire bajo el titular a la medida de su cuerpo. */
+.portada h1 { padding-bottom: .12em; }
+.portada h1 span:nth-child(2) { padding-bottom: .04em; }
+.portada-texto { margin-top: clamp(6px, calc(1.4 * var(--vh)), 16px); }
+/* Panel de la obra: si tapa la pieza en curso, sube bajo la cabecera. */
+.dock { transition: opacity .3s var(--suave-curva), transform .3s var(--suave-curva), top .35s var(--suave-curva), bottom .35s var(--suave-curva); }
+.dock.arriba { bottom: auto; top: 70px; }
