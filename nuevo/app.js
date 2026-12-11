@@ -43,7 +43,7 @@
   if (enlaces.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
     enlaces.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
-    const ini = document.getElementById('inicio'); if (ini) io.observe(ini);
+    for (const id of ['inicio', 'proyectos']) { const x = document.getElementById(id); if (x) io.observe(x); }   // secciones sin enlace en el menú: apagan el resalte
   }
   // Escaparate: filtros por categoría y por código, y búsqueda (sin recargar).
   const fil = document.querySelector('[data-filtros]');
@@ -71,23 +71,23 @@
   addEventListener('dragstart', e => { if (!campo(e)) e.preventDefault(); });
 })();
 
-// Tarjetas con vídeo: se carga y se reproduce (sin sonido) solo al pasar el cursor; al salir, vuelve la imagen.
+// Vídeos sin sonido: el de la ficha arranca solo; los de las tarjetas, al entrar en pantalla (y paran al salir).
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (const v of document.querySelectorAll('video[data-auto]')) v.play().catch(() => {});   // el de la ficha arranca solo, sin sonido
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  for (const p of document.querySelectorAll('.pieza[data-video]')) {
-    let v = null;
-    p.addEventListener('pointerenter', e => {
-      if (!e.isTrusted) return;
+  for (const v of document.querySelectorAll('video[data-auto]')) v.play().catch(() => {});
+  const piezas = document.querySelectorAll('.pieza[data-video]');
+  if (!piezas.length || !('IntersectionObserver' in window) || navigator.connection?.saveData) return;
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const p = x.target; let v = p.querySelector('video');
+    if (x.isIntersecting) {
       if (!v) {
         v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: p.dataset.video });
-        v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true;
         v.addEventListener('playing', () => v.classList.add('suena'));
         p.querySelector('.pieza-img').append(v);
       }
       v.play().catch(() => {});
-    });
-    p.addEventListener('pointerleave', () => { if (!v) return; v.classList.remove('suena'); v.pause(); v.currentTime = 0; });
-  }
+    } else if (v) v.pause();
+  }), { threshold: .5 });
+  piezas.forEach(p => io.observe(p));
 })();

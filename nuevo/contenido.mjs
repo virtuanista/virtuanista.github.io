@@ -26,7 +26,7 @@ export const PORTADA = {
   sub: 'Diez años en una gran empresa, seis de ellos en BI (SQL, ETL y cuadros de mando); hoy, modelos locales, MCP y herramientas para dirigir agentes con método.',
   cifras: [
     ['10', 'años en empresa', 'seis en BI: SQL, PySpark y KPIs para dirección'],
-    ['75', 'proyectos', 'públicos y privados, en el escaparate'],
+    ['75', 'proyectos', 'públicos y privados, con su ficha'],
     ['7', 'herramientas MCP', 'en @mogub/mcp, publicado en npm'],
     ['1,5 M€', 'de ahorro al año', 'en un programa corporativo que medí con mis KPIs'],
   ],

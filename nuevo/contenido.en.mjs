@@ -9,7 +9,7 @@ export const PORTADA = {
   sub: 'Ten years at a large company, six of them in BI (SQL, ETL and dashboards); today, local models, MCP and tools to direct agents with method.',
   cifras: [
     ['10', 'years in industry', 'six in BI: SQL, PySpark and KPIs for management'],
-    ['75', 'projects', 'public and private, in the showcase'],
+    ['75', 'projects', 'public and private, each with its page'],
     ['7', 'MCP tools', 'in @mogub/mcp, published on npm'],
     ['€1.5M', 'saved a year', 'by a corporate programme I measured with my KPIs'],
   ],

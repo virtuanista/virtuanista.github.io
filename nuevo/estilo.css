@@ -360,7 +360,7 @@ html.obra [data-o].brota.hecho { transition: opacity .3s, transform .5s cubic-be
 /* Titular: la «g» de «agentes» bajaba hasta el lema. Aire bajo el titular a la medida de su cuerpo. */
 .portada h1 { padding-bottom: .12em; }
 .portada h1 span:nth-child(2) { padding-bottom: .04em; }
-.portada-texto { margin-top: clamp(6px, calc(1.4 * var(--vh)), 16px); }
+.portada-texto { margin-top: clamp(14px, calc(2.6 * var(--vh)), 28px); }   /* aire bajo la «g» de «agentes» */
 /* Notas del laboratorio: título siempre arriba y «Leer» abajo, tengan las líneas que tengan. */
 .lab a { grid-template-rows: auto auto 1fr auto; align-content: start; }
 .lab h2 { font-size: 22px; }

@@ -12,10 +12,10 @@ import { projects as DETALLE_EN, LANG_PARAM } from '../src/content.en.mjs';
 // Textos de la interfaz en cada idioma (los contenidos están en nuevo/contenido*.mjs).
 const TXT = {
   es: { base: '', lang: 'es', otro: ['/en/', 'EN', 'en'], saltar: 'Saltar al contenido', inicio: 'Inicio', secciones: 'Secciones', menu: 'Menú', ahora: 'Ahora', todos: 'Los 75 proyectos',
-    nav: ['Sobre mí', 'Trayectoria', 'Proyectos', 'Laboratorio', 'Método', 'Contacto'], viven: 'Los Mogubs viven en', escaparate: 'Escaparate', hecho: 'Hecho por', gato: 'Gatito',
-    tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agentes y datos', tituloEsc: 'Escaparate: 75 proyectos · Pepe Alvar', captura: 'Captura de', leer: 'Leer el caso', ficha: 'Ficha técnica', fichaT: 'Ficha',
-    verProy: 'Ver proyectos', r: [['Sobre mí', 'Madrid · en remoto'], ['Lo que hago', 'Con pruebas, no con adjetivos'], ['Trayectoria', '2015 → hoy'], ['Proyectos', 'Mogub, agentes y datos'], ['Laboratorio', 'Lo aprendido construyendo'], ['Método', 'Reglas que no me salto'], ['Contacto', 'Correo o LinkedIn']],
-    queHago: 'Qué hago ahora →', intro: ['Seis casos: Mogub y sus agentes primero, después datos y observabilidad. Los demás, hasta 75, están en el ', 'escaparate', '.'], leerN: 'Leer →',
+    nav: ['Sobre mí', 'Trayectoria', 'Proyectos', 'Laboratorio', 'Método', 'Contacto'], viven: 'Los Mogubs viven en', escaparate: 'Proyectos', hecho: 'Hecho por', gato: 'Gatito',
+    tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agentes y datos', tituloEsc: 'Proyectos: los 75 · Pepe Alvar', captura: 'Captura de', leer: 'Leer el caso', ficha: 'Ficha técnica', fichaT: 'Ficha',
+    verProy: 'Ver proyectos', r: [['Sobre mí', 'Madrid · en remoto'], ['Lo que hago', 'Con pruebas, no con adjetivos'], ['Trayectoria', '2015 → hoy'], ['Casos', 'Mogub, agentes y datos'], ['Laboratorio', 'Lo aprendido construyendo'], ['Método', 'Reglas que no me salto'], ['Contacto', 'Correo o LinkedIn']],
+    queHago: 'Qué hago ahora →', intro: ['Seis casos: Mogub y sus agentes primero, después datos y observabilidad. Los demás, hasta 75, están en ', 'Proyectos', '.'], leerN: 'Leer →',
     contactoT: 'Escucho ofertas en remoto.', contactoP: 'De datos, analytics engineering o IA aplicada. Escríbeme por correo o por LinkedIn.', escribir: 'LinkedIn', correo: 'Escribirme un correo', vel: 'Velocidad', saltarObra: 'Saltar',
     caso: 'caso de estudio', sigCaso: 'Siguiente caso', nota: 'Nota', sigNota: 'Siguiente nota', lab: 'Laboratorio', proy: 'Proyectos', ahoraDesc: 'En qué estoy trabajando ahora: Mogub y Mogub Cloud, un post de LinkedIn por proyecto y la búsqueda de un puesto en remoto de datos o IA aplicada.', ahoraFrase: f => `Lo que tengo entre manos, a ${f}.`,
     idx: { casosT: 'Casos de estudio', casosF: n => `${n} proyectos contados con detalle: la idea, cómo están hechos, las decisiones y los límites.`, casosD: 'Casos de estudio de Pepe Alvar: Mogub y sus agentes, memoria local de conversaciones con IA, texto a SQL de solo lectura y un observatorio 3D del equipo.',
@@ -26,7 +26,7 @@ const TXT = {
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
       archiva: 'archiva la nota', regla: 'anota la regla', stack: 'ordena el stack de', despedida: 'escribe la despedida', busco: 'concreta qué busco' },
-    esc: { h1: 'Escaparate', titulo: n => `Escaparate: ${n} proyectos · Pepe Alvar`, desc: n => `Los ${n} proyectos de Pepe Alvar: datos e IA, herramientas, apps, 3D y juegos, cada uno con su ficha, capturas y vídeos cortos.`,
+    esc: { h1: 'Proyectos', titulo: n => `Proyectos: los ${n} · Pepe Alvar`, desc: n => `Los ${n} proyectos de Pepe Alvar: datos e IA, herramientas, apps, 3D y juegos, cada uno con su ficha, capturas y vídeos cortos.`,
       frase: (n, p) => `Todo lo que he construido: ${n} proyectos, ${p} con el código abierto.`,
       cats: { datos: 'Datos e IA', herr: 'Herramientas', apps: 'Apps y plataformas', '3d': '3D y gráficos', juego: 'Juegos' }, todas: 'Todos', pubs: 'Código abierto', privs: 'Privados',
       porCat: 'Filtrar por categoría', porCod: 'Filtrar por código', buscar: 'Buscar', buscarPh: 'Buscar: SQL, Rust, 3D…', nada: 'Ningún proyecto coincide con el filtro.', uno: 'proyecto', varios: 'proyectos',
@@ -36,10 +36,10 @@ const TXT = {
       todos: 'Más proyectos', verTodos: n => `Los ${n} proyectos`, mas: 'Más proyectos' },
     obra: { planifica: 'Azabache diseña la obra…', plan: '<b>Azabache</b> diseña la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', reparte: 'reparte el trabajo', revisa: 'echa un ojo', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
   en: { base: '/en', lang: 'en', otro: ['/', 'ES', 'es'], saltar: 'Skip to content', inicio: 'Home', secciones: 'Sections', menu: 'Menu', ahora: 'Now', todos: 'All 75 projects',
-    nav: ['About', 'Career', 'Projects', 'Lab', 'Method', 'Contact'], viven: 'The Mogubs live at', escaparate: 'Showcase', hecho: 'Made by', gato: 'Kitten',
-    tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agents and data', tituloEsc: 'Showcase: 75 projects · Pepe Alvar', captura: 'Screenshot of', leer: 'Read the case', ficha: 'Technical sheet', fichaT: 'Sheet',
-    verProy: 'See projects', r: [['About', 'Madrid · remote'], ['What I do', 'With proof, not adjectives'], ['Career', '2015 → today'], ['Projects', 'Mogub, agents and data'], ['Lab', 'Learned by building'], ['Method', 'Rules I do not skip'], ['Contact', 'Email or LinkedIn']],
-    queHago: 'What I am doing now →', intro: ['Six cases: Mogub and its agents first, then data and observability. The rest, up to 75, are in the ', 'showcase', '.'], leerN: 'Read →',
+    nav: ['About', 'Career', 'Projects', 'Lab', 'Method', 'Contact'], viven: 'The Mogubs live at', escaparate: 'Projects', hecho: 'Made by', gato: 'Kitten',
+    tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agents and data', tituloEsc: 'Projects: all 75 · Pepe Alvar', captura: 'Screenshot of', leer: 'Read the case', ficha: 'Technical sheet', fichaT: 'Sheet',
+    verProy: 'See projects', r: [['About', 'Madrid · remote'], ['What I do', 'With proof, not adjectives'], ['Career', '2015 → today'], ['Cases', 'Mogub, agents and data'], ['Lab', 'Learned by building'], ['Method', 'Rules I do not skip'], ['Contact', 'Email or LinkedIn']],
+    queHago: 'What I am doing now →', intro: ['Six cases: Mogub and its agents first, then data and observability. The rest, up to 75, are in ', 'Projects', '.'], leerN: 'Read →',
     contactoT: 'Open to remote roles.', contactoP: 'In data, analytics engineering or applied AI. Email me or message me on LinkedIn.', escribir: 'LinkedIn', correo: 'Send me an email', vel: 'Speed', saltarObra: 'Skip',
     caso: 'case study', sigCaso: 'Next case', nota: 'Note', sigNota: 'Next note', lab: 'Lab', proy: 'Projects', ahoraDesc: 'What I am working on now: Mogub and Mogub Cloud, one LinkedIn post per project and the search for a remote role in data or applied AI.', ahoraFrase: f => `What I have on my plate, as of ${f}.`,
     idx: { casosT: 'Case studies', casosF: n => `${n} projects told in detail: the idea, how they are built, the decisions and the limits.`, casosD: 'Case studies by Pepe Alvar: Mogub and its agents, a local memory of AI conversations, read-only text-to-SQL and a 3D observatory of your machine.',
@@ -50,7 +50,7 @@ const TXT = {
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
       archiva: 'files note', regla: 'notes rule', stack: 'sorts the stack for', despedida: 'writes the sign-off', busco: 'spells out what I look for' },
-    esc: { h1: 'Showcase', titulo: n => `Showcase: ${n} projects · Pepe Alvar`, desc: n => `Pepe Alvar's ${n} projects: data and AI, tools, apps, 3D and games, each with its own page, screenshots and short videos.`,
+    esc: { h1: 'Projects', titulo: n => `Projects: all ${n} · Pepe Alvar`, desc: n => `Pepe Alvar's ${n} projects: data and AI, tools, apps, 3D and games, each with its own page, screenshots and short videos.`,
       frase: (n, p) => `Everything I have built: ${n} projects, ${p} of them open source.`,
       cats: { datos: 'Data and AI', herr: 'Tools', apps: 'Apps and platforms', '3d': '3D and graphics', juego: 'Games' }, todas: 'All', pubs: 'Open source', privs: 'Private',
       porCat: 'Filter by category', porCod: 'Filter by code', buscar: 'Search', buscarPh: 'Search: SQL, Rust, 3D…', nada: 'No project matches the filter.', uno: 'project', varios: 'projects',
@@ -113,11 +113,12 @@ const cabeza = ({ titulo, desc, ruta, og = lang === 'es' ? '/img/og-inicio.png' 
 <script src="/n/a.js?v=${V}" defer></script></head><body>
 <a class="saltar" href="#contenido">${T.saltar}</a>`; };
 
-const NAV = ['#sobre-mi', '#trayectoria', '#proyectos', '#laboratorio', '#metodo', '#contacto'].map((h, i) => [h, T.nav[i]]);
+const NAV = ['#sobre-mi', '#trayectoria', '/escaparate/', '#laboratorio', '#metodo', '#contacto'].map((h, i) => [h, T.nav[i]]);   // «Proyectos» abre la página con los 75
+const navHref = (h, casa) => h[0] === '/' ? B + h : (casa ? '' : B + '/') + h;
 const cabecera = (casa, ruta = '/') => `<header class="cab"><a class="marca" href="${B}/" aria-label="${T.inicio}">${orbe('opalo')}<span>PEPE ALVAR</span></a>
-<nav class="nav" aria-label="${T.secciones}"><ul>${NAV.map(([h, t]) => `<li><a href="${casa ? '' : B + '/'}${h}">${t}</a></li>`).join('')}</ul></nav>
+<nav class="nav" aria-label="${T.secciones}"><ul>${NAV.map(([h, t]) => `<li><a href="${navHref(h, casa)}"${h === ruta ? ' class="activo" aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
 <div class="cab-der"><a class="chip" href="${B}/ahora/">${T.ahora}</a><a class="chip" href="${T.otro[0].replace(/\/$/, '')}${ruta}" hreflang="${T.otro[2]}" lang="${T.otro[2]}">${T.otro[1]}</a><button class="menu-btn" aria-expanded="false" aria-controls="menu">${T.menu}</button></div>
-<div class="menu" id="menu" hidden><ul>${NAV.map(([h, t]) => `<li><a href="${casa ? '' : B + '/'}${h}">${t}</a></li>`).join('')}<li><a href="${B}/escaparate/">${T.todos}</a></li><li><a href="${B}/ahora/">${T.ahora}</a></li></ul></div></header>`;
+<div class="menu" id="menu" hidden><ul>${NAV.map(([h, t]) => `<li><a href="${navHref(h, casa)}">${t}</a></li>`).join('')}<li><a href="${B}/ahora/">${T.ahora}</a></li></ul></div></header>`;
 
 const pie = `<footer class="pie"><div class="pie-orbes">${Object.keys(Q).map(k => orbe(k)).join('')}</div>
 <p>${T.viven} <a href="https://mogub.app">mogub.app</a>.</p>
@@ -149,7 +150,7 @@ const portada = cabeza({ titulo: T.tituloPortada, desc: PT.desc, ruta: '/', ld }
 <div class="portada-orbe" ${obra('rubi', A.orbe)}><canvas class="orbe" data-colores="#2a1145,#8b6cff,#c8f7ff" data-semilla="2" data-nitido data-vivo aria-hidden="true"></canvas></div>
 <div class="portada-texto"><p class="lema" ${obra('perla', A.lema)}>${esc(PT.lema)}</p><p ${obra('perla', A.resume)}>${esc(PT.sub)}</p></div>
 <ul class="cifras">${PT.cifras.map(([n, a, b]) => `<li ${obra('obsidiana', A.cifra + ' ' + n)}><b data-contar>${esc(n)}</b><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join('')}</ul>
-<p class="botones"><a class="btn" href="#proyectos" ${obra('zafiro', A.proyectos)}>${T.verProy}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}" ${obra('zafiro', A.enlaza + ' LinkedIn')}>LinkedIn</a><a class="btn fantasma" href="${C.PERSONA.github}" ${obra('zafiro', A.enlaza + ' GitHub')}>GitHub</a><a class="btn fantasma" href="${C.PERSONA.mogub}" ${obra('zafiro', A.enlaza + ' mogub.app')}>mogub.app</a></p>
+<p class="botones"><a class="btn" href="${B}/escaparate/" ${obra('zafiro', A.proyectos)}>${T.verProy}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}" ${obra('zafiro', A.enlaza + ' LinkedIn')}>LinkedIn</a><a class="btn fantasma" href="${C.PERSONA.github}" ${obra('zafiro', A.enlaza + ' GitHub')}>GitHub</a><a class="btn fantasma" href="${C.PERSONA.mogub}" ${obra('zafiro', A.enlaza + ' mogub.app')}>mogub.app</a></p>
 <p class="baja">${esc(PT.pie)}</p>
 </section>
 
@@ -187,7 +188,7 @@ fs.writeFileSync(D(B.slice(1) + (B ? '/' : '') + 'index.html'), portada);
 // ---------- Casos ----------
 const ldArt = (nombre, desc, ruta, seccion, ancla, imagen) => `<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[T.inicio, B + '/'], [seccion, B + ancla], [nombre, B + ruta]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   { '@context': 'https://schema.org', '@type': 'Article', headline: nombre, description: desc, inLanguage: lang, url: SITE + B + ruta, ...(imagen && { image: SITE + imagen }), author: { '@type': 'Person', name: 'Pepe Alvar', url: SITE + '/' } }])}</script>`;
-const art = (tipo, titulo, frase, cuerpo, aparte, extra = '') => `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a>${tipo === 'ahora' ? '' : ` / <a href="${B}/${tipo === 'lab' ? 'laboratorio' : 'proyectos'}/">${tipo === 'lab' ? T.lab : T.proy}</a>`}</p>
+const art = (tipo, titulo, frase, cuerpo, aparte, extra = '') => `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a>${tipo === 'ahora' ? '' : ` / <a href="${B}/${tipo === 'lab' ? 'laboratorio' : 'proyectos'}/">${tipo === 'lab' ? T.lab : T.idx.casosT}</a>`}</p>
 <header class="art-cab"><h1>${esc(titulo)}</h1><p class="frase">${esc(frase)}</p></header>${extra}
 <div class="art-cuerpo"><div>${cuerpo.map(([h, ps]) => `<section><h2>${esc(h)}</h2>${ps.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>${aparte}</div></main>`;
 
@@ -246,7 +247,7 @@ const lista = TODOS.map(p => ({ ...p, n: en ? p.name_en : p.name, s: en ? p.sum_
 const orden = [...lista.filter(p => p.link), ...lista.filter(p => !p.link)];
 const casoDe = id => C.CASOS.find(c => c.ficha === id);
 const abrir = p => p.d?.web ? `<a href="${p.d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : '';
-// Vídeo corto al pasar el cursor: solo si existe img/v/<id>.mp4 y solo en español (los rótulos del vídeo van en español).
+// Vídeo corto de la tarjeta (arranca al verse): solo si existe img/v/<id>.mp4 y solo en español (los rótulos del vídeo van en español).
 const video = p => !en && fs.existsSync(P(`img/v/${p.id}.mp4`)) ? ` data-video="/img/v/${p.id}.mp4?v=${createHash('md5').update(fs.readFileSync(P(`img/v/${p.id}.mp4`))).digest('hex').slice(0, 8)}"` : '';
 const conVideo = p => fs.existsSync(P(`img/v/${p.id}.mp4`));   // los que no tienen vídeo van discretos: sin imagen, como lista de apoyo
 const pieza = (p, h = 'h3') => `<article class="pieza${conVideo(p) ? '' : ' sobria'}" id="${p.id}"${video(p)} data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
@@ -257,7 +258,7 @@ const banda = `<section class="banda"><h2>${T.contactoT}</h2><p>${T.contactoP}</
 
 const cats = Object.keys(E.cats);
 escribe(`${B.slice(1)}${B ? '/' : ''}escaparate/`, cabeza({ titulo: E.titulo(N), desc: E.desc(N), ruta: '/escaparate/' }) + cabecera(false, '/escaparate/')
-  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/proyectos/">${T.proy}</a></p>
+  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a></p>
 <header class="art-cab"><h1>${E.h1}</h1><p class="frase">${E.frase(N, lista.filter(p => p.link).length)}</p></header>
 <div class="filtros" data-filtros><div class="filtro-grupo" role="group" aria-label="${E.porCat}">${['', ...cats].map(k => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k ? E.cats[k] : E.todas} <span>${k ? lista.filter(p => p.cat === k).length : N}</span></button>`).join('')}</div>
 <div class="filtro-grupo" role="group" aria-label="${E.porCod}">${[['pub', E.pubs], ['priv', E.privs]].map(([k, t]) => `<button type="button" data-vis="${k}" aria-pressed="false">${t} <span>${lista.filter(p => (k === 'pub') === !!p.link).length}</span></button>`).join('')}</div>
