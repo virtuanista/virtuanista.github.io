@@ -2,16 +2,16 @@
 export { CUADRILLA, DIRECTOR, PERSONA } from './contenido.mjs';
 
 export const PORTADA = {
-  desc: 'Pepe Alvar, Data & AI Engineer in Madrid, remote. Ten years of SQL, ETL and BI; today I build MOGUB, a local AI studio, with agents and MCP.',
+  desc: 'Pepe Alvar, Data & AI Engineer in Madrid, remote. Ten years at a large company, six in BI; today I build MOGUB, a local AI studio, with agents and MCP.',
   aviso: 'Open to remote roles · data and applied AI',
   titular: ['Pepe Alvar,', 'data and AI', 'with agents.'],
   lema: 'I build MOGUB, a local AI studio, and I build it working with agents.',
-  sub: 'Ten years of SQL, ETL and dashboards first; today, local models, MCP and tools to direct agents with method.',
+  sub: 'Ten years at a large company, six of them in BI (SQL, ETL and dashboards); today, local models, MCP and tools to direct agents with method.',
   cifras: [
-    ['10', 'years in data', 'SQL, PySpark and BI for management'],
+    ['10', 'years in industry', 'six in BI: SQL, PySpark and KPIs for management'],
     ['75', 'projects', 'public and private, in the showcase'],
     ['7', 'MCP tools', 'in @mogub/mcp, published on npm'],
-    ['6', 'parts in Mogub', 'desktop, extension, CLI, MCP, skills and cloud'],
+    ['€1.5M', 'saved a year', 'by a corporate programme I measured with my KPIs'],
   ],
   pie: 'Below: who I am, what I have done and how I work',
 };
@@ -19,11 +19,12 @@ export const PORTADA = {
 export const SOBRE_MI = {
   titulo: 'From the data of a large company to an AI studio of my own.',
   parrafos: [
-    'I am Pepe Alvar, from Madrid. I spent ten years in corporate data: I started with web portals, moved on to systems and databases and ended up in BI, with data models, SQL over large volumes, ETL pipelines with PySpark and dashboards for management.',
-    'Since 2025 I apply that base to language models. Text-to-SQL with local models, MCP servers, agents that research with sources and, above all, MOGUB: an AI studio for Windows that I design, code, publish and sell on my own.',
+    'I am Pepe Alvar, from Madrid. I spent ten years at a company of more than 30,000 employees: I started with web portals, moved on to systems and databases and ended up in BI, with data models, SQL over large volumes, ETL pipelines with PySpark and dashboards for management.',
+    'Since 2025 I apply that base to language models. Text-to-SQL with local models, MCP servers, agents that research with sources and, above all, MOGUB: an AI studio for Windows that I took on my own from idea to sale (design, code, release and billing).',
+    'Now I am looking for a 100% remote role in data or data-focused AI, where I can bring both together: the rigour of corporate BI and fluency with agents.',
     'I work with coding agents every day, which is why I am obsessed with everything being checkable: read-only users, logs, automated tests, evidence in every task and nothing marked as done without having seen it work.',
   ],
-  datos: [['Experience', '10 years in data; since 2025, my own product'], ['Looking for', 'Data, analytics engineering or applied AI'], ['Where', 'Madrid · remote']],
+  datos: [['Experience', '10 years in industry (6 in BI); since 2025, my own product'], ['Looking for', '100% remote role: data, analytics engineering or applied AI'], ['Where', 'Madrid · remote'], ['Languages', 'Spanish native · English B1-B2 (fluent technical reading)'], ['Training', 'Platzi: Data Science and AI, business analytics and maths for data (2023)']],
   ahora: 'Right now: Mogub is live (November 2026) with a free plan and Pro, and I am opening Mogub Cloud.',
 };
 
@@ -32,20 +33,20 @@ export const CAPACIDADES = [
   ['Automate ETL', 'Pipelines with SQL and PySpark that replaced manual reports and made the data more reliable.', ['PySpark', 'Python', 'ETL']],
   ['Measure with KPIs for management', 'The territorial KPI framework of a corporate programme that saves about €1.5M a year.', ['MicroStrategy', 'KPIs', 'Dashboards']],
   ['Bring LLMs to the data, locally', 'LLMQL turns questions into SQL with an Ollama model and a user that can only run SELECT.', ['Ollama', 'Text-to-SQL', 'RAG']],
-  ['Connect agents over MCP', 'MCP servers in Mogub (npm), vxtop, ECOS and Soniditos, and an OpenAI-compatible API.', ['MCP', 'Node.js', 'OpenAI API']],
+  ['Connect agents over MCP', 'MCP is the standard for giving tools to AI agents. MCP servers in Mogub (npm), vxtop, ECOS and Soniditos, and an OpenAI-compatible API.', ['MCP', 'Node.js', 'OpenAI API']],
   ['Direct coding agents with method', 'Tasks with evidence, automated checks, live logs and verified deployment.', ['Claude Code', 'Skills', 'Hooks']],
   ['Ship a whole product on my own', 'Mogub: desktop app, website, extension, CLI in Rust, payments, installer and documentation.', ['Rust', 'Tauri', 'Python', 'JavaScript']],
 ];
 
 export const TRAYECTORIA = [
-  { anio: '2025', donde: 'On my own · Madrid', puesto: 'Own product with AI', fechas: '2025 – today',
+  { anio: '2025', donde: 'On my own · Madrid', puesto: 'Creator of MOGUB (own product)', fechas: '2025 – today',
     bloques: [['2026', 'MOGUB and the Mogubs', ['I launch Mogub in November 2026: models on the user\'s machine, desktop, extension for Chrome and Edge, CLI in Rust and an MCP connector on npm.', 'Skills for Claude Code (Jaspe, Walktra and Hyperlapse) and Mogub Cloud, live at cloud.mogub.app.'], ['Rust', 'Tauri', 'Python', 'MCP', 'Ollama']],
       ['AI', 'Data with language models', ['LLMQL (read-only, audited text-to-SQL), ECOS (local memory of AI conversations) and vxtop (a 3D observatory open to agents).'], ['Python', 'SQLite FTS5', 'three.js']]] },
-  { anio: '2019', donde: 'Large company · Madrid', puesto: 'Data Analyst (BI and Strategy)', fechas: 'Feb 2019 – Jul 2025',
+  { anio: '2019', donde: 'Large company (30,000+ employees) · Madrid', puesto: 'Data Analyst (BI and Strategy)', fechas: 'Feb 2019 – Jul 2025',
     bloques: [['BI', 'Data for management', ['Analytical framework and territorial KPIs of a corporate programme (about €1.5M saved a year).', 'Multidimensional dashboards of financial and operational KPIs for every territory.', 'ETL pipelines with SQL and PySpark; daily work with Finance, Operations and IT.'], ['SQL', 'PySpark', 'MicroStrategy']]] },
-  { anio: '2015', donde: 'Large company · Madrid', puesto: 'From the web to systems', fechas: 'May 2015 – Feb 2019',
-    bloques: [['IT', 'IT specialist', ['Database environments and reliability of corporate systems; access, permissions and application support.'], ['Databases', 'Systems']],
-      ['Web', 'Web content management', ['Corporate portals on CMS and coordination with vendors.'], ['CMS']]] },
+  { anio: '2015', donde: 'Large company (30,000+ employees) · Madrid', puesto: 'IT specialist and web content', fechas: 'May 2015 – Feb 2019',
+    bloques: [['IT', 'IT specialist (2017 – 2019)', ['Database environments and reliability of corporate systems; access, permissions and application support.'], ['Databases', 'Systems']],
+      ['Web', 'Web content technician (2015 – 2017)', ['Corporate portals on CMS and coordination with vendors.'], ['CMS']]] },
 ];
 
 export const CASOS = [
@@ -148,9 +149,9 @@ export const METODO = [
 ];
 
 export const STACK = [
-  ['Data', ['SQL', 'MySQL', 'PySpark', 'SQLite FTS5', 'MicroStrategy', 'Dimensional modelling']],
+  ['Data', ['SQL', 'MySQL', 'PySpark', 'Pandas', 'SQLite FTS5', 'MicroStrategy', 'Power BI', 'Dimensional modelling']],
   ['AI', ['Ollama', 'llama.cpp', 'MCP', 'Claude Code', 'Embeddings', 'Whisper']],
-  ['Development', ['Python', 'Rust', 'Tauri', 'JavaScript', 'Node.js', 'React', 'Laravel']],
+  ['Development', ['Python', 'Rust', 'Tauri', 'JavaScript', 'TypeScript', 'Node.js', 'React', 'Laravel', 'Docker', 'Git']],
   ['Graphics', ['WebGL', 'three.js', 'TensorFlow.js', 'MediaPipe']],
 ];
 

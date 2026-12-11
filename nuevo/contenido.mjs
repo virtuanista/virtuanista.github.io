@@ -19,16 +19,16 @@ export const PERSONA = {
 };
 
 export const PORTADA = {
-  desc: 'Pepe Alvar, Data & AI Engineer en Madrid, en remoto. Diez años de SQL, ETL y BI; hoy construyo MOGUB, un estudio de IA local, con agentes y MCP.',
+  desc: 'Pepe Alvar, Data & AI Engineer en Madrid, en remoto. Diez años en una gran empresa, seis en BI; hoy construyo MOGUB, un estudio de IA local, con agentes y MCP.',
   aviso: 'Escucho ofertas en remoto · datos e IA aplicada',
   titular: ['Pepe Alvar,', 'datos e IA', 'con agentes.'],
   lema: 'Construyo MOGUB, un estudio de IA local, y lo construyo trabajando con agentes.',
-  sub: 'Diez años de SQL, ETL y cuadros de mando antes; hoy, modelos locales, MCP y herramientas para dirigir agentes con método.',
+  sub: 'Diez años en una gran empresa, seis de ellos en BI (SQL, ETL y cuadros de mando); hoy, modelos locales, MCP y herramientas para dirigir agentes con método.',
   cifras: [
-    ['10', 'años con datos', 'SQL, PySpark y BI para dirección'],
+    ['10', 'años en empresa', 'seis en BI: SQL, PySpark y KPIs para dirección'],
     ['75', 'proyectos', 'públicos y privados, en el escaparate'],
     ['7', 'herramientas MCP', 'en @mogub/mcp, publicado en npm'],
-    ['6', 'piezas en Mogub', 'escritorio, extensión, CLI, MCP, skills y nube'],
+    ['1,5 M€', 'de ahorro al año', 'en un programa corporativo que medí con mis KPIs'],
   ],
   pie: 'Abajo: quién soy, qué he hecho y cómo trabajo',
 };
@@ -36,11 +36,12 @@ export const PORTADA = {
 export const SOBRE_MI = {
   titulo: 'De los datos de una gran empresa a un estudio de IA propio.',
   parrafos: [
-    'Soy Pepe Alvar, de Madrid. Pasé diez años en datos corporativos: empecé con portales web, seguí con sistemas y bases de datos y terminé en BI, con modelos de datos, SQL sobre grandes volúmenes, pipelines ETL con PySpark y cuadros de mando para dirección.',
-    'Desde 2025 aplico esa base a los modelos de lenguaje. Texto a SQL con modelos locales, servidores MCP, agentes que investigan con fuentes y, sobre todo, MOGUB: un estudio de IA para Windows que diseño, programo, publico y vendo yo solo.',
+    'Soy Pepe Alvar, de Madrid. Pasé diez años en una gran empresa de más de 30.000 empleados: empecé con portales web, seguí con sistemas y bases de datos y terminé en BI, con modelos de datos, SQL sobre grandes volúmenes, pipelines ETL con PySpark y cuadros de mando para dirección.',
+    'Desde 2025 aplico esa base a los modelos de lenguaje. Texto a SQL con modelos locales, servidores MCP, agentes que investigan con fuentes y, sobre todo, MOGUB: un estudio de IA para Windows que he llevado yo solo de la idea a la venta (diseño, código, publicación y cobro).',
+    'Ahora busco un puesto 100 % remoto en datos o en IA orientada a datos, donde sumar las dos cosas: el rigor del BI corporativo y la soltura con agentes.',
     'Trabajo con agentes de código todos los días, y por eso me obsesiona que todo se pueda comprobar: usuarios de solo lectura, registros, pruebas automáticas, evidencias en cada tarea y nada marcado como hecho sin haberlo visto funcionar.',
   ],
-  datos: [['Experiencia', '10 años en datos; desde 2025, producto propio'], ['Busco', 'Datos, analytics engineering o IA aplicada'], ['Dónde', 'Madrid · en remoto']],
+  datos: [['Experiencia', '10 años en empresa (6 en BI); desde 2025, producto propio'], ['Busco', 'Puesto 100 % remoto: datos, analytics engineering o IA aplicada'], ['Dónde', 'Madrid · en remoto'], ['Idiomas', 'Español nativo · inglés B1-B2 (lectura técnica fluida)'], ['Formación', 'Platzi: Data Science e IA, análisis de negocio y matemáticas para datos (2023)']],
   ahora: 'Ahora mismo: Mogub está publicado (noviembre de 2026) con plan gratuito y Pro, y estoy abriendo Mogub Cloud.',
 };
 
@@ -50,21 +51,21 @@ export const CAPACIDADES = [
   ['Automatizar ETL', 'Pipelines con SQL y PySpark que sustituyeron informes manuales y mejoraron la fiabilidad del dato.', ['PySpark', 'Python', 'ETL']],
   ['Medir con KPIs para dirección', 'El marco de KPIs territoriales de un programa corporativo que ahorra unos 1,5 M€ al año.', ['MicroStrategy', 'KPIs', 'Cuadros de mando']],
   ['Llevar LLMs a los datos, en local', 'LLMQL traduce preguntas a SQL con un modelo de Ollama y un usuario que solo puede hacer SELECT.', ['Ollama', 'Text-to-SQL', 'RAG']],
-  ['Conectar agentes por MCP', 'Servidores MCP en Mogub (npm), vxtop, ECOS y Soniditos, y una API compatible con OpenAI.', ['MCP', 'Node.js', 'API OpenAI']],
+  ['Conectar agentes por MCP', 'MCP es el estándar para dar herramientas a los agentes de IA. Servidores MCP en Mogub (npm), vxtop, ECOS y Soniditos, y una API compatible con OpenAI.', ['MCP', 'Node.js', 'API OpenAI']],
   ['Dirigir agentes de código con método', 'Tareas con evidencias, comprobaciones automáticas, registros en vivo y despliegue verificado.', ['Claude Code', 'Skills', 'Hooks']],
   ['Sacar un producto entero yo solo', 'Mogub: app de escritorio, web, extensión, CLI en Rust, pagos, instalador y documentación.', ['Rust', 'Tauri', 'Python', 'JavaScript']],
 ];
 
 // Trayectoria. A propósito sin el nombre de la empresa (decisión del 05-12-2026).
 export const TRAYECTORIA = [
-  { anio: '2025', donde: 'Por mi cuenta · Madrid', puesto: 'Producto propio con IA', fechas: '2025 – hoy',
+  { anio: '2025', donde: 'Por mi cuenta · Madrid', puesto: 'Creador de MOGUB (producto propio)', fechas: '2025 – hoy',
     bloques: [['2026', 'MOGUB y los Mogubs', ['Lanzo Mogub en noviembre de 2026: modelos en el equipo del usuario, escritorio, extensión para Chrome y Edge, CLI en Rust y conector MCP en npm.', 'Skills para Claude Code (Jaspe, Walktra y Hyperlapse) y Mogub Cloud, publicada en cloud.mogub.app.'], ['Rust', 'Tauri', 'Python', 'MCP', 'Ollama']],
       ['IA', 'Datos con modelos de lenguaje', ['LLMQL (texto a SQL de solo lectura y auditado), ECOS (memoria local de conversaciones con IA) y vxtop (observatorio 3D abierto a agentes).'], ['Python', 'SQLite FTS5', 'three.js']]] },
-  { anio: '2019', donde: 'Gran empresa · Madrid', puesto: 'Analista de Datos (BI y Estrategia)', fechas: 'feb 2019 – jul 2025',
+  { anio: '2019', donde: 'Gran empresa (+30.000 empleados) · Madrid', puesto: 'Analista de Datos (BI y Estrategia)', fechas: 'feb 2019 – jul 2025',
     bloques: [['BI', 'Datos para dirección', ['Marco analítico y KPIs territoriales de un programa corporativo (unos 1,5 M€ de ahorro al año).', 'Cuadros de mando multidimensionales de KPIs financieros y operativos para todos los territorios.', 'Pipelines ETL con SQL y PySpark; trabajo diario con Finanzas, Operaciones y TI.'], ['SQL', 'PySpark', 'MicroStrategy']]] },
-  { anio: '2015', donde: 'Gran empresa · Madrid', puesto: 'De la web a los sistemas', fechas: 'may 2015 – feb 2019',
-    bloques: [['TI', 'Especialista en TI', ['Entornos de bases de datos y fiabilidad de sistemas corporativos; accesos, permisos y soporte de aplicaciones.'], ['Bases de datos', 'Sistemas']],
-      ['Web', 'Gestión de contenidos web', ['Portales corporativos en CMS y coordinación con proveedores.'], ['CMS']]] },
+  { anio: '2015', donde: 'Gran empresa (+30.000 empleados) · Madrid', puesto: 'Especialista en TI y contenidos web', fechas: 'may 2015 – feb 2019',
+    bloques: [['TI', 'Especialista en TI (2017 – 2019)', ['Entornos de bases de datos y fiabilidad de sistemas corporativos; accesos, permisos y soporte de aplicaciones.'], ['Bases de datos', 'Sistemas']],
+      ['Web', 'Técnico de contenidos web (2015 – 2017)', ['Portales corporativos en CMS y coordinación con proveedores.'], ['CMS']]] },
 ];
 
 // Seis casos de estudio (orden del explorador).
@@ -170,9 +171,9 @@ export const METODO = [
 ];
 
 export const STACK = [
-  ['Datos', ['SQL', 'MySQL', 'PySpark', 'SQLite FTS5', 'MicroStrategy', 'Modelado dimensional']],
+  ['Datos', ['SQL', 'MySQL', 'PySpark', 'Pandas', 'SQLite FTS5', 'MicroStrategy', 'Power BI', 'Modelado dimensional']],
   ['IA', ['Ollama', 'llama.cpp', 'MCP', 'Claude Code', 'Embeddings', 'Whisper']],
-  ['Desarrollo', ['Python', 'Rust', 'Tauri', 'JavaScript', 'Node.js', 'React', 'Laravel']],
+  ['Desarrollo', ['Python', 'Rust', 'Tauri', 'JavaScript', 'TypeScript', 'Node.js', 'React', 'Laravel', 'Docker', 'Git']],
   ['Gráficos', ['WebGL', 'three.js', 'TensorFlow.js', 'MediaPipe']],
 ];
 
