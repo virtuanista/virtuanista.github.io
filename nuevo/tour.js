@@ -43,6 +43,11 @@
     const [r, g, b] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16)), claro = r * .299 + g * .587 + b * .114 > 125;
     const nom = c.el.querySelector('.nombre'); if (claro && nom) { nom.style.color = '#0b0b12'; nom.style.textShadow = 'none'; }
     c.el.style.transition = 'opacity .35s';
+    // Nacer: la animación del enjambre fija la posición de salida mientras dura y, como el Mogub ya va volando, al acabar daba un salto.
+    // Aquí crece solo la flecha (desde su punta) y la etiqueta asoma después, sin tocar la posición.
+    c.el.classList.remove('nace');
+    c.el.querySelectorAll('svg').forEach(s => { s.style.transformOrigin = '3px 2px'; s.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1.25)' }); });
+    c.el.querySelector('.nombre')?.animate([{ opacity: 0, transform: 'translateX(-6px) scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 200, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' });
     o.cursores.set(id, c);
     return c;
   }
@@ -270,6 +275,13 @@
     document.querySelectorAll('[data-o]').forEach(el => { el.classList.add('hecho'); el.classList.remove('traza', 'brota'); });
     raiz.classList.remove('obra', 'cab-lista', 'pie-lista');
     o.velo.remove(); o.guiasCapa.remove();
+    // Al saltar, nadie se esfuma de golpe: el bocadillo y la etiqueta se recogen y la flecha se encoge hacia su punta, uno tras otro.
+    [...o.cursores.values()].forEach((c, i) => {
+      c.globo?.classList.remove('ve');
+      const fin = { duration: 220, delay: i * 18, fill: 'forwards', easing: 'cubic-bezier(.4,0,.6,1)' };
+      c.el.querySelector('.nombre')?.animate([{}, { opacity: 0, transform: 'scale(.8)' }], { ...fin, duration: 150 });
+      c.el.querySelectorAll('svg').forEach(s => { s.style.transformOrigin = '3px 2px'; s.animate([{}, { opacity: 0, transform: 'scale(.3)' }], fin); });
+    });
     o.enj.deambular(null); o.enj.parar();
     // El panel no desaparece de golpe: se funde y baja un poco.
     const quitaDock = ms => setTimeout(() => { if (obra !== o) return; dock.classList.add('sale'); setTimeout(() => { if (obra === o) { dock.hidden = true; dock.classList.remove('sale'); } }, 320); }, ms);
