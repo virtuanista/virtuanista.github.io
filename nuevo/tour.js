@@ -210,7 +210,10 @@
     const c2 = centroOrbe(), lista = [...o.cursores.values()];
     lista.forEach((c, i) => { const a = i / lista.length * Math.PI * 2; c.rapidez = 1; c.el.style.opacity = '1'; void c.ir(c2.x + Math.cos(a) * 170, c2.y + Math.sin(a) * 150); });
     lista[0]?.di(TX.listo, 1600);
-    await o.espera(1800);
+    await o.espera(1500);
+    // Trabajo hecho: vuelven a meterse en el orbe y dejan la página limpia.
+    const c3 = centroOrbe(); lista.forEach(c => { c.rapidez = 1.4; void c.ir(c3.x, c3.y); });
+    await o.espera(520);
     termina(o, false);
   }
 
@@ -221,14 +224,7 @@
     document.querySelectorAll('[data-o]').forEach(el => { el.classList.add('hecho'); el.classList.remove('traza', 'brota'); });
     raiz.classList.remove('obra', 'cab-lista', 'pie-lista');
     o.velo.remove(); o.guiasCapa.remove();
-    if (saltada) o.enj.parar();
-    else {
-      // Se quedan rondando el orbe mientras se vea la portada.
-      const zona = () => { const r = document.querySelector('.portada-orbe').getBoundingClientRect(); return new DOMRect(r.left - 60, r.top - 40, r.width + 120, r.height + 80); };
-      o.enj.deambular(zona);
-      const fuera = new IntersectionObserver(es => { if (!es[0].isIntersecting) { o.enj.parar(); fuera.disconnect(); } });
-      fuera.observe(document.querySelector('.portada-orbe'));
-    }
+    o.enj.deambular(null); o.enj.parar();
     if (saltada) { estado.textContent = TX.saltada; setTimeout(() => { if (obra === o) dock.hidden = true; }, 1600); }
     else dock.hidden = true;
     for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) removeEventListener(t, corta, true);
