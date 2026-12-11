@@ -173,7 +173,8 @@ main { display: block; }
 .art-cuerpo p { color: var(--suave); font-size: 17px; max-width: 70ch; }
 .ficha { position: sticky; top: 90px; align-self: start; padding: 22px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--sup); }
 .ficha h2 { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--tenue); }
-.ficha .botones { margin-top: 16px; }
+.ficha .botones { margin-top: 16px; flex-direction: column; }
+.ficha .botones .btn { width: 100%; justify-content: center; text-align: center; }
 .sig { margin: 20px 0 0; font-size: 14px; color: var(--tenue); }
 .sig a { font-size: 18px; font-weight: 600; }
 @media (max-width: 900px) { .art-cuerpo { grid-template-columns: 1fr; gap: 10px; } .ficha { position: static; } }
