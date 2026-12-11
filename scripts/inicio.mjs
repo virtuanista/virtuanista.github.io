@@ -26,8 +26,8 @@ const TXT = {
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
       archiva: 'archiva la nota', regla: 'anota la regla', stack: 'ordena el stack de', despedida: 'escribe la despedida', busco: 'concreta qué busco' },
-    esc: { h1: 'Escaparate', titulo: n => `Escaparate: ${n} proyectos · Pepe Alvar`, desc: n => `Los ${n} proyectos de Pepe Alvar: datos e IA, herramientas, apps, 3D y juegos. Cada imagen sale del propio proyecto.`,
-      frase: (n, p) => `Todo lo que he construido: ${n} proyectos, ${p} con el código abierto. Cada imagen sale del propio proyecto.`,
+    esc: { h1: 'Escaparate', titulo: n => `Escaparate: ${n} proyectos · Pepe Alvar`, desc: n => `Los ${n} proyectos de Pepe Alvar: datos e IA, herramientas, apps, 3D y juegos, cada uno con su ficha, capturas y vídeos cortos.`,
+      frase: (n, p) => `Todo lo que he construido: ${n} proyectos, ${p} con el código abierto.`,
       cats: { datos: 'Datos e IA', herr: 'Herramientas', apps: 'Apps y plataformas', '3d': '3D y gráficos', juego: 'Juegos' }, todas: 'Todos', pubs: 'Código abierto', privs: 'Privados',
       porCat: 'Filtrar por categoría', porCod: 'Filtrar por código', buscar: 'Buscar', buscarPh: 'Buscar: SQL, Rust, 3D…', nada: 'Ningún proyecto coincide con el filtro.', uno: 'proyecto', varios: 'proyectos',
       pub: 'Código abierto', priv: 'Privado', verFicha: 'Ver ficha', codigo: 'Código', abrir: 'Abrir', jugar: 'Jugar', descargar: 'Descargar', portada: 'Volver a la portada',
@@ -50,8 +50,8 @@ const TXT = {
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
       archiva: 'files note', regla: 'notes rule', stack: 'sorts the stack for', despedida: 'writes the sign-off', busco: 'spells out what I look for' },
-    esc: { h1: 'Showcase', titulo: n => `Showcase: ${n} projects · Pepe Alvar`, desc: n => `Pepe Alvar's ${n} projects: data and AI, tools, apps, 3D and games. Every image comes from the project itself.`,
-      frase: (n, p) => `Everything I have built: ${n} projects, ${p} of them open source. Every image comes from the project itself.`,
+    esc: { h1: 'Showcase', titulo: n => `Showcase: ${n} projects · Pepe Alvar`, desc: n => `Pepe Alvar's ${n} projects: data and AI, tools, apps, 3D and games, each with its own page, screenshots and short videos.`,
+      frase: (n, p) => `Everything I have built: ${n} projects, ${p} of them open source.`,
       cats: { datos: 'Data and AI', herr: 'Tools', apps: 'Apps and platforms', '3d': '3D and graphics', juego: 'Games' }, todas: 'All', pubs: 'Open source', privs: 'Private',
       porCat: 'Filter by category', porCod: 'Filter by code', buscar: 'Search', buscarPh: 'Search: SQL, Rust, 3D…', nada: 'No project matches the filter.', uno: 'project', varios: 'projects',
       pub: 'Open source', priv: 'Private', verFicha: 'Details', codigo: 'Code', abrir: 'Open', jugar: 'Play', descargar: 'Download', portada: 'Back to home',
@@ -246,7 +246,9 @@ const lista = TODOS.map(p => ({ ...p, n: en ? p.name_en : p.name, s: en ? p.sum_
 const orden = [...lista.filter(p => p.link), ...lista.filter(p => !p.link)];
 const casoDe = id => C.CASOS.find(c => c.ficha === id);
 const abrir = p => p.d?.web ? `<a href="${p.d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : '';
-const pieza = (p, h = 'h3') => `<article class="pieza" id="${p.id}" data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
+// Vídeo corto al pasar el cursor: solo si existe img/v/<id>.mp4 y solo en español (los rótulos del vídeo van en español).
+const video = p => !en && fs.existsSync(P(`img/v/${p.id}.mp4`)) ? ` data-video="/img/v/${p.id}.mp4?v=${createHash('md5').update(fs.readFileSync(P(`img/v/${p.id}.mp4`))).digest('hex').slice(0, 8)}"` : '';
+const pieza = (p, h = 'h3') => `<article class="pieza" id="${p.id}"${video(p)} data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
 <a class="pieza-img" href="${B}/p/${p.id}/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/s/${p.id}-oscuro.webp" alt="" width="600" height="380"></a>
 <div class="pieza-txt"><p class="tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><${h}><a href="${B}/p/${p.id}/">${esc(p.n)}</a></${h}><p>${esc(p.s)}</p>
 <p class="pieza-enl"><a href="${B}/p/${p.id}/">${E.verFicha}</a>${p.link ? `<a href="${p.link}">${E.codigo} ↗</a>` : ''}${abrir(p)}</p></div></article>`;
@@ -267,9 +269,14 @@ for (const p of lista) {
   const total = g ? Object.values(g.lang).reduce((a, b) => a + b, 0) || 1 : 1;
   const lenguajes = g ? Object.entries(g.lang).sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, v]) => v / total >= .01).map(([k, v]) => `${k} ${Math.round(v / total * 100)} %`).join(' · ') : '';
   const imgs = d?.img?.length ? d.img : null;
-  const fig = imgs ? (() => { const [w, h] = tamWebp(imgs[0] + '.webp'); return `<figure class="captura grande"><img src="/img/${imgs[0]}.webp" alt="${T.captura} ${esc(p.n)}" width="${w}" height="${h}"></figure>`; })()
+  const vid = fs.existsSync(P(`img/v/${p.id}-g.mp4`));   // vídeo corto del proyecto: sustituye a la imagen grande (en inglés, su imagen fija)
+  const sello = f => `${f}?v=${createHash('md5').update(fs.readFileSync(P(f.slice(1)))).digest('hex').slice(0, 8)}`;
+  const fig = vid ? `<figure class="captura grande cine">${en ? `<img src="${sello(`/img/v/${p.id}-g.webp`)}" alt="${T.captura} ${esc(p.n)}" width="960" height="540">`
+      : `<video data-auto muted loop playsinline preload="metadata" poster="${sello(`/img/v/${p.id}-g.webp`)}" src="${sello(`/img/v/${p.id}-g.mp4`)}" width="960" height="540" aria-label="${T.captura} ${esc(p.n)}"></video>`}</figure>`
+    : imgs ? (() => { const [w, h] = tamWebp(imgs[0] + '.webp'); return `<figure class="captura grande"><img src="/img/${imgs[0]}.webp" alt="${T.captura} ${esc(p.n)}" width="${w}" height="${h}"></figure>`; })()
     : `<figure class="maqueta"><img src="/img/s/${p.id}-oscuro.webp" alt="${T.captura} ${esc(p.n)}" width="600" height="380"></figure>`;
-  const galeria = imgs && imgs.length > 1 ? `<div class="galeria">${imgs.slice(1).map((f, k) => { const [w, h] = tamWebp(f + '.webp'); return `<figure class="captura"><img loading="lazy" src="/img/${f}.webp" alt="${T.captura} ${esc(p.n)} (${k + 2})" width="${w}" height="${h}"></figure>`; }).join('')}</div>` : '';
+  const resto = imgs ? imgs.slice(vid ? 0 : 1) : [];
+  const galeria = resto.length ? `<div class="galeria">${resto.map((f, k) => { const [w, h] = tamWebp(f + '.webp'); return `<figure class="captura"><img loading="lazy" src="/img/${f}.webp" alt="${T.captura} ${esc(p.n)} (${k + (vid ? 1 : 2)})" width="${w}" height="${h}"></figure>`; }).join('')}</div>` : '';
   const cuerpo = d ? [[E.idea, [d.why]], [E.como, d.tech], ...(d.pend.length ? [[E.limites, d.pend]] : [])] : [[E.codigoT, [E.privTxt]]];
   const datos = d ? [[E.tec, d.stack.join(', ')], ...(lenguajes ? [[E.leng, lenguajes]] : []), [E.desde, d.desde ?? fecha(d.since)], ...(g.pushed ? [[E.ultimo, fecha(g.pushed)]] : []), ...(g.license && g.license !== 'NOASSERTION' ? [[E.lic, g.license]] : [])]
     : [[E.cat, E.cats[p.cat]], [E.codigo, E.priv]];

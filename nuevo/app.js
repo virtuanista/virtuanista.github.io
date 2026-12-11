@@ -70,3 +70,24 @@
   addEventListener('selectstart', e => { if (!campo(e)) e.preventDefault(); });
   addEventListener('dragstart', e => { if (!campo(e)) e.preventDefault(); });
 })();
+
+// Tarjetas con vídeo: se carga y se reproduce (sin sonido) solo al pasar el cursor; al salir, vuelve la imagen.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const v of document.querySelectorAll('video[data-auto]')) v.play().catch(() => {});   // el de la ficha arranca solo, sin sonido
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  for (const p of document.querySelectorAll('.pieza[data-video]')) {
+    let v = null;
+    p.addEventListener('pointerenter', e => {
+      if (!e.isTrusted) return;
+      if (!v) {
+        v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: p.dataset.video });
+        v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true;
+        v.addEventListener('playing', () => v.classList.add('suena'));
+        p.querySelector('.pieza-img').append(v);
+      }
+      v.play().catch(() => {});
+    });
+    p.addEventListener('pointerleave', () => { if (!v) return; v.classList.remove('suena'); v.pause(); v.currentTime = 0; });
+  }
+})();
