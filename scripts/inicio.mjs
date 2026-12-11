@@ -248,8 +248,9 @@ const casoDe = id => C.CASOS.find(c => c.ficha === id);
 const abrir = p => p.d?.web ? `<a href="${p.d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : '';
 // Vídeo corto al pasar el cursor: solo si existe img/v/<id>.mp4 y solo en español (los rótulos del vídeo van en español).
 const video = p => !en && fs.existsSync(P(`img/v/${p.id}.mp4`)) ? ` data-video="/img/v/${p.id}.mp4?v=${createHash('md5').update(fs.readFileSync(P(`img/v/${p.id}.mp4`))).digest('hex').slice(0, 8)}"` : '';
-const pieza = (p, h = 'h3') => `<article class="pieza" id="${p.id}"${video(p)} data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
-<a class="pieza-img" href="${B}/p/${p.id}/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/s/${p.id}-oscuro.webp" alt="" width="600" height="380"></a>
+const conVideo = p => fs.existsSync(P(`img/v/${p.id}.mp4`));   // los que no tienen vídeo van discretos: sin imagen, como lista de apoyo
+const pieza = (p, h = 'h3') => `<article class="pieza${conVideo(p) ? '' : ' sobria'}" id="${p.id}"${video(p)} data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
+${conVideo(p) ? `<a class="pieza-img" href="${B}/p/${p.id}/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/s/${p.id}-oscuro.webp" alt="" width="840" height="532"></a>` : ''}
 <div class="pieza-txt"><p class="tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><${h}><a href="${B}/p/${p.id}/">${esc(p.n)}</a></${h}><p>${esc(p.s)}</p>
 <p class="pieza-enl"><a href="${B}/p/${p.id}/">${E.verFicha}</a>${p.link ? `<a href="${p.link}">${E.codigo} ↗</a>` : ''}${abrir(p)}</p></div></article>`;
 const banda = `<section class="banda"><h2>${T.contactoT}</h2><p>${T.contactoP}</p><p class="botones"><a class="btn" href="mailto:${C.PERSONA.correo}">${T.correo}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}">LinkedIn</a><a class="btn fantasma" href="${B}/">${E.portada}</a></p></section>`;
@@ -261,11 +262,13 @@ escribe(`${B.slice(1)}${B ? '/' : ''}escaparate/`, cabeza({ titulo: E.titulo(N),
 <div class="filtros" data-filtros><div class="filtro-grupo" role="group" aria-label="${E.porCat}">${['', ...cats].map(k => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k ? E.cats[k] : E.todas} <span>${k ? lista.filter(p => p.cat === k).length : N}</span></button>`).join('')}</div>
 <div class="filtro-grupo" role="group" aria-label="${E.porCod}">${[['pub', E.pubs], ['priv', E.privs]].map(([k, t]) => `<button type="button" data-vis="${k}" aria-pressed="false">${t} <span>${lista.filter(p => (k === 'pub') === !!p.link).length}</span></button>`).join('')}</div>
 <label class="buscar"><span class="sr">${E.buscar}</span><input type="search" placeholder="${E.buscarPh}" data-q></label><p class="cuenta" role="status" data-cuenta></p></div>
-<div class="piezas">${orden.map(p => pieza(p, 'h2')).join('\n')}</div><p class="vacio" hidden data-vacio>${E.nada}</p></main>` + pie + fin());
+<div class="piezas">${orden.filter(conVideo).map(p => pieza(p, 'h2')).join('\n')}</div>
+<section class="resto"><h2 class="resto-t">${en ? 'More projects' : 'Más proyectos'}</h2><div class="piezas sobrias">${orden.filter(p => !conVideo(p)).map(p => pieza(p, 'h3')).join('\n')}</div></section><p class="vacio" hidden data-vacio>${E.nada}</p></main>` + pie + fin());
 
 for (const p of lista) {
   const d = p.d, g = d ? GH.repos[d.repo] ?? { lang: {} } : null, caso = casoDe(p.id);
-  const rel = lista.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => !!b.link - !!a.link).slice(0, 4);
+  const relT = lista.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => !!b.link - !!a.link), relV = relT.filter(conVideo);
+  const rel = (relV.length ? relV : relT).slice(0, 4);   // con vídeo si los hay; si no, tarjetas discretas
   const total = g ? Object.values(g.lang).reduce((a, b) => a + b, 0) || 1 : 1;
   const lenguajes = g ? Object.entries(g.lang).sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, v]) => v / total >= .01).map(([k, v]) => `${k} ${Math.round(v / total * 100)} %`).join(' · ') : '';
   const imgs = d?.img?.length ? d.img : null;
@@ -291,7 +294,7 @@ ${caso ? `<p class="sig">${E.caso}<br><a href="${B}/proyectos/${caso.id}/">${T.l
     + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/escaparate/">${E.h1}</a></p>
 <header class="art-cab"><p class="tipo cab-tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><h1>${esc(p.n)}</h1><p class="frase">${esc(desc)}</p></header>${fig}
 <div class="art-cuerpo"><div>${cuerpo.map(([h, xs]) => `<section><h2>${esc(h)}</h2>${xs.length > 1 || h === E.como ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(xs[0])}</p>`}</section>`).join('')}${galeria}</div>${aparte}</div>
-${rel.length ? `<section class="relacion"><h2>${E.mas}: ${E.cats[p.cat]}</h2><div class="piezas">${rel.map(x => pieza(x)).join('')}</div></section>` : ''}${banda}</main>` + pie + fin());
+${rel.length ? `<section class="relacion"><h2>${E.mas}: ${E.cats[p.cat]}</h2><div class="piezas${relV.length ? '' : ' sobrias'}">${rel.map(x => pieza(x)).join('')}</div></section>` : ''}${banda}</main>` + pie + fin());
 }
 
 }
