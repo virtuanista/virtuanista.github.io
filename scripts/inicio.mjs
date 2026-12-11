@@ -104,11 +104,11 @@ const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'h
 
 const explorador = `<div class="explorador" data-explorador>
 <ol class="exp-lista" role="tablist" aria-label="${T.proy}">${C.CASOS.map((c, i) => `<li role="presentation"><button role="tab" id="t-${c.id}" aria-controls="c-${c.id}" aria-selected="${i === 0}" ${obra('zafiro', A.enlaza + ' ' + c.nombre)}><span>${String(i + 1).padStart(2, '0')}</span>${esc(c.nombre)}<em>${esc(c.tipo)}</em></button></li>`).join('')}</ol>
-${C.CASOS.map((c, i) => `<article class="exp-caso" role="tabpanel" id="c-${c.id}" aria-labelledby="t-${c.id}" ${i ? 'hidden' : ''}>
+${C.CASOS.map((c, i) => `<div class="exp-caso" role="tabpanel" id="c-${c.id}" aria-labelledby="t-${c.id}" ${i ? 'hidden' : ''}>
 <figure class="captura" ${obra('rubi', A.cuelga + ' ' + c.nombre)}><img src="/img/casos/${c.ficha}.webp" alt="${T.captura} ${esc(c.nombre)}" ${i ? 'loading="lazy" ' : ''}width="${TAM[c.ficha][0]}" height="${TAM[c.ficha][1]}"></figure>
 <div class="exp-texto"><p class="tipo">${String(i + 1).padStart(2, '0')} / ${esc(c.tipo)}</p><h3 ${obra('perla', A.titula + ' ' + c.nombre)}>${esc(c.nombre)}</h3><p class="frase" ${obra('perla', A.frase)}>${esc(c.frase)}</p><p>${esc(c.resumen)}</p>
 <dl class="datos">${c.datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-<p class="botones"><a class="btn" href="${B}/proyectos/${c.id}/">${T.leer}</a><a class="btn fantasma" href="${B}/p/${c.ficha}/">${T.ficha}</a></p></div></article>`).join('')}
+<p class="botones"><a class="btn" href="${B}/proyectos/${c.id}/">${T.leer}</a><a class="btn fantasma" href="${B}/p/${c.ficha}/">${T.ficha}</a></p></div></div>`).join('')}
 </div>`;
 
 const portada = cabeza({ titulo: T.tituloPortada, desc: PT.desc, ruta: '/', ld }) + cabecera(true) + `

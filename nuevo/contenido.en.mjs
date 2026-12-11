@@ -51,7 +51,7 @@ export const TRAYECTORIA = [
 export const CASOS = [
   { id: 'mogub', ficha: 'mogub', nombre: 'MOGUB', tipo: 'Own product', frase: 'An AI studio that lives on your machine.',
     resumen: 'A Windows application that runs models on the user\'s machine: websites and programs, image, video and 3D, voice, search with sources and questions to your documents.',
-    datos: [['Status', 'Live since November 2026, free and Pro'], ['Role', 'Everything: design, code, website and distribution'], ['Parts', 'Desktop, extension, CLI, MCP, cloud']],
+    datos: [['Status', 'Live since November 2026, free and Pro'], ['Role', 'Everything: design, code, website and distribution'], ['Parts', 'Desktop, extension, CLI, MCP, skills and cloud']],
     enlaces: [['mogub.app', 'https://mogub.app'], ['Code', 'https://github.com/mogubstudio/mogub']],
     secciones: [
       ['The idea', ['Mogub brings into one app chatting with models, creating websites, images, video, 3D and voice, searching with sources and asking your documents.', 'Each capability has its Mogub: an orb with a name, a colour and a trade (Tecla for code and web, Rubí for image, Topacio for video, Zafiro for search…).']],

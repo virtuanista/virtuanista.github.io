@@ -68,7 +68,7 @@ export const TRAYECTORIA = [
 export const CASOS = [
   { id: 'mogub', ficha: 'mogub', nombre: 'MOGUB', tipo: 'Producto propio', frase: 'Un estudio de IA que vive en tu equipo.',
     resumen: 'Aplicación para Windows que ejecuta modelos en el equipo del usuario: webs y programas, imagen, vídeo y 3D, voz, búsqueda con fuentes y preguntas a tus documentos.',
-    datos: [['Estado', 'Publicado en noviembre de 2026, gratis y Pro'], ['Papel', 'Todo: diseño, código, web y distribución'], ['Piezas', 'Escritorio, extensión, CLI, MCP, nube']],
+    datos: [['Estado', 'Publicado en noviembre de 2026, gratis y Pro'], ['Papel', 'Todo: diseño, código, web y distribución'], ['Piezas', 'Escritorio, extensión, CLI, MCP, skills y nube']],
     enlaces: [['mogub.app', 'https://mogub.app'], ['Código', 'https://github.com/mogubstudio/mogub']],
     secciones: [
       ['La idea', ['Mogub reúne en una sola app chatear con modelos, crear webs, imágenes, vídeo, 3D y voz, buscar con fuentes y preguntar a tus documentos.', 'Cada capacidad tiene su Mogub: un orbe con nombre, color y oficio (Tecla para código y web, Rubí para imagen, Topacio para vídeo, Zafiro para buscar…).']],
