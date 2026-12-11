@@ -25,7 +25,7 @@
   const centroOrbe = () => { const r = document.querySelector('.portada-orbe').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 
   function nuevaObra() {
-    const o = { fin: false, t0: performance.now(), piezas: 0, total: 0, turno: 0, foco: null, cursores: new Map(), cadenas: new Map(), pend: new Map(), timers: new Set(), textos: new Map() };
+    const o = { fin: false, t0: performance.now(), piezas: 0, total: 0, turno: 0, foco: null, prom: new Map(), cursores: new Map(), cadenas: new Map(), pend: new Map(), timers: new Set(), textos: new Map() };
     o.espera = ms => new Promise((ok, mal) => { if (o.fin) return mal(PARA); const id = setTimeout(() => { o.timers.delete(id); o.fin ? mal(PARA) : ok(); }, ms / vel); o.timers.add(id); });
     o.velo = document.createElement('div'); o.velo.className = 'velo';
     o.guiasCapa = document.createElement('div'); o.guiasCapa.className = 'capa-obra'; o.guiasCapa.setAttribute('aria-hidden', 'true');
@@ -76,26 +76,39 @@
     c.modo('flecha');
   }
 
-  // Enmarcar con la cruz, con la medida debajo, como en un programa de diseño; luego la pieza entra.
+  // Trazar la pieza como en un programa de diseño: plano con cuadrícula, tiradores en las esquinas y la medida debajo; al soltar, la pieza
+  // se despliega dentro del trazo. No es un recuadro de selección (eso se lee como «marcar para borrar»): aquí siempre se está creando.
   async function enmarca(o, c, el) {
     const r = el.getBoundingClientRect(), abajo = Math.min(r.bottom, innerHeight - 20);
     c.modo('cruz'); await c.ir(r.left, r.top); c.pulsar(true);
     const g = document.createElement('div'); g.className = 'guia ve'; g.style.setProperty('--c', c.color);
-    Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: '0', height: '0' }); g.innerHTML = '<i></i>';
+    Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: '0', height: '0' }); g.innerHTML = '<i></i><b></b><b></b><b></b><b></b>';
     o.guiasCapa.append(g);
     let vivo = true;
     const sigue = () => { if (!vivo) return; const w = Math.max(0, c.x - r.left), h = Math.max(0, c.y - r.top); g.style.width = w + 'px'; g.style.height = h + 'px'; g.firstChild.textContent = `${Math.round(w)} × ${Math.round(h)}`; requestAnimationFrame(sigue); };
     requestAnimationFrame(sigue);
     await c.ir(r.right, abajo); vivo = false; c.pulsar(false);
+    g.style.width = r.width + 'px'; g.style.height = (abajo - r.top) + 'px';
     g.firstChild.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
-    el.classList.add('hecho');
-    try { await o.espera(160); } finally { g.remove(); c.modo('flecha'); }
+    if (o.fin) { g.remove(); throw PARA; }
+    el.classList.add('traza'); void el.offsetWidth; el.classList.add('hecho');
+    g.classList.add('suelta'); setTimeout(() => g.remove(), 450);
+    try { await o.espera(220); } finally { c.modo('flecha'); }
   }
 
   async function pulsa(o, c, el) {
     const r = el.getBoundingClientRect();
     c.modo('flecha'); await c.ir(r.left + Math.min(r.width / 2, 60), r.top + r.height / 2); await c.clic();
     el.classList.add('hecho');
+  }
+  // Las piezas pequeñas no se trazan: el Mogub las deja en su sitio de un toque y brotan desde ahí.
+  async function coloca(o, c, el) {
+    const r = el.getBoundingClientRect();
+    c.modo('flecha'); await c.ir(r.left + r.width / 2, r.top + Math.min(r.height / 2, innerHeight - r.top - 30));
+    if (o.fin) throw PARA;
+    el.classList.add('brota'); void el.offsetWidth; await c.clic();
+    el.classList.add('hecho');
+    await o.espera(140);
   }
 
   async function pieza(o, el, id) {
@@ -107,7 +120,7 @@
     try {
       if (el.matches('p, h1, h2, h3') && nodosTexto(el).length) await teclea(o, c, el);
       else if (el.matches('a, button')) await pulsa(o, c, el);
-      else await enmarca(o, c, el);
+      else { const r = el.getBoundingClientRect(); await (r.width * r.height < 110000 ? coloca(o, c, el) : enmarca(o, c, el)); }
     } finally { c.ocupado--; o.pend.set(id, o.pend.get(id) - 1); }
     el.classList.add('hecho'); o.piezas++; pinta(o);
   }
@@ -132,7 +145,10 @@
   function encarga(o, el) {
     const id = elige(o, el.dataset.o), antes = o.cadenas.get(id) || Promise.resolve();
     o.pend.set(id, (o.pend.get(id) || 0) + 1);
-    const p = antes.then(() => pieza(o, el, id));
+    // Lo de dentro espera a que su caja esté puesta: nadie escribe en una pieza que aún no se ve.
+    const caja = o.prom.get(el.parentElement?.closest('[data-o]'));
+    const p = Promise.all([antes, caja]).then(() => pieza(o, el, id));
+    o.prom.set(el, p.catch(() => {}));
     o.cadenas.set(id, p.catch(() => {}));
     return p;
   }
@@ -202,7 +218,7 @@
     if (!o || o.fin) return;
     o.fin = true; o.timers.forEach(clearTimeout);
     for (const [el, [nodos, orig]] of o.textos) { nodos.forEach((n, i) => { n.data = orig[i]; }); el.style.minHeight = ''; }
-    document.querySelectorAll('[data-o]').forEach(el => el.classList.add('hecho'));
+    document.querySelectorAll('[data-o]').forEach(el => { el.classList.add('hecho'); el.classList.remove('traza', 'brota'); });
     raiz.classList.remove('obra', 'cab-lista', 'pie-lista');
     o.velo.remove(); o.guiasCapa.remove();
     if (saltada) o.enj.parar();
