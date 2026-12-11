@@ -100,12 +100,12 @@ const Q = C.CUADRILLA;
 const orbe = (id, extra = '') => `<canvas class="orbe" data-colores="${Q[id].colores}" data-semilla="${Q[id].semilla}" ${extra} aria-hidden="true"></canvas>`;
 const obra = (id, accion) => `data-o="${id}" data-a="${esc(accion)}"`;
 
-const cabeza = ({ titulo, desc, ruta, og = lang === 'es' ? '/img/og-inicio.png' : '/img/og-inicio-en.png', ld = '', tipo = 'website' }) => { RUTAS.push(B + ruta); return `<!doctype html><html lang="${lang}" data-orbes="ahorro"><head><meta charset="utf-8">
+const cabeza = ({ titulo, desc, ruta, og = lang === 'es' ? '/img/og-inicio.png' : '/img/og-inicio-en.png', ld = '', tipo = 'website' }) => { RUTAS.push(B + ruta); if (!og.includes('?v=')) og = ogV(og); return `<!doctype html><html lang="${lang}" data-orbes="ahorro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${B}${ruta}">
 <link rel="alternate" hreflang="es" href="${SITE}${ruta}"><link rel="alternate" hreflang="en" href="${SITE}/en${ruta}"><link rel="alternate" hreflang="x-default" href="${SITE}${ruta}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${tipo}"><meta property="og:site_name" content="Pepe Alvar">
-<meta property="og:url" content="${SITE}${B}${ruta}"><meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}"><meta property="og:image" content="${SITE}${og}"><meta property="og:image:alt" content="${esc(titulo)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${og}">
+<meta property="og:url" content="${SITE}${B}${ruta}"><meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}"><meta property="og:image" content="${SITE}${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(titulo)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(titulo)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}${og}">
 <meta name="author" content="Pepe Alvar"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#07070b"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icono-180.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/n/e.css?v=${V}">${ld}
@@ -197,7 +197,7 @@ C.CASOS.forEach((c, i) => {
 <p class="botones">${c.enlaces.map(([t, u]) => `<a class="btn fantasma" href="${u}">${t}</a>`).join('')}<a class="btn fantasma" href="${B}/p/${c.ficha}/">${T.ficha}</a></p>
 <p class="sig">${T.sigCaso}<br><a href="${B}/proyectos/${otro.id}/">${esc(otro.nombre)} →</a></p></aside>`;
   const fig = `<figure class="captura grande"><img src="/img/casos/${c.ficha}.webp" alt="${T.captura} ${esc(c.nombre)}" width="${TAM[c.ficha][0]}" height="${TAM[c.ficha][1]}"></figure><p class="resumen">${esc(c.resumen)}</p>`;
-  escribe(`${B.slice(1)}${B ? '/' : ''}proyectos/${c.id}/`, cabeza({ titulo: `${c.nombre} · ${T.caso} · Pepe Alvar`, desc: c.resumen, ruta: `/proyectos/${c.id}/`, og: `/img/og/${c.ficha}.jpg`, tipo: 'article', ld: ldArt(c.nombre, c.resumen, `/proyectos/${c.id}/`, T.proy, '/proyectos/', `/img/casos/${c.ficha}.webp`) }) + cabecera(false, `/proyectos/${c.id}/`)
+  escribe(`${B.slice(1)}${B ? '/' : ''}proyectos/${c.id}/`, cabeza({ titulo: `${c.nombre} · ${T.caso} · Pepe Alvar`, desc: c.resumen, ruta: `/proyectos/${c.id}/`, og: `/img/og/${c.ficha}${lang === 'en' ? '-en' : ''}.jpg`, tipo: 'article', ld: ldArt(c.nombre, c.resumen, `/proyectos/${c.id}/`, T.proy, '/proyectos/', `/img/casos/${c.ficha}.webp`) }) + cabecera(false, `/proyectos/${c.id}/`)
     + art('caso', c.nombre, c.frase, c.secciones, aparte, `<p class="tipo cab-tipo">${String(i + 1).padStart(2, '0')} / ${esc(c.tipo)}</p>` + fig) + pie + fin());
 });
 
@@ -205,7 +205,7 @@ C.CASOS.forEach((c, i) => {
 C.LAB.forEach((l, i) => {
   const otro = C.LAB[(i + 1) % C.LAB.length];
   const aparte = `<aside class="ficha"><h2>${T.nota} ${String(i + 1).padStart(2, '0')}</h2><p>${esc(l.tipo)}</p><p class="sig">${T.sigNota}<br><a href="${B}/laboratorio/${otro.id}/">${esc(otro.nombre)} →</a></p></aside>`;
-  escribe(`${B.slice(1)}${B ? '/' : ''}laboratorio/${l.id}/`, cabeza({ titulo: `${l.nombre} · ${T.lab} · Pepe Alvar`, desc: l.cuerpo[0][1][0], ruta: `/laboratorio/${l.id}/`, tipo: 'article', ld: ldArt(l.nombre, l.frase, `/laboratorio/${l.id}/`, T.lab, '/laboratorio/') }) + cabecera(false, `/laboratorio/${l.id}/`) + art('lab', l.nombre, l.frase, l.cuerpo, aparte) + pie + fin());
+  escribe(`${B.slice(1)}${B ? '/' : ''}laboratorio/${l.id}/`, cabeza({ titulo: `${l.nombre} · ${T.lab} · Pepe Alvar`, desc: l.cuerpo[0][1][0], ruta: `/laboratorio/${l.id}/`, og: `/img/og/nota-${l.id}${lang === 'en' ? '-en' : ''}.jpg`, tipo: 'article', ld: ldArt(l.nombre, l.frase, `/laboratorio/${l.id}/`, T.lab, '/laboratorio/', `/img/og/nota-${l.id}${lang === 'en' ? '-en' : ''}.jpg`) }) + cabecera(false, `/laboratorio/${l.id}/`) + art('lab', l.nombre, l.frase, l.cuerpo, aparte) + pie + fin());
 });
 
 // ---------- Índices de casos y de notas, /p/ y 404 ----------
@@ -280,7 +280,7 @@ ${caso ? `<p class="sig">${E.caso}<br><a href="${B}/proyectos/${caso.id}/">${T.l
   const titulo = `${p.n} · Pepe Alvar`, desc = d ? d.sum : p.s, punto = t => /[.!?]$/.test(t) ? t : t + '.';
   const meta = d ? `${punto(desc)} ${E.cats[p.cat]}: ${d.stack.join(', ')}. ${T.idx.pubMeta}` : `${punto(desc)} ${E.cats[p.cat]}. ${T.idx.privMeta}`;
   escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc: meta, ruta: `/p/${p.id}/`, og: ogV(`/img/og/${p.id}${en ? '-en' : ''}.jpg`), tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, '/escaparate/') })
-    .replace('<meta property="og:image:alt"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt"') + cabecera(false, `/p/${p.id}/`)
+ + cabecera(false, `/p/${p.id}/`)
     + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/escaparate/">${E.h1}</a></p>
 <header class="art-cab"><p class="tipo cab-tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><h1>${esc(p.n)}</h1><p class="frase">${esc(desc)}</p></header>${fig}
 <div class="art-cuerpo"><div>${cuerpo.map(([h, xs]) => `<section><h2>${esc(h)}</h2>${xs.length > 1 || h === E.como ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(xs[0])}</p>`}</section>`).join('')}${galeria}</div>${aparte}</div>
