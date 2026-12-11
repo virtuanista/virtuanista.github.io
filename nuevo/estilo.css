@@ -345,9 +345,6 @@ html.obra [data-o].brota.hecho { transition: opacity .3s, transform .5s cubic-be
 .portada h1 { padding-bottom: .12em; }
 .portada h1 span:nth-child(2) { padding-bottom: .04em; }
 .portada-texto { margin-top: clamp(6px, calc(1.4 * var(--vh)), 16px); }
-/* Panel de la obra: si tapa la pieza en curso, sube bajo la cabecera. */
-.dock { transition: opacity .3s var(--suave-curva), transform .3s var(--suave-curva), top .35s var(--suave-curva), bottom .35s var(--suave-curva); }
-.dock.arriba { bottom: auto; top: 70px; }
 /* Notas del laboratorio: título siempre arriba y «Leer» abajo, tengan las líneas que tengan. */
 .lab a { grid-template-rows: auto auto 1fr auto; align-content: start; }
 .lab h2 { font-size: 22px; }

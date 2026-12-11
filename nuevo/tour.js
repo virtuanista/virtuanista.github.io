@@ -121,13 +121,13 @@
     if (o.fin) return;
     const c = cursor(o, id);
     if (!el.getClientRects().length) { el.classList.add('hecho'); o.pend.set(id, o.pend.get(id) - 1); return; }
-    c.ocupado++; o.foco = el; el.classList.add('en-curso'); pinta(o);
+    c.ocupado++; o.foco = el; pinta(o);
     c.di(el.dataset.a, 1400 / vel);
     try {
       if (el.matches('p, h1, h2, h3') && nodosTexto(el).length) await teclea(o, c, el);
       else if (el.matches('a, button')) await pulsa(o, c, el);
       else { const r = el.getBoundingClientRect(); await (r.width * r.height < 110000 ? coloca(o, c, el) : enmarca(o, c, el)); }
-    } finally { c.ocupado--; el.classList.remove('en-curso'); o.pend.set(id, o.pend.get(id) - 1); }
+    } finally { c.ocupado--; o.pend.set(id, o.pend.get(id) - 1); }
     el.classList.add('hecho'); o.piezas++; pinta(o);
   }
 
@@ -179,12 +179,6 @@
   async function corre(o) {
     scrollTo({ top: 0, behavior: 'instant' });
     dock.hidden = false;
-    // Si la pieza en obra (o su guía) queda debajo del panel, el panel sube junto a la cabecera para no taparla.
-    const vigila = setInterval(() => { if (dock.hidden || obra !== o) { clearInterval(vigila); dock.classList.remove('arriba'); return; }
-      const d = dock.getBoundingClientRect(), alto = d.height, hueco = (top, el) => { const r = el.getBoundingClientRect(); return r.bottom + 34 > top && r.top < top + alto && r.right > d.left && r.left < d.right; };
-      const obras = [...document.querySelectorAll('[data-o].en-curso, .guia')], abajo = innerHeight - 16 - alto, arriba = 70;
-      const sube = obras.some(el => hueco(abajo, el)) && !obras.some(el => hueco(arriba, el));
-      if (sube !== dock.classList.contains('arriba')) dock.classList.toggle('arriba', sube); }, 120);
     document.querySelectorAll('[data-o]').forEach(el => { if (!el.getClientRects().length) el.classList.add('hecho'); });
     const secciones = [...document.querySelectorAll('main > section')];
     o.nombres = new Map(secciones.map(s => [s, nombreSeccion(s)]));
@@ -215,6 +209,7 @@
       }
       await Promise.all(tareas);
     }
+    if (o.fin) return; // saltada mientras se montaba la última pieza: no se anuncia como terminada
     raiz.classList.add('pie-lista');
     const s = Math.round((performance.now() - o.t0) / 1000);
     estado.innerHTML = pon(TX.fin, { s, p: o.piezas, m: o.cursores.size });
