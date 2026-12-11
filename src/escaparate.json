@@ -537,7 +537,7 @@
 "sum_en": "iOS app in Flutter with background audio and native controls.",
 "cat": "apps",
 "link": null,
-"kind": "movil"
+"kind": "term"
 },
 {
 "id": "sonweb",
@@ -547,7 +547,7 @@
 "sum_en": "Music streaming platform: Laravel, React, Stripe and PayPal.",
 "cat": "apps",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "sonandroid",
@@ -587,7 +587,7 @@
 "sum_en": "Generates LinkedIn posts with AI from a news article.",
 "cat": "apps",
 "link": null,
-"kind": "web"
+"kind": "term"
 },
 {
 "id": "bip39",
