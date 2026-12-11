@@ -17,7 +17,11 @@ const TXT = {
     verProy: 'Ver proyectos', r: [['Sobre mí', 'Madrid · en remoto'], ['Lo que hago', 'Con pruebas, no con adjetivos'], ['Trayectoria', '2015 → hoy'], ['Proyectos', 'Mogub, agentes y datos'], ['Laboratorio', 'Lo aprendido construyendo'], ['Método', 'Reglas que no me salto'], ['Contacto', 'Correo o LinkedIn']],
     queHago: 'Qué hago ahora →', intro: ['Seis casos: Mogub y sus agentes primero, después datos y observabilidad. Los demás, hasta 75, están en el ', 'escaparate', '.'], leerN: 'Leer →',
     contactoT: 'Escucho ofertas en remoto.', contactoP: 'De datos, analytics engineering o IA aplicada. Escríbeme por correo o por LinkedIn.', escribir: 'LinkedIn', correo: 'Escribirme un correo', vel: 'Velocidad', saltarObra: 'Saltar',
-    caso: 'caso de estudio', sigCaso: 'Siguiente caso', nota: 'Nota', sigNota: 'Siguiente nota', lab: 'Laboratorio', proy: 'Proyectos', ahoraDesc: 'En qué estoy trabajando ahora.', ahoraFrase: f => `Lo que tengo entre manos, a ${f}.`,
+    caso: 'caso de estudio', sigCaso: 'Siguiente caso', nota: 'Nota', sigNota: 'Siguiente nota', lab: 'Laboratorio', proy: 'Proyectos', ahoraDesc: 'En qué estoy trabajando ahora: Mogub y Mogub Cloud, un post de LinkedIn por proyecto y la búsqueda de un puesto en remoto de datos o IA aplicada.', ahoraFrase: f => `Lo que tengo entre manos, a ${f}.`,
+    idx: { casosT: 'Casos de estudio', casosF: n => `${n} proyectos contados con detalle: la idea, cómo están hechos, las decisiones y los límites.`, casosD: 'Casos de estudio de Pepe Alvar: Mogub y sus agentes, memoria local de conversaciones con IA, texto a SQL de solo lectura y un observatorio 3D del equipo.',
+      labF: 'Notas cortas sobre lo aprendido construyendo: seguridad con LLM, MCP, observabilidad de agentes y modelos locales.', labD: 'Laboratorio de Pepe Alvar: notas cortas sobre seguridad con LLM, herramientas MCP, observabilidad de agentes de código y traducción con modelos locales.',
+      resto: n => `Los demás, hasta ${n}, están en el escaparate`, pubMeta: 'Proyecto de código abierto de Pepe Alvar, Data & AI Engineer.', privMeta: 'Proyecto privado de Pepe Alvar, Data & AI Engineer: el código se enseña a petición.',
+      t404: 'Esta página no existe', p404: 'Puede que el enlace sea antiguo o que la dirección tenga una errata. Desde aquí se llega a todo.' },
     queEs: '¿Qué es esto?', queEsP: ['Qué hago en este momento. Lo de antes está en la ', 'trayectoria', '.'],
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
@@ -37,7 +41,11 @@ const TXT = {
     verProy: 'See projects', r: [['About', 'Madrid · remote'], ['What I do', 'With proof, not adjectives'], ['Career', '2015 → today'], ['Projects', 'Mogub, agents and data'], ['Lab', 'Learned by building'], ['Method', 'Rules I do not skip'], ['Contact', 'Email or LinkedIn']],
     queHago: 'What I am doing now →', intro: ['Six cases: Mogub and its agents first, then data and observability. The rest, up to 75, are in the ', 'showcase', '.'], leerN: 'Read →',
     contactoT: 'Open to remote roles.', contactoP: 'In data, analytics engineering or applied AI. Email me or message me on LinkedIn.', escribir: 'LinkedIn', correo: 'Send me an email', vel: 'Speed', saltarObra: 'Skip',
-    caso: 'case study', sigCaso: 'Next case', nota: 'Note', sigNota: 'Next note', lab: 'Lab', proy: 'Projects', ahoraDesc: 'What I am working on now.', ahoraFrase: f => `What I have on my plate, as of ${f}.`,
+    caso: 'case study', sigCaso: 'Next case', nota: 'Note', sigNota: 'Next note', lab: 'Lab', proy: 'Projects', ahoraDesc: 'What I am working on now: Mogub and Mogub Cloud, one LinkedIn post per project and the search for a remote role in data or applied AI.', ahoraFrase: f => `What I have on my plate, as of ${f}.`,
+    idx: { casosT: 'Case studies', casosF: n => `${n} projects told in detail: the idea, how they are built, the decisions and the limits.`, casosD: 'Case studies by Pepe Alvar: Mogub and its agents, a local memory of AI conversations, read-only text-to-SQL and a 3D observatory of your machine.',
+      labF: 'Short notes on what I learned while building: LLM safety, MCP, agent observability and local models.', labD: 'Pepe Alvar\'s lab: short notes on LLM safety, MCP tools, observability for coding agents and translation with local models.',
+      resto: n => `The rest, up to ${n}, are in the showcase`, pubMeta: 'Open-source project by Pepe Alvar, Data & AI Engineer.', privMeta: 'Private project by Pepe Alvar, Data & AI Engineer: the code is shown on request.',
+      t404: 'This page does not exist', p404: 'The link may be old or the address may have a typo. Everything is reachable from here.' },
     queEs: 'What is this?', queEsP: ['What I am doing at the moment. What came before is in the ', 'career section', '.'],
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
@@ -177,9 +185,9 @@ ${explorador}</section>
 fs.writeFileSync(D(B.slice(1) + (B ? '/' : '') + 'index.html'), portada);
 
 // ---------- Casos ----------
-const ldArt = (nombre, desc, ruta, seccion, ancla, imagen) => `<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[T.inicio, B + '/'], [seccion, B + '/#' + ancla], [nombre, B + ruta]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+const ldArt = (nombre, desc, ruta, seccion, ancla, imagen) => `<script type="application/ld+json">${JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[T.inicio, B + '/'], [seccion, B + ancla], [nombre, B + ruta]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   { '@context': 'https://schema.org', '@type': 'Article', headline: nombre, description: desc, inLanguage: lang, url: SITE + B + ruta, ...(imagen && { image: SITE + imagen }), author: { '@type': 'Person', name: 'Pepe Alvar', url: SITE + '/' } }])}</script>`;
-const art = (tipo, titulo, frase, cuerpo, aparte, extra = '') => `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a>${tipo === 'ahora' ? '' : ` / <a href="${B}/#${tipo === 'lab' ? 'laboratorio' : 'proyectos'}">${tipo === 'lab' ? T.lab : T.proy}</a>`}</p>
+const art = (tipo, titulo, frase, cuerpo, aparte, extra = '') => `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a>${tipo === 'ahora' ? '' : ` / <a href="${B}/${tipo === 'lab' ? 'laboratorio' : 'proyectos'}/">${tipo === 'lab' ? T.lab : T.proy}</a>`}</p>
 <header class="art-cab"><h1>${esc(titulo)}</h1><p class="frase">${esc(frase)}</p></header>${extra}
 <div class="art-cuerpo"><div>${cuerpo.map(([h, ps]) => `<section><h2>${esc(h)}</h2>${ps.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>${aparte}</div></main>`;
 
@@ -189,7 +197,7 @@ C.CASOS.forEach((c, i) => {
 <p class="botones">${c.enlaces.map(([t, u]) => `<a class="btn fantasma" href="${u}">${t}</a>`).join('')}<a class="btn fantasma" href="${B}/p/${c.ficha}/">${T.ficha}</a></p>
 <p class="sig">${T.sigCaso}<br><a href="${B}/proyectos/${otro.id}/">${esc(otro.nombre)} →</a></p></aside>`;
   const fig = `<figure class="captura grande"><img src="/img/casos/${c.ficha}.webp" alt="${T.captura} ${esc(c.nombre)}" width="${TAM[c.ficha][0]}" height="${TAM[c.ficha][1]}"></figure><p class="resumen">${esc(c.resumen)}</p>`;
-  escribe(`${B.slice(1)}${B ? '/' : ''}proyectos/${c.id}/`, cabeza({ titulo: `${c.nombre} · ${T.caso} · Pepe Alvar`, desc: c.resumen, ruta: `/proyectos/${c.id}/`, og: `/img/og/${c.ficha}.jpg`, tipo: 'article', ld: ldArt(c.nombre, c.resumen, `/proyectos/${c.id}/`, T.proy, 'proyectos', `/img/casos/${c.ficha}.webp`) }) + cabecera(false, `/proyectos/${c.id}/`)
+  escribe(`${B.slice(1)}${B ? '/' : ''}proyectos/${c.id}/`, cabeza({ titulo: `${c.nombre} · ${T.caso} · Pepe Alvar`, desc: c.resumen, ruta: `/proyectos/${c.id}/`, og: `/img/og/${c.ficha}.jpg`, tipo: 'article', ld: ldArt(c.nombre, c.resumen, `/proyectos/${c.id}/`, T.proy, '/proyectos/', `/img/casos/${c.ficha}.webp`) }) + cabecera(false, `/proyectos/${c.id}/`)
     + art('caso', c.nombre, c.frase, c.secciones, aparte, `<p class="tipo cab-tipo">${String(i + 1).padStart(2, '0')} / ${esc(c.tipo)}</p>` + fig) + pie + fin());
 });
 
@@ -197,8 +205,34 @@ C.CASOS.forEach((c, i) => {
 C.LAB.forEach((l, i) => {
   const otro = C.LAB[(i + 1) % C.LAB.length];
   const aparte = `<aside class="ficha"><h2>${T.nota} ${String(i + 1).padStart(2, '0')}</h2><p>${esc(l.tipo)}</p><p class="sig">${T.sigNota}<br><a href="${B}/laboratorio/${otro.id}/">${esc(otro.nombre)} →</a></p></aside>`;
-  escribe(`${B.slice(1)}${B ? '/' : ''}laboratorio/${l.id}/`, cabeza({ titulo: `${l.nombre} · ${T.lab} · Pepe Alvar`, desc: l.cuerpo[0][1][0], ruta: `/laboratorio/${l.id}/`, tipo: 'article', ld: ldArt(l.nombre, l.frase, `/laboratorio/${l.id}/`, T.lab, 'laboratorio') }) + cabecera(false, `/laboratorio/${l.id}/`) + art('lab', l.nombre, l.frase, l.cuerpo, aparte) + pie + fin());
+  escribe(`${B.slice(1)}${B ? '/' : ''}laboratorio/${l.id}/`, cabeza({ titulo: `${l.nombre} · ${T.lab} · Pepe Alvar`, desc: l.cuerpo[0][1][0], ruta: `/laboratorio/${l.id}/`, tipo: 'article', ld: ldArt(l.nombre, l.frase, `/laboratorio/${l.id}/`, T.lab, '/laboratorio/') }) + cabecera(false, `/laboratorio/${l.id}/`) + art('lab', l.nombre, l.frase, l.cuerpo, aparte) + pie + fin());
 });
+
+// ---------- Índices de casos y de notas, /p/ y 404 ----------
+const I = T.idx, pre = `${B.slice(1)}${B ? '/' : ''}`;
+const ldLista = (nombre, ruta) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[T.inicio, B + '/'], [nombre, B + ruta]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) })}</script>`;
+escribe(`${pre}proyectos/`, cabeza({ titulo: `${I.casosT} · Pepe Alvar`, desc: I.casosD, ruta: '/proyectos/', ld: ldLista(I.casosT, '/proyectos/') }) + cabecera(false, '/proyectos/')
+  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a></p>
+<header class="art-cab"><h1>${I.casosT}</h1><p class="frase">${I.casosF(C.CASOS.length)}</p></header>
+<div class="piezas indice">${C.CASOS.map((c, i) => `<article class="pieza"><a class="pieza-img" href="${B}/proyectos/${c.id}/" tabindex="-1" aria-hidden="true"><img ${i > 2 ? 'loading="lazy" ' : ''}src="/img/s/${c.ficha}-oscuro.webp" alt="" width="600" height="380"></a>
+<div class="pieza-txt"><p class="tipo">${String(i + 1).padStart(2, '0')} / ${esc(c.tipo)}</p><h2><a href="${B}/proyectos/${c.id}/">${esc(c.nombre)}</a></h2><p>${esc(c.frase)}</p>
+<p class="pieza-enl"><a href="${B}/proyectos/${c.id}/">${T.leer} →</a><a href="${B}/p/${c.ficha}/">${T.ficha}</a></p></div></article>`).join('\n')}</div>
+<p class="sigue"><a href="${B}/escaparate/">${I.resto(TODOS.length)} →</a></p></main>` + pie + fin());
+escribe(`${pre}laboratorio/`, cabeza({ titulo: `${T.lab} · Pepe Alvar`, desc: I.labD, ruta: '/laboratorio/', ld: ldLista(T.lab, '/laboratorio/') }) + cabecera(false, '/laboratorio/')
+  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a></p>
+<header class="art-cab"><h1>${T.lab}</h1><p class="frase">${I.labF}</p></header>
+<ol class="lab indice">${C.LAB.map((l, i) => `<li><a href="${B}/laboratorio/${l.id}/"><span>${String(i + 1).padStart(2, '0')} · ${esc(l.tipo)}</span><h2>${esc(l.nombre)}</h2><p>${esc(l.frase)}</p><em>${T.leerN}</em></a></li>`).join('')}</ol></main>` + pie + fin());
+// /p/ no tiene página propia: lleva al escaparate.
+escribe(`${pre}p/`, `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${T.esc.h1} · Pepe Alvar</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${B}/escaparate/"><meta http-equiv="refresh" content="0;url=${B}/escaparate/"></head><body><p><a href="${B}/escaparate/">${T.esc.h1}</a></p></body></html>`);
+// 404 (GitHub Pages sirve /404.html en cualquier ruta): una sola página con los dos idiomas; enseña el de la dirección pedida.
+if (lang === 'es') {
+  const n = RUTAS.length, X = TXT.en, bloque = (t, b, l) => `<div lang="${l}" data-l="${l}"><h1>${t.idx.t404}</h1><p class="frase">${t.idx.p404}</p>
+<p class="botones"><a class="btn" href="${b}/">${t.inicio}</a><a class="btn fantasma" href="${b}/proyectos/">${t.idx.casosT}</a><a class="btn fantasma" href="${b}/escaparate/">${t.escaparate}</a><a class="btn fantasma" href="${b}/laboratorio/">${t.lab}</a><a class="btn fantasma" href="${b}/ahora/">${t.ahora}</a></p></div>`;
+  const html = cabeza({ titulo: `${I.t404} · Pepe Alvar`, desc: I.p404, ruta: '/404.html' }).replace('index,follow,max-image-preview:large', 'noindex').replace(/<link rel="canonical"[^>]*>|<link rel="alternate"[^>]*>|<meta property="og:url"[^>]*>/g, '')
+    + cabecera(false, '/') + `<main id="contenido" class="articulo perdida"><p class="miga">404</p><header class="art-cab">${bloque(T, '', 'es')}${bloque(X, '/en', 'en')}</header></main>
+<script>(function(){var en=location.pathname.indexOf('/en/')===0||location.pathname==='/en';document.documentElement.lang=en?'en':'es';var q=document.querySelectorAll('[data-l]');for(var i=0;i<q.length;i++)q[i].hidden=(q[i].getAttribute('data-l')==='en')!==en})()</script>` + pie + fin();
+  RUTAS.length = n; fs.writeFileSync(D('404.html'), html);
+}
 
 // ---------- Ahora ----------
 escribe(`${B.slice(1)}${B ? '/' : ''}ahora/`, cabeza({ titulo: `${T.ahora} · Pepe Alvar`, desc: T.ahoraDesc, ruta: '/ahora/' }) + cabecera(false, '/ahora/')
@@ -220,7 +254,7 @@ const banda = `<section class="banda"><h2>${T.contactoT}</h2><p>${T.contactoP}</
 
 const cats = Object.keys(E.cats);
 escribe(`${B.slice(1)}${B ? '/' : ''}escaparate/`, cabeza({ titulo: E.titulo(N), desc: E.desc(N), ruta: '/escaparate/' }) + cabecera(false, '/escaparate/')
-  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/#proyectos">${T.proy}</a></p>
+  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/proyectos/">${T.proy}</a></p>
 <header class="art-cab"><h1>${E.h1}</h1><p class="frase">${E.frase(N, lista.filter(p => p.link).length)}</p></header>
 <div class="filtros" data-filtros><div class="filtro-grupo" role="group" aria-label="${E.porCat}">${['', ...cats].map(k => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k ? E.cats[k] : E.todas} <span>${k ? lista.filter(p => p.cat === k).length : N}</span></button>`).join('')}</div>
 <div class="filtro-grupo" role="group" aria-label="${E.porCod}">${[['pub', E.pubs], ['priv', E.privs]].map(([k, t]) => `<button type="button" data-vis="${k}" aria-pressed="false">${t} <span>${lista.filter(p => (k === 'pub') === !!p.link).length}</span></button>`).join('')}</div>
@@ -243,8 +277,9 @@ for (const p of lista) {
     : `<a class="btn" href="mailto:${C.PERSONA.correo}?subject=${encodeURIComponent(p.n)}">${E.pedir}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}">LinkedIn</a>`;
   const aparte = `<aside class="ficha"><h2>${T.fichaT}</h2><dl class="datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="botones">${botones}</p>
 ${caso ? `<p class="sig">${E.caso}<br><a href="${B}/proyectos/${caso.id}/">${T.leer} →</a></p>` : ''}<p class="sig">${E.todos}<br><a href="${B}/escaparate/">${E.verTodos(N)} →</a></p></aside>`;
-  const titulo = `${p.n} · Pepe Alvar`, desc = d ? d.sum : p.s;
-  escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc, ruta: `/p/${p.id}/`, og: ogV(`/img/og/${p.id}${en ? '-en' : ''}.jpg`), tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, 'proyectos') })
+  const titulo = `${p.n} · Pepe Alvar`, desc = d ? d.sum : p.s, punto = t => /[.!?]$/.test(t) ? t : t + '.';
+  const meta = d ? `${punto(desc)} ${E.cats[p.cat]}: ${d.stack.join(', ')}. ${T.idx.pubMeta}` : `${punto(desc)} ${E.cats[p.cat]}. ${T.idx.privMeta}`;
+  escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc: meta, ruta: `/p/${p.id}/`, og: ogV(`/img/og/${p.id}${en ? '-en' : ''}.jpg`), tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, '/escaparate/') })
     .replace('<meta property="og:image:alt"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt"') + cabecera(false, `/p/${p.id}/`)
     + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/escaparate/">${E.h1}</a></p>
 <header class="art-cab"><p class="tipo cab-tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><h1>${esc(p.n)}</h1><p class="frase">${esc(desc)}</p></header>${fig}

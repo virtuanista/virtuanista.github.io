@@ -303,7 +303,7 @@
     corre(o).catch(e => { if (e !== PARA) { console.error(e); termina(o, true); } });
   }
 
-  dock.querySelector('.dock-saltar').addEventListener('click', () => termina(obra, true));
+  dock.querySelector('.dock-saltar').addEventListener('click', () => termina(obra, !obra?.cerrando));
   velBtn.addEventListener('click', () => { vel = vel === 1 ? 2 : 1; velBtn.textContent = vel + '×'; obra?.cursores.forEach(c => { c.rapidez = 1.3 * vel; }); try { localStorage.setItem('pa:obra:vel', vel); } catch {} });
 
   if (raiz.classList.contains('obra')) empieza();

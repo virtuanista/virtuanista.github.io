@@ -348,3 +348,14 @@ html.obra [data-o].brota.hecho { transition: opacity .3s, transform .5s cubic-be
 /* Panel de la obra: si tapa la pieza en curso, sube bajo la cabecera. */
 .dock { transition: opacity .3s var(--suave-curva), transform .3s var(--suave-curva), top .35s var(--suave-curva), bottom .35s var(--suave-curva); }
 .dock.arriba { bottom: auto; top: 70px; }
+/* Notas del laboratorio: título siempre arriba y «Leer» abajo, tengan las líneas que tengan. */
+.lab a { grid-template-rows: auto auto 1fr auto; align-content: start; }
+.lab h2 { font-size: 22px; }
+/* Índices (/proyectos/, /laboratorio/) y 404. */
+.indice { margin-top: 34px; }
+.piezas.indice { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.sigue { margin: 34px 0 0; font-size: 17px; }
+.perdida { min-height: 52vh; }
+.perdida h1 { font-size: clamp(34px, 5.5vw, 68px); }
+.perdida .frase { max-width: 60ch; }
+.perdida .botones { margin-top: 26px; }
