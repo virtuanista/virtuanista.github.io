@@ -245,3 +245,9 @@ html.obra.cab-lista .cab, html.obra.pie-lista .pie { opacity: 1; }
 @media (min-width: 2300px) { :root { --vh: calc(1svh / 1.2); } main, .cab, .pie { zoom: 1.2; } }
 @media (min-width: 3000px) { :root { --vh: calc(1svh / 1.5); } main, .cab, .pie { zoom: 1.5; } }
 @media (min-width: 861px) and (max-height: 780px) { .baja, .cifras em { display: none; } .lema { font-size: 19px; } .portada-texto { font-size: 16px; } .portada-texto p { margin-bottom: 6px; } }
+/* Panel de la obra: quién trabaja ahora y cuánto falta */
+.dock-equipo { display: flex; align-items: center; gap: 7px; padding: 8px 6px 2px; }
+.dock-equipo i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); opacity: .28; transition: opacity .2s, transform .2s, box-shadow .2s; }
+.dock-equipo i.on { opacity: 1; transform: scale(1.4); box-shadow: 0 0 10px var(--c); }
+.dock-barra { flex: 1; height: 3px; margin-left: 8px; border-radius: 3px; background: var(--borde); overflow: hidden; }
+.dock-barra b { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--marca), #ff9ad5); transition: width .35s; }

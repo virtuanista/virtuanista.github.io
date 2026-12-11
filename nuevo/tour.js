@@ -9,6 +9,14 @@
   window.__obra = true;
 
   const PARA = Symbol('para');
+  const IDS = Object.keys(Q);
+  const equipo = document.createElement('div'); equipo.className = 'dock-equipo'; equipo.setAttribute('aria-hidden', 'true');
+  equipo.innerHTML = IDS.map(id => `<i data-m="${id}" style="--c:${Q[id].colores.split(',')[1]}" title="${Q[id].nombre}"></i>`).join('') + '<span class="dock-barra"><b></b></span>';
+  dock.append(equipo);
+  const pinta = o => {
+    equipo.querySelectorAll('i').forEach(i => i.classList.toggle('on', o.pend.get(i.dataset.m) > 0));
+    equipo.querySelector('b').style.width = (o.total ? Math.min(100, o.piezas / o.total * 100) : 0) + '%';
+  };
   let obra = null, vel = 1;
   try { vel = +localStorage.getItem('pa:obra:vel') === 2 ? 2 : 1; } catch {}
   const velBtn = dock.querySelector('.dock-vel'); velBtn.textContent = vel + '×';
@@ -17,7 +25,7 @@
   const centroOrbe = () => { const r = document.querySelector('.portada-orbe').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 
   function nuevaObra() {
-    const o = { fin: false, t0: performance.now(), piezas: 0, cursores: new Map(), cadenas: new Map(), pend: new Map(), timers: new Set(), textos: new Map() };
+    const o = { fin: false, t0: performance.now(), piezas: 0, total: 0, turno: 0, foco: null, cursores: new Map(), cadenas: new Map(), pend: new Map(), timers: new Set(), textos: new Map() };
     o.espera = ms => new Promise((ok, mal) => { if (o.fin) return mal(PARA); const id = setTimeout(() => { o.timers.delete(id); o.fin ? mal(PARA) : ok(); }, ms / vel); o.timers.add(id); });
     o.velo = document.createElement('div'); o.velo.className = 'velo';
     o.guiasCapa = document.createElement('div'); o.guiasCapa.className = 'capa-obra'; o.guiasCapa.setAttribute('aria-hidden', 'true');
@@ -29,7 +37,8 @@
   function cursor(o, id) {
     if (o.cursores.has(id)) return o.cursores.get(id);
     const col = color(id), c = o.enj.cursor(id, Q[id].nombre, col, centroOrbe());
-    c.rapidez = 1.3 * vel;
+    // Con encargo va deprisa; sin él, ronda la zona de trabajo al paso que le marque el enjambre.
+    let paseo = 1; Object.defineProperty(c, 'rapidez', { get: () => c.ocupado ? 1.3 * vel : paseo, set: v => { paseo = v; } });
     const [r, g, b] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16)), claro = r * .299 + g * .587 + b * .114 > 125;
     const nom = c.el.querySelector('.nombre'); if (claro && nom) { nom.style.color = '#0b0b12'; nom.style.textShadow = 'none'; }
     c.el.style.transition = 'opacity .35s';
@@ -89,40 +98,60 @@
     el.classList.add('hecho');
   }
 
-  async function pieza(o, el) {
+  async function pieza(o, el, id) {
     if (o.fin) return;
-    const id = el.dataset.o, c = cursor(o, id);
+    const c = cursor(o, id);
     if (!el.getClientRects().length) { el.classList.add('hecho'); o.pend.set(id, o.pend.get(id) - 1); return; }
-    c.ocupado++; c.el.style.opacity = '1';
+    c.ocupado++; o.foco = el; pinta(o);
     c.di(el.dataset.a, 1400 / vel);
     try {
       if (el.matches('p, h1, h2, h3') && nodosTexto(el).length) await teclea(o, c, el);
       else if (el.matches('a, button')) await pulsa(o, c, el);
       else await enmarca(o, c, el);
-    } finally { c.ocupado--; o.pend.set(id, o.pend.get(id) - 1); if (!o.pend.get(id)) c.el.style.opacity = '.45'; }
-    el.classList.add('hecho'); o.piezas++;
+    } finally { c.ocupado--; o.pend.set(id, o.pend.get(id) - 1); }
+    el.classList.add('hecho'); o.piezas++; pinta(o);
   }
 
   // Cada Mogub hace sus piezas de una en una, pero todos trabajan a la vez.
+  // Cada pieza tiene su Mogub de oficio; si está liado, la coge uno libre, y si no hay, el que menos cola tenga. Así nadie mira.
+  function elige(o, pref) {
+    const carga = id => o.pend.get(id) || 0;
+    if (!carga(pref)) return pref;
+    const libres = IDS.filter(id => !carga(id));
+    if (libres.length) return libres[o.turno++ % libres.length];
+    return IDS.reduce((a, b) => carga(b) < carga(a) ? b : a, pref);
+  }
+  // Los que están sin encargo rondan la pieza que se está montando, sin salirse de la pantalla.
+  function zonaObra(o) {
+    const r = (o.foco?.isConnected ? o.foco : document.querySelector('.portada-orbe')).getBoundingClientRect();
+    const an = Math.max(420, r.width + 200), al = Math.max(260, Math.min(r.height, innerHeight) + 150), cx = r.left + r.width / 2, cy = Math.min(Math.max(r.top + Math.min(r.height, innerHeight) / 2, 200), innerHeight - 220);
+    const x = Math.max(12, Math.min(cx - an / 2, innerWidth - an - 12)), y = Math.max(76, Math.min(cy - al / 2, innerHeight - al - 110));
+    return new DOMRect(x, y, Math.min(an, innerWidth - 24), Math.max(120, Math.min(al, innerHeight - 190)));
+  }
+
   function encarga(o, el) {
-    const id = el.dataset.o, antes = o.cadenas.get(id) || Promise.resolve();
+    const id = elige(o, el.dataset.o), antes = o.cadenas.get(id) || Promise.resolve();
     o.pend.set(id, (o.pend.get(id) || 0) + 1);
-    const p = antes.then(() => pieza(o, el));
+    const p = antes.then(() => pieza(o, el, id));
     o.cadenas.set(id, p.catch(() => {}));
     return p;
   }
 
-  async function aVista(o, el) {
+  // La página solo se mueve cuando nadie tiene una pieza a medias: así los marcos y los cursores no se quedan descolocados.
+  async function aVista(o, el, tareas, primera) {
     const r = el.getBoundingClientRect();
-    if (r.top > 70 && r.bottom < innerHeight - 110) return;
-    scrollTo({ top: scrollY + r.top - innerHeight * .28, behavior: 'smooth' });
-    await o.espera(380);
+    if (r.top > 70 && r.bottom < innerHeight - (primera ? 8 : 110)) return;
+    await Promise.all(tareas);
+    if (o.fin) throw PARA;
+    const r2 = el.getBoundingClientRect();
+    scrollTo({ top: scrollY + r2.top - innerHeight * .24, behavior: 'smooth' });
+    await o.espera(420);
   }
 
   function cuenta(o, sec) {
     if (o.fin) return;
     const n = [...o.pend.values()].filter(Boolean).length || 1;
-    estado.innerHTML = pon(TX.trabajando, { n: `${n} Mogub${n === 1 ? '' : 's'}`, sec: nombreSeccion(sec) });
+    estado.innerHTML = pon(TX.trabajando, { n: `${n} Mogub${n === 1 ? '' : 's'}`, sec: o.nombres.get(sec) });
   }
 
   async function corre(o) {
@@ -130,23 +159,29 @@
     dock.hidden = false;
     document.querySelectorAll('[data-o]').forEach(el => { if (!el.getClientRects().length) el.classList.add('hecho'); });
     const secciones = [...document.querySelectorAll('main > section')];
-    const total = document.querySelectorAll('[data-o]:not(.hecho)').length;
+    o.nombres = new Map(secciones.map(s => [s, nombreSeccion(s)]));
+    const total = o.total = document.querySelectorAll('[data-o]:not(.hecho)').length; pinta(o);
     estado.innerHTML = pon(TX.plan, { s: secciones.length, p: total, m: Object.keys(Q).length });
-    await o.espera(1100);
+    // Primero se enciende el orbe; de él salen todos, en corro, y desde ese momento no se pierde de vista a ninguno.
+    await o.espera(200);
     o.velo.classList.add('abierto'); raiz.classList.add('cab-lista');
-    // Primero se enciende el orbe; de él salen todos, en corro.
-    document.querySelector('.portada-orbe').classList.add('hecho');
-    await o.espera(500);
-    const ids = Object.keys(Q), cen = centroOrbe();
-    ids.forEach((id, i) => { const a = i / ids.length * Math.PI * 2 - Math.PI / 2; void cursor(o, id).ir(cen.x + Math.cos(a) * 120, cen.y + Math.sin(a) * 120); });
-    await o.espera(700);
+    const orbe = document.querySelector('.portada-orbe'); orbe.classList.add('hecho'); o.piezas++;
+    await o.espera(350);
+    const ids = IDS, cen = centroOrbe(), radio = Math.min(150, orbe.getBoundingClientRect().width * .42 + 30);
+    for (const [i, id] of ids.entries()) { const a = i / ids.length * Math.PI * 2 - Math.PI / 2; void cursor(o, id).ir(cen.x + Math.cos(a) * radio, cen.y + Math.sin(a) * radio); await o.espera(70); }
+    if (TX.reparte) cursor(o, ids[0]).di(TX.reparte, 1100 / vel);
+    await o.espera(800);
+    o.enj.deambular(() => zonaObra(o));
+    // Los que esperan turno no se quedan mudos: de vez en cuando uno se asoma a lo que hacen los demás.
+    const asoma = async () => { while (!o.fin) { await o.espera(1500); const l = [...o.cursores.values()].filter(c => !c.ocupado); if (TX.revisa && l.length && l.length < IDS.length) l[Math.floor(Math.random() * l.length)].di(TX.revisa, 800 / vel); } };
+    asoma().catch(() => {});
     for (const sec of secciones) {
       const tareas = [];
       for (const el of sec.querySelectorAll('[data-o]:not(.hecho)')) {
-        await aVista(o, el);
+        await aVista(o, el, tareas, sec === secciones[0]);
         tareas.push(encarga(o, el).then(() => cuenta(o, sec)).catch(e => { if (e !== PARA) throw e; }));
         cuenta(o, sec);
-        await o.espera(60);
+        await o.espera(90);
       }
       await Promise.all(tareas);
     }

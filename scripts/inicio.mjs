@@ -19,7 +19,7 @@ const TXT = {
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
       archiva: 'archiva la nota', regla: 'anota la regla', stack: 'ordena el stack de', despedida: 'escribe la despedida', busco: 'concreta qué busco' },
-    obra: { planifica: 'Ópalo planifica la obra…', plan: '<b>Ópalo</b> planifica la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
+    obra: { planifica: 'Ópalo planifica la obra…', plan: '<b>Ópalo</b> planifica la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', reparte: 'reparte el trabajo', revisa: 'echa un ojo', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
   en: { base: '/en', lang: 'en', otro: ['/', 'ES', 'es'], saltar: 'Skip to content', inicio: 'Home', secciones: 'Sections', menu: 'Menu', ahora: 'Now', todos: 'All 75 projects',
     nav: ['About', 'Career', 'Projects', 'Lab', 'Method', 'Contact'], viven: 'The Mogubs live at', escaparate: 'Showcase', hecho: 'Made by', gato: 'Kitten',
     tituloPortada: 'Pepe Alvar · Data & AI Engineer · Mogub, agents and data', tituloEsc: 'Showcase: 75 projects · Pepe Alvar', captura: 'Screenshot of', leer: 'Read the case', ficha: 'Technical sheet', fichaT: 'Sheet',
@@ -31,7 +31,7 @@ const TXT = {
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
       archiva: 'files note', regla: 'notes rule', stack: 'sorts the stack for', despedida: 'writes the sign-off', busco: 'spells out what I look for' },
-    obra: { planifica: 'Ópalo is planning the build…', plan: '<b>Ópalo</b> plans the build: {s} sections, {p} pieces, {m} Mogubs', trabajando: '<b>{n}</b> working on <b>{sec}</b>', fin: 'Build finished in <b>{s} s</b> · {p} pieces · {m} Mogubs', listo: 'Done!', saltada: 'Build skipped · everything is in view', portada: 'Home' } },
+    obra: { planifica: 'Ópalo is planning the build…', plan: '<b>Ópalo</b> plans the build: {s} sections, {p} pieces, {m} Mogubs', trabajando: '<b>{n}</b> working on <b>{sec}</b>', fin: 'Build finished in <b>{s} s</b> · {p} pieces · {m} Mogubs', listo: 'Done!', reparte: 'hands out the work', revisa: 'takes a look', saltada: 'Build skipped · everything is in view', portada: 'Home' } },
 };
 
 const ROOT = new URL('..', import.meta.url), P = f => new URL(f, ROOT), D = f => P('dist/' + f);
@@ -41,7 +41,7 @@ const escribe = (ruta, html) => { fs.mkdirSync(D(ruta), { recursive: true }); fs
 
 const mueve = (lang) => { const b = TXT[lang].base, r = b.slice(1) + (b ? '/' : '');
   escribe(r + 'escaparate/', fs.readFileSync(D(r + 'index.html'), 'utf8')
-    .replace(/(src|href)="(?!#|https?:|\/|mailto:|data:)([^"]+)"/g, '$1="../$2"')
+    .replace(/(src|href|srcset|poster)="(?!#|https?:|\/|mailto:|data:)([^"]+)"/g, '$1="../$2"')
     .replace(lang === 'es' ? 'href="../en/" lang="en"' : 'href="../../" lang="es"', lang === 'es' ? 'href="/en/escaparate/" lang="en"' : 'href="/escaparate/" lang="es"')
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${b}/escaparate/">`)
     .replace(/(<link rel="alternate" hreflang="(?:es|x-default)" href=")[^"]*/g, `$1${SITE}/escaparate/`).replace(/(<link rel="alternate" hreflang="en" href=")[^"]*/, `$1${SITE}/en/escaparate/`)
