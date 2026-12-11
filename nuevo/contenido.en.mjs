@@ -5,7 +5,7 @@ export const PORTADA = {
   desc: 'Pepe Alvar, Data & AI Engineer in Madrid, remote. Ten years at a large company, six in BI; today I build MOGUB, a local AI studio, with agents and MCP.',
   aviso: 'Open to remote roles · data and applied AI',
   titular: ['Pepe Alvar,', 'data and AI', 'with agents.'],
-  lema: 'I build MOGUB, a local AI studio, and I build it working with agents.',
+  lema: 'I build MOGUB, a local AI studio, with coding agents as my team.',
   sub: 'Ten years at a large company, six of them in BI (SQL, ETL and dashboards); today, local models, MCP and tools to direct agents with method.',
   cifras: [
     ['10', 'years in industry', 'six in BI: SQL, PySpark and KPIs for management'],
@@ -142,10 +142,10 @@ export const LAB = [
 ];
 
 export const METODO = [
-  ['01', 'Everything in one place', 'An idea comes in as a card; a project keeps its requirements at the root, read on the way in and updated on the way out.'],
-  ['02', 'Few fronts at a time', 'I am trying a limit of three jobs in progress: before starting something new, I look at what goes out.'],
+  ['01', 'Requirements in writing', 'Every project keeps its requirements at the root: read when work starts and updated when it ends, with what is done, what is pending and open questions.'],
+  ['02', 'Permissions before prompts', 'Safety comes from permissions: a read-only user in LLMQL, nothing that writes in vxtop and the Mogub API only on 127.0.0.1.'],
   ['03', 'Done means checked', 'Only what has been seen working gets ticked: exact URL, screenshot and version stamp.'],
-  ['04', 'The way its user would open it', 'Shortcuts with no flashing consoles, installer, start with Windows: all of that is tested before delivery.'],
+  ['04', 'Tested the way you will use it', 'Installer, shortcuts and start with Windows are tested before delivery, with no flashing consoles.'],
 ];
 
 export const STACK = [
@@ -159,7 +159,6 @@ export const AHORA = {
   fecha: 'December 2026',
   puntos: [
     ['Mogub', 'Live since November with a free plan and Pro. Now, Mogub Cloud: file storage, at cloud.mogub.app.'],
-    ['Method', 'Trying a way of managing ideas and projects with states and at most three fronts at a time.'],
     ['LinkedIn', 'Publishing one post per project, from the oldest to the newest.'],
     ['Work', 'Open to remote roles in data, analytics engineering or applied AI.'],
   ],

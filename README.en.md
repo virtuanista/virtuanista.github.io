@@ -24,7 +24,7 @@
 | Part | Where |
 |:--|:--|
 | Home, case studies, lab and "Now" | `nuevo/contenido.mjs` and `nuevo/contenido.en.mjs`; style `nuevo/estilo.css`; tour `nuevo/tour.js` |
-| Showcase and project pages | `src/escaparate.json`, `src/content*.mjs`, mockups `img/s/` and headers `img/h/` |
+| Showcase and project pages | `src/escaparate.json` and `src/content*.mjs`; mockups in `img/s/` and screenshots in `img/`. Same style as the home page |
 | Build | `node scripts/build.mjs [--sync]` then `node scripts/inicio.mjs` (bundles and minifies with esbuild) → `dist/` |
 | Publishing | GitHub Actions on every push and on Mondays (refreshes the GitHub figures without commits) |
 

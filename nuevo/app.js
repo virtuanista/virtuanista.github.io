@@ -45,4 +45,20 @@
     enlaces.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
     const ini = document.getElementById('inicio'); if (ini) io.observe(ini);
   }
+  // Escaparate: filtros por categoría y por código, y búsqueda (sin recargar).
+  const fil = document.querySelector('[data-filtros]');
+  if (fil) {
+    const q = fil.querySelector('[data-q]'), cuenta = fil.querySelector('[data-cuenta]'), vacio = document.querySelector('[data-vacio]');
+    const piezas = [...document.querySelectorAll('.piezas .pieza')], en = raiz.lang === 'en';
+    let cat = '', vis = '';
+    const aplica = () => { const t = q.value.trim().toLowerCase(); let n = 0;
+      for (const p of piezas) { const si = (!cat || p.dataset.cat === cat) && (!vis || p.dataset.vis === vis) && (!t || p.dataset.q.includes(t)); p.hidden = !si; n += si; }
+      cuenta.textContent = cat || vis || t ? `${n} ${en ? (n === 1 ? 'project' : 'projects') : (n === 1 ? 'proyecto' : 'proyectos')}` : ''; vacio.hidden = n > 0; };
+    fil.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      // Categoría: una siempre elegida. Código abierto / privados: se activan y se quitan con otro clic.
+      const quita = 'vis' in b.dataset && b.getAttribute('aria-pressed') === 'true';
+      for (const x of b.parentNode.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b && !quita));
+      if ('cat' in b.dataset) cat = b.dataset.cat; else vis = quita ? '' : b.dataset.vis; aplica(); });
+    q.addEventListener('input', aplica);
+  }
 })();

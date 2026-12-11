@@ -22,7 +22,7 @@ export const PORTADA = {
   desc: 'Pepe Alvar, Data & AI Engineer en Madrid, en remoto. Diez años en una gran empresa, seis en BI; hoy construyo MOGUB, un estudio de IA local, con agentes y MCP.',
   aviso: 'Escucho ofertas en remoto · datos e IA aplicada',
   titular: ['Pepe Alvar,', 'datos e IA', 'con agentes.'],
-  lema: 'Construyo MOGUB, un estudio de IA local, y lo construyo trabajando con agentes.',
+  lema: 'Construyo MOGUB, un estudio de IA local, con agentes de código como equipo.',
   sub: 'Diez años en una gran empresa, seis de ellos en BI (SQL, ETL y cuadros de mando); hoy, modelos locales, MCP y herramientas para dirigir agentes con método.',
   cifras: [
     ['10', 'años en empresa', 'seis en BI: SQL, PySpark y KPIs para dirección'],
@@ -162,12 +162,12 @@ export const LAB = [
     ] },
 ];
 
-// Cómo trabajo: el método (MOGUB/docs/metodologia.md y las normas de trabajo con agentes).
+// Cómo trabajo: reglas que se cumplen en los proyectos (cada una se puede comprobar en ellos).
 export const METODO = [
-  ['01', 'Cada cosa en un solo sitio', 'Una idea entra como ficha; un proyecto lleva sus requisitos en la raíz y se leen al entrar y se actualizan al salir.'],
-  ['02', 'Pocos frentes a la vez', 'Estoy probando un límite de tres trabajos en marcha: antes de empezar algo nuevo, se mira qué sale.'],
+  ['01', 'Requisitos por escrito', 'Cada proyecto lleva sus requisitos en la raíz: se leen al empezar y se actualizan al cerrar, con lo hecho, lo pendiente y las dudas.'],
+  ['02', 'Permisos antes que prompts', 'La seguridad la ponen los permisos: un usuario de solo lectura en LLMQL, nada que escriba en vxtop y la API de Mogub solo en 127.0.0.1.'],
   ['03', 'Hecho es comprobado', 'Solo se marca lo que se ha visto funcionar: URL exacta, captura y sello de versión.'],
-  ['04', 'Como lo abriría quien lo usa', 'Accesos sin consolas que parpadeen, instalador, arranque con Windows: se prueba todo eso antes de entregar.'],
+  ['04', 'Probado como lo usarás', 'Instalador, accesos directos y arranque con Windows se prueban antes de entregar, sin consolas que parpadeen.'],
 ];
 
 export const STACK = [
@@ -181,7 +181,6 @@ export const AHORA = {
   fecha: 'diciembre de 2026',
   puntos: [
     ['Mogub', 'Publicado en noviembre con plan gratuito y Pro. Ahora, Mogub Cloud: la nube de archivos, en cloud.mogub.app.'],
-    ['Método', 'Probando una forma de gestionar ideas y proyectos con estados y un máximo de tres frentes a la vez.'],
     ['LinkedIn', 'Publicando un post por proyecto, del más antiguo al más nuevo.'],
     ['Trabajo', 'Escucho ofertas en remoto de datos, analytics engineering o IA aplicada.'],
   ],

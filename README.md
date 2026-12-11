@@ -24,7 +24,7 @@
 | Pieza | Dónde |
 |:--|:--|
 | Portada, casos, laboratorio y «Ahora» | `nuevo/contenido.mjs` y `nuevo/contenido.en.mjs`; estilo `nuevo/estilo.css`; visita `nuevo/tour.js` |
-| Escaparate y fichas | `src/escaparate.json`, `src/content*.mjs`, maquetas `img/s/` y cabeceras `img/h/` |
+| Escaparate y fichas | `src/escaparate.json` y `src/content*.mjs`; maquetas en `img/s/` y capturas en `img/`. Mismo estilo que la portada |
 | Construir | `node scripts/build.mjs [--sync]` y después `node scripts/inicio.mjs` (une y minimiza con esbuild) → `dist/` |
 | Publicación | GitHub Actions en cada push y los lunes (refresca las cifras de GitHub sin crear commits) |
 

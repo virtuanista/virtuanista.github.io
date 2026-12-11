@@ -1,10 +1,13 @@
-// node scripts/inicio.mjs (después de build.mjs): portada, casos, laboratorio y «ahora». La portada anterior pasa a /escaparate/.
+// node scripts/inicio.mjs (después de build.mjs): todas las páginas con el sistema de diseño de Mogub: portada, casos, laboratorio,
+// «ahora», escaparate (/escaparate/) y la ficha de cada proyecto (/p/<id>/, la que se comparte en LinkedIn).
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath as F } from 'node:url';
 import * as ES from '../nuevo/contenido.mjs';
 import * as EN from '../nuevo/contenido.en.mjs';
+import { projects as DETALLE } from '../src/content.mjs';
+import { projects as DETALLE_EN, LANG_PARAM } from '../src/content.en.mjs';
 
 // Textos de la interfaz en cada idioma (los contenidos están en nuevo/contenido*.mjs).
 const TXT = {
@@ -19,6 +22,14 @@ const TXT = {
     a: { rotula: 'rotula', enlaza: 'enlaza', cuelga: 'cuelga la captura de', titula: 'titula', frase: 'escribe la frase', aviso: 'pone el aviso de disponibilidad', titular: 'escribe el titular', orbe: 'enciende el orbe de Mogub', lema: 'escribe el lema', resume: 'resume la trayectoria',
       cifra: 'comprueba la cifra', proyectos: 'enlaza los proyectos', titulo: 'escribe el título', parrafo: 'redacta un párrafo', anota: 'anota en qué estoy', monta: 'monta', etapa: 'coloca la etapa', escribe: 'escribe', presenta: 'presenta los proyectos',
       archiva: 'archiva la nota', regla: 'anota la regla', stack: 'ordena el stack de', despedida: 'escribe la despedida', busco: 'concreta qué busco' },
+    esc: { h1: 'Escaparate', titulo: n => `Escaparate: ${n} proyectos · Pepe Alvar`, desc: n => `Los ${n} proyectos de Pepe Alvar: datos e IA, herramientas, apps, 3D y juegos. Cada imagen sale del propio proyecto.`,
+      frase: (n, p) => `Todo lo que he construido: ${n} proyectos, ${p} con el código abierto. Cada imagen sale del propio proyecto.`,
+      cats: { datos: 'Datos e IA', herr: 'Herramientas', apps: 'Apps y plataformas', '3d': '3D y gráficos', juego: 'Juegos' }, todas: 'Todos', pubs: 'Código abierto', privs: 'Privados',
+      porCat: 'Filtrar por categoría', porCod: 'Filtrar por código', buscar: 'Buscar', buscarPh: 'Buscar: SQL, Rust, 3D…', nada: 'Ningún proyecto coincide con el filtro.', uno: 'proyecto', varios: 'proyectos',
+      pub: 'Código abierto', priv: 'Privado', verFicha: 'Ver ficha', codigo: 'Código', abrir: 'Abrir', jugar: 'Jugar', descargar: 'Descargar', portada: 'Volver a la portada',
+      idea: 'La idea', como: 'Qué hace', limites: 'Límites', codigoT: 'El código', privTxt: 'El código es privado. Si quieres ver cómo está hecho, escríbeme y te lo enseño.',
+      tec: 'Tecnología', leng: 'Lenguajes', desde: 'Empezado', ultimo: 'Último cambio', lic: 'Licencia', cat: 'Categoría', pedir: 'Escribirme sobre él', caso: 'Tiene caso de estudio',
+      todos: 'Más proyectos', verTodos: n => `Los ${n} proyectos`, mas: 'Más proyectos' },
     obra: { planifica: 'Azabache diseña la obra…', plan: '<b>Azabache</b> diseña la obra: {s} secciones, {p} piezas, {m} Mogubs', trabajando: '<b>{n}</b> trabajando en <b>{sec}</b>', fin: 'Obra terminada en <b>{s} s</b> · {p} piezas · {m} Mogubs', listo: '¡Listo!', reparte: 'reparte el trabajo', revisa: 'echa un ojo', saltada: 'Obra saltada · todo está a la vista', portada: 'Portada' } },
   en: { base: '/en', lang: 'en', otro: ['/', 'ES', 'es'], saltar: 'Skip to content', inicio: 'Home', secciones: 'Sections', menu: 'Menu', ahora: 'Now', todos: 'All 75 projects',
     nav: ['About', 'Career', 'Projects', 'Lab', 'Method', 'Contact'], viven: 'The Mogubs live at', escaparate: 'Showcase', hecho: 'Made by', gato: 'Kitten',
@@ -31,6 +42,14 @@ const TXT = {
     a: { rotula: 'labels', enlaza: 'links', cuelga: 'hangs the screenshot of', titula: 'titles', frase: 'writes the tagline', aviso: 'sets the availability notice', titular: 'writes the headline', orbe: 'lights up the Mogub orb', lema: 'writes the motto', resume: 'sums up the career',
       cifra: 'checks the figure', proyectos: 'links the projects', titulo: 'writes the title', parrafo: 'drafts a paragraph', anota: 'notes what I am on', monta: 'builds', etapa: 'places the stage', escribe: 'writes', presenta: 'introduces the projects',
       archiva: 'files note', regla: 'notes rule', stack: 'sorts the stack for', despedida: 'writes the sign-off', busco: 'spells out what I look for' },
+    esc: { h1: 'Showcase', titulo: n => `Showcase: ${n} projects · Pepe Alvar`, desc: n => `Pepe Alvar's ${n} projects: data and AI, tools, apps, 3D and games. Every image comes from the project itself.`,
+      frase: (n, p) => `Everything I have built: ${n} projects, ${p} of them open source. Every image comes from the project itself.`,
+      cats: { datos: 'Data and AI', herr: 'Tools', apps: 'Apps and platforms', '3d': '3D and graphics', juego: 'Games' }, todas: 'All', pubs: 'Open source', privs: 'Private',
+      porCat: 'Filter by category', porCod: 'Filter by code', buscar: 'Search', buscarPh: 'Search: SQL, Rust, 3D…', nada: 'No project matches the filter.', uno: 'project', varios: 'projects',
+      pub: 'Open source', priv: 'Private', verFicha: 'Details', codigo: 'Code', abrir: 'Open', jugar: 'Play', descargar: 'Download', portada: 'Back to home',
+      idea: 'The idea', como: 'What it does', limites: 'Limits', codigoT: 'The code', privTxt: 'The code is private. If you want to see how it is built, write to me and I will show you.',
+      tec: 'Technology', leng: 'Languages', desde: 'Started', ultimo: 'Last change', lic: 'Licence', cat: 'Category', pedir: 'Email me about it', caso: 'Has a case study',
+      todos: 'More projects', verTodos: n => `All ${n} projects`, mas: 'More projects' },
     obra: { planifica: 'Azabache is designing the build…', plan: '<b>Azabache</b> designs the build: {s} sections, {p} pieces, {m} Mogubs', trabajando: '<b>{n}</b> working on <b>{sec}</b>', fin: 'Build finished in <b>{s} s</b> · {p} pieces · {m} Mogubs', listo: 'Done!', reparte: 'hands out the work', revisa: 'takes a look', saltada: 'Build skipped · everything is in view', portada: 'Home' } },
 };
 
@@ -39,16 +58,18 @@ const SITE = 'https://virtuanista.github.io';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escribe = (ruta, html) => { fs.mkdirSync(D(ruta), { recursive: true }); fs.writeFileSync(D(ruta + 'index.html'), html); };
 
-const mueve = (lang) => { const b = TXT[lang].base, r = b.slice(1) + (b ? '/' : '');
-  escribe(r + 'escaparate/', fs.readFileSync(D(r + 'index.html'), 'utf8')
-    .replace(/(src|href|srcset|poster)="(?!#|https?:|\/|mailto:|data:)([^"]+)"/g, '$1="../$2"')
-    .replace(lang === 'es' ? 'href="../en/" lang="en"' : 'href="../../" lang="es"', lang === 'es' ? 'href="/en/escaparate/" lang="en"' : 'href="/escaparate/" lang="es"')
-    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${b}/escaparate/">`)
-    .replace(/(<link rel="alternate" hreflang="(?:es|x-default)" href=")[^"]*/g, `$1${SITE}/escaparate/`).replace(/(<link rel="alternate" hreflang="en" href=")[^"]*/, `$1${SITE}/en/escaparate/`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${TXT[lang].tituloEsc}</title>`)); };
-// Si ya se ejecutó (la portada es la nueva), no se pisa el escaparate con ella.
-if (fs.readFileSync(D('index.html'), 'utf8').includes('/n/e.css')) throw new Error('Ejecuta antes node scripts/build.mjs: dist/ ya tiene la portada nueva.');
-mueve('es'); mueve('en');
+// Datos del escaparate: src/escaparate.json (lo genera LINKEDIN/github/escaparate.py), fichas de los públicos (src/content*.mjs)
+// y cifras de GitHub (data/github.json, las refresca build.mjs --sync).
+const TODOS = JSON.parse(fs.readFileSync(P('src/escaparate.json'))), GH = JSON.parse(fs.readFileSync(P('data/github.json')));
+for (const t of Object.values(TXT)) { t.todos = t.todos.replace('75', TODOS.length); t.tituloEsc = t.tituloEsc.replace('75', TODOS.length); t.intro[0] = t.intro[0].replace('75', TODOS.length); }
+const DID = { vector: 'vector-explorer', sondesk: 'soniditos' }; // id del escaparate -> id de la ficha
+for (const d of DETALLE) if (!DETALLE_EN[d.id]) throw new Error('Falta la traducción de ' + d.id);
+for (const p of TODOS.filter(p => p.link)) if (!DETALLE.find(d => d.id === (DID[p.id] ?? p.id))) throw new Error('Falta la ficha de ' + p.id);
+// Tamaño de una imagen WebP (para reservar su hueco y que la página no salte al cargarla).
+const tamWebp = f => { const b = fs.readFileSync(P('img/' + f)), t = b.toString('ascii', 12, 16);
+  if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; };
 
 // Lo que se publica va unido y minimizado, sin comentarios.
 fs.mkdirSync(D('n/'), { recursive: true });
@@ -61,8 +82,7 @@ const V = createHash('md5').update(['a.js', 'b.js', 'e.css'].map(f => fs.readFil
 
 // Capturas reales de cada caso (img/casos/), con su tamaño para que la página no salte al cargarlas.
 const TAM = { mogub: [1585, 1000], mogubskill: [1254, 558], mogubcli: [1600, 1000], ecos: [1474, 921], llmql: [1600, 1000], vxtop: [1584, 805] };
-const ICONOS = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icono-180.png">', ICONO_VIEJO = /<link rel="icon" href="[^"]*logo\.svg"[^>]*>/;
-const fichas = fs.readdirSync(D('p/'));
+const ICONOS = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icono-180.png">';
 const RUTAS = [];
 function genera(lang) {
 const C = lang === 'es' ? ES : EN, T = TXT[lang], B = T.base, A = T.a;
@@ -182,15 +202,60 @@ C.LAB.forEach((l, i) => {
 escribe(`${B.slice(1)}${B ? '/' : ''}ahora/`, cabeza({ titulo: `${T.ahora} · Pepe Alvar`, desc: T.ahoraDesc, ruta: '/ahora/' }) + cabecera(false, '/ahora/')
   + art('ahora', T.ahora, T.ahoraFrase(C.AHORA.fecha), C.AHORA.puntos.map(([h, p]) => [h, [p]]), `<aside class="ficha"><h2>${T.queEs}</h2><p>${T.queEsP[0]}<a href="${B}/#trayectoria">${T.queEsP[1]}</a>${T.queEsP[2]}</p></aside>`) + pie + fin());
 
+// ---------- Escaparate y fichas (/escaparate/ y /p/<id>/) ----------
+const E = T.esc, N = TODOS.length, en = lang === 'en';
+const fecha = d => new Date(d).toLocaleDateString(en ? 'en-GB' : 'es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const det = p => { if (!p.link) return null; const d = DETALLE.find(d => d.id === (DID[p.id] ?? p.id)); return en ? { ...d, ...DETALLE_EN[d.id], ...(LANG_PARAM.includes(d.id) && d.web && { web: d.web + '?lang=en' }) } : d; };
+const lista = TODOS.map(p => ({ ...p, n: en ? p.name_en : p.name, s: en ? p.sum_en : p.sum, d: det(p) }));
+const orden = [...lista.filter(p => p.link), ...lista.filter(p => !p.link)];
+const casoDe = id => C.CASOS.find(c => c.ficha === id);
+const abrir = p => p.d?.web ? `<a href="${p.d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : '';
+const pieza = (p, h = 'h3') => `<article class="pieza" id="${p.id}" data-cat="${p.cat}" data-vis="${p.link ? 'pub' : 'priv'}" data-q="${esc((p.n + ' ' + p.s + ' ' + (p.d?.stack ?? []).join(' ')).toLowerCase())}">
+<a class="pieza-img" href="${B}/p/${p.id}/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/s/${p.id}-oscuro.webp" alt="" width="600" height="380"></a>
+<div class="pieza-txt"><p class="tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><${h}><a href="${B}/p/${p.id}/">${esc(p.n)}</a></${h}><p>${esc(p.s)}</p>
+<p class="pieza-enl"><a href="${B}/p/${p.id}/">${E.verFicha}</a>${p.link ? `<a href="${p.link}">${E.codigo} ↗</a>` : ''}${abrir(p)}</p></div></article>`;
+const banda = `<section class="banda"><h2>${T.contactoT}</h2><p>${T.contactoP}</p><p class="botones"><a class="btn" href="mailto:${C.PERSONA.correo}">${T.correo}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}">LinkedIn</a><a class="btn fantasma" href="${B}/">${E.portada}</a></p></section>`;
+
+const cats = Object.keys(E.cats);
+escribe(`${B.slice(1)}${B ? '/' : ''}escaparate/`, cabeza({ titulo: E.titulo(N), desc: E.desc(N), ruta: '/escaparate/' }) + cabecera(false, '/escaparate/')
+  + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/#proyectos">${T.proy}</a></p>
+<header class="art-cab"><h1>${E.h1}</h1><p class="frase">${E.frase(N, lista.filter(p => p.link).length)}</p></header>
+<div class="filtros" data-filtros><div class="filtro-grupo" role="group" aria-label="${E.porCat}">${['', ...cats].map(k => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k ? E.cats[k] : E.todas} <span>${k ? lista.filter(p => p.cat === k).length : N}</span></button>`).join('')}</div>
+<div class="filtro-grupo" role="group" aria-label="${E.porCod}">${[['pub', E.pubs], ['priv', E.privs]].map(([k, t]) => `<button type="button" data-vis="${k}" aria-pressed="false">${t} <span>${lista.filter(p => (k === 'pub') === !!p.link).length}</span></button>`).join('')}</div>
+<label class="buscar"><span class="sr">${E.buscar}</span><input type="search" placeholder="${E.buscarPh}" data-q></label><p class="cuenta" role="status" data-cuenta></p></div>
+<div class="piezas">${orden.map(p => pieza(p, 'h2')).join('\n')}</div><p class="vacio" hidden data-vacio>${E.nada}</p></main>` + pie + fin());
+
+for (const p of lista) {
+  const d = p.d, g = d ? GH.repos[d.repo] ?? { lang: {} } : null, caso = casoDe(p.id);
+  const rel = lista.filter(x => x.cat === p.cat && x.id !== p.id).sort((a, b) => !!b.link - !!a.link).slice(0, 4);
+  const total = g ? Object.values(g.lang).reduce((a, b) => a + b, 0) || 1 : 1;
+  const lenguajes = g ? Object.entries(g.lang).sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, v]) => v / total >= .01).map(([k, v]) => `${k} ${Math.round(v / total * 100)} %`).join(' · ') : '';
+  const imgs = d?.img?.length ? d.img : null;
+  const fig = imgs ? (() => { const [w, h] = tamWebp(imgs[0] + '.webp'); return `<figure class="captura grande"><img src="/img/${imgs[0]}.webp" alt="${T.captura} ${esc(p.n)}" width="${w}" height="${h}"></figure>`; })()
+    : `<figure class="maqueta"><img src="/img/s/${p.id}-oscuro.webp" alt="${T.captura} ${esc(p.n)}" width="600" height="380"></figure>`;
+  const galeria = imgs && imgs.length > 1 ? `<div class="galeria">${imgs.slice(1).map((f, k) => { const [w, h] = tamWebp(f + '.webp'); return `<figure class="captura"><img loading="lazy" src="/img/${f}.webp" alt="${T.captura} ${esc(p.n)} (${k + 2})" width="${w}" height="${h}"></figure>`; }).join('')}</div>` : '';
+  const cuerpo = d ? [[E.idea, [d.why]], [E.como, d.tech], ...(d.pend.length ? [[E.limites, d.pend]] : [])] : [[E.codigoT, [E.privTxt]]];
+  const datos = d ? [[E.tec, d.stack.join(', ')], ...(lenguajes ? [[E.leng, lenguajes]] : []), [E.desde, fecha(d.since)], ...(g.pushed ? [[E.ultimo, fecha(g.pushed)]] : []), ...(g.license && g.license !== 'NOASSERTION' ? [[E.lic, g.license]] : [])]
+    : [[E.cat, E.cats[p.cat]], [E.codigo, E.priv]];
+  const botones = d ? `${d.web ? `<a class="btn" href="${d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : ''}<a class="btn ${d.web ? 'fantasma' : ''}" href="${p.link}">${E.codigo} ↗</a>${g.release ? `<a class="btn fantasma" href="${p.link}/releases/latest">${E.descargar} ${esc(g.release)}</a>` : ''}`
+    : `<a class="btn" href="mailto:${C.PERSONA.correo}?subject=${encodeURIComponent(p.n)}">${E.pedir}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}">LinkedIn</a>`;
+  const aparte = `<aside class="ficha"><h2>${T.fichaT}</h2><dl class="datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="botones">${botones}</p>
+${caso ? `<p class="sig">${E.caso}<br><a href="${B}/proyectos/${caso.id}/">${T.leer} →</a></p>` : ''}<p class="sig">${E.todos}<br><a href="${B}/escaparate/">${E.verTodos(N)} →</a></p></aside>`;
+  const titulo = `${p.n} · Pepe Alvar`, desc = d ? d.sum : p.s;
+  escribe(`${B.slice(1)}${B ? '/' : ''}p/${p.id}/`, cabeza({ titulo, desc, ruta: `/p/${p.id}/`, og: `/img/og/${p.id}${en ? '-en' : ''}.jpg`, tipo: 'article', ld: ldArt(p.n, desc, `/p/${p.id}/`, E.h1, 'proyectos') })
+    .replace('<meta property="og:image:alt"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt"') + cabecera(false, `/p/${p.id}/`)
+    + `<main id="contenido" class="articulo"><p class="miga"><a href="${B}/">${T.inicio}</a> / <a href="${B}/escaparate/">${E.h1}</a></p>
+<header class="art-cab"><p class="tipo cab-tipo">${E.cats[p.cat]} · <span class="${p.link ? 'pub' : 'priv'}">${p.link ? E.pub : E.priv}</span></p><h1>${esc(p.n)}</h1><p class="frase">${esc(desc)}</p></header>${fig}
+<div class="art-cuerpo"><div>${cuerpo.map(([h, xs]) => `<section><h2>${esc(h)}</h2>${xs.length > 1 || h === E.como ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(xs[0])}</p>`}</section>`).join('')}${galeria}</div>${aparte}</div>
+${rel.length ? `<section class="relacion"><h2>${E.mas}: ${E.cats[p.cat]}</h2><div class="piezas">${rel.map(x => pieza(x)).join('')}</div></section>` : ''}${banda}</main>` + pie + fin());
+}
+
 }
 genera('es'); genera('en');
 
-for (const [base, de, a] of [['p/', 'href="/#proyectos"', 'href="/escaparate/#proyectos"'], ['en/p/', 'href="/en/#proyectos"', 'href="/en/escaparate/#proyectos"']])
-  for (const f of fs.readdirSync(D(base))) { const r = D(base + f + '/index.html'); fs.writeFileSync(r, fs.readFileSync(r, 'utf8').replaceAll(de, a).replace(ICONO_VIEJO, ICONOS)); }
-for (const r of ['escaparate/index.html', 'en/escaparate/index.html']) fs.writeFileSync(D(r), fs.readFileSync(D(r), 'utf8').replace(ICONO_VIEJO, ICONOS));
 fs.writeFileSync(D('site.webmanifest'), JSON.stringify({ name: 'Pepe Alvar · Data & AI Engineer', short_name: 'Pepe Alvar', start_url: '/', display: 'standalone', background_color: '#07070b', theme_color: '#07070b', icons: [{ src: '/img/icono-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icono-512.png', sizes: '512x512', type: 'image/png' }] }));
 fs.copyFileSync(P('favicon.ico'), D('favicon.ico'));
-const urls = [...RUTAS, '/escaparate/', '/en/escaparate/', ...fichas.map(f => `/p/${f}/`), ...fichas.map(f => `/en/p/${f}/`)];
+const urls = [...new Set(RUTAS)];
 const hoy = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(D('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${hoy}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(D('robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
