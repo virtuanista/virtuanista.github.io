@@ -235,7 +235,7 @@ for (const p of lista) {
     : `<figure class="maqueta"><img src="/img/s/${p.id}-oscuro.webp" alt="${T.captura} ${esc(p.n)}" width="600" height="380"></figure>`;
   const galeria = imgs && imgs.length > 1 ? `<div class="galeria">${imgs.slice(1).map((f, k) => { const [w, h] = tamWebp(f + '.webp'); return `<figure class="captura"><img loading="lazy" src="/img/${f}.webp" alt="${T.captura} ${esc(p.n)} (${k + 2})" width="${w}" height="${h}"></figure>`; }).join('')}</div>` : '';
   const cuerpo = d ? [[E.idea, [d.why]], [E.como, d.tech], ...(d.pend.length ? [[E.limites, d.pend]] : [])] : [[E.codigoT, [E.privTxt]]];
-  const datos = d ? [[E.tec, d.stack.join(', ')], ...(lenguajes ? [[E.leng, lenguajes]] : []), [E.desde, fecha(d.since)], ...(g.pushed ? [[E.ultimo, fecha(g.pushed)]] : []), ...(g.license && g.license !== 'NOASSERTION' ? [[E.lic, g.license]] : [])]
+  const datos = d ? [[E.tec, d.stack.join(', ')], ...(lenguajes ? [[E.leng, lenguajes]] : []), [E.desde, d.desde ?? fecha(d.since)], ...(g.pushed ? [[E.ultimo, fecha(g.pushed)]] : []), ...(g.license && g.license !== 'NOASSERTION' ? [[E.lic, g.license]] : [])]
     : [[E.cat, E.cats[p.cat]], [E.codigo, E.priv]];
   const botones = d ? `${d.web ? `<a class="btn" href="${d.web}">${p.cat === 'juego' ? E.jugar : E.abrir} ↗</a>` : ''}<a class="btn ${d.web ? 'fantasma' : ''}" href="${p.link}">${E.codigo} ↗</a>${g.release ? `<a class="btn fantasma" href="${p.link}/releases/latest">${E.descargar} ${esc(g.release)}</a>` : ''}`
     : `<a class="btn" href="mailto:${C.PERSONA.correo}?subject=${encodeURIComponent(p.n)}">${E.pedir}</a><a class="btn fantasma" href="${C.PERSONA.linkedin}">LinkedIn</a>`;

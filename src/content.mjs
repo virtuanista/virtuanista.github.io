@@ -9,7 +9,8 @@ export const STAGES = {
   code: ['Desde el código', 'Se clona y se ejecuta en local'],
 };
 export const projects = [
-  { id: 'mogub', since: '2026-11-27', repo: 'mogubstudio/mogub', name: 'MOGUB', type: 'ia', stage: 'release', web: 'https://mogub.app/', stack: ['IA local', 'MCP', 'API compatible con OpenAI', 'Windows'], img: ['mogub'],
+  { id: 'mogub', since: '2026-11-27', desde: '2025', // since = repo público; el proyecto empezó en 2025 (trayectoria)
+    repo: 'mogubstudio/mogub', name: 'MOGUB', type: 'ia', stage: 'release', web: 'https://mogub.app/', stack: ['IA local', 'MCP', 'API compatible con OpenAI', 'Windows'], img: ['mogub'],
     sum: 'Estudio de IA local para Windows: webs, imagen, vídeo, 3D, voz y documentos, todo en tu equipo.',
     why: 'Quería usar IA sin depender de la nube: un solo programa que corre los modelos en tu PC y se conecta con las herramientas que ya usas.',
     tech: ['Crea webs y programas con vista previa, imágenes, vídeo y modelos 3D', 'Voz en tiempo real y búsqueda en la web con fuentes', 'Preguntas a tus documentos, con el origen de cada respuesta', 'API compatible con OpenAI y servidor MCP (@mogub/mcp) para Claude, Cursor y otros clientes', 'Extensión para Chrome y Edge', 'Plan gratuito y plan Pro; instalación con un comando'], pend: ['Solo Windows 10 y 11; se recomienda una NVIDIA RTX', 'API y MCP forman parte del plan Pro'] },
